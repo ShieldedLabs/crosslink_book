@@ -105,3 +105,90 @@ For finality, a player is pivotal if voting stake is above 2/3 with them and not
 | Bond of 100 `ZEC` | 0.005% | 0.015% |
 
 The "equally likely" assumption is only a placeholder. In _Steady_ the true chance is lower, because voting stake is well above 2/3. In _Thin Quorum_ it is higher, and it is near 1 for any finalizer larger than the remaining margin.
+
+## Estimates by Role
+
+Each row compares one choice with its alternative. A positive amount means the protocol rewards the first choice. "Length unknown" means the rate is known, but nobody can say how long the scenario will last.
+
+### Miners
+
+| Choice | Scenario | Estimate | Uncertainty | Directness |
+|---|---|---|---|---|
+| `mine` rather than `leave` | _Steady_ | +0.2167 `ZEC` per block won, plus fees. At `h` = 1%, about 7.5 `ZEC` per day. | Random: about 35 blocks per day, give or take 6 | Direct |
+| Publish a new block at once rather than delay | Any | Each second of delay puts about 0.009 `ZEC` more at risk. After 10 seconds, there is a 33% chance that someone has found a rival block. | Random. Strategic for large miners, who can sometimes gain by withholding blocks. | Direct |
+| `extend-best` rather than a `private-branch` replacing `k` blocks | _Unfinalized Rollback_ | A failed attempt loses about `k` × 0.2167 `ZEC`. | Random: for a minority miner, the chance of success falls quickly as `k` grows | Direct |
+| `cite-newest` rather than `cite-stale` | _Steady_ | +0.0167 `ZEC` per block won. It also preserves 0.2000 `ZEC` for stakers and finalizers. | Certain once the block is won | Direct |
+| `cite-newest` rather than `cite-stale` | _Catch-Up_ | 0 | Certain | None, until the gap closes |
+| Join a majority that will `cite-stale` and `orphan` | _Withheld Pointer_ | -0.0167 `ZEC` per block won. Orphaning rivals may win the coalition more blocks and offset this. | Strategic | Threshold: needs over 1/2 of hashpower |
+| `include-by-fee` rather than `exclude-targets` | _Censorship_ | +0.000008 `ZEC` per minimum-fee transaction | Certain | Direct |
+| Include a target that a majority will `orphan` | _Censorship_ | +0.000008 `ZEC` in fees, against the 0.2167 `ZEC` block. It pays only if the chance of being orphaned is below about 1 in 27,000. | Strategic | Direct |
+| No choice available | _Stall_ | -0.0167 `ZEC` per block won | Length unknown | None |
+| `adopt` rather than `decline` | _Pending Slash Fork_ | All income earned on whichever chain loses support | Unknown | Social |
+
+### Finalizers
+
+| Choice | Scenario | Estimate | Uncertainty | Directness |
+|---|---|---|---|---|
+| `vote` rather than `withhold`, for one round | _Steady_ | At most one payout: 0.0010 `ZEC` of commission at `w` = 5%, plus 0.0009 `ZEC` per 10,000 `ZEC` of its own bonds | Strategic | Threshold, with a pivot chance near 0 |
+| `withhold` rather than `vote` | _Steady_ | Saves running costs, which are paid outside the protocol | Certain | Direct |
+| `vote` rather than `withhold`, for as long as it matters | _Thin Quorum_, _Stall_ | 3.5 `ZEC` per day of commission at `w` = 5%, plus 3.1 `ZEC` per day per 10,000 `ZEC` of its own bonds | Strategic, length unknown | Threshold, with a pivot chance up to 1 |
+| As above | _Stall_ | The finalizer's own bonds and commission are also locked until finality resumes | Strategic, length unknown | Threshold |
+| Propose rather than `no-proposal` | _Steady_ | At most one payout, as in the first row | Random: depends on whether another proposal succeeds before the next block | Direct |
+| `propose-near-tip` rather than `propose-step` | _Catch-Up_ | 3.5 `ZEC` per day for the time saved. A one-day _Stall_ leaves 3,456 blocks, or about 86 steps at the prototype's limit of 40 blocks. If steps take seconds, the time saved is minutes. | Strategic: depends on others agreeing | Threshold |
+| `split` rather than `single` | _Steady_ | 0 if commission is proportional to stake. If it is shared equally among 100 finalizers, each extra active identity earns 0.69 `ZEC` per day. | Certain once the rule is settled | Direct |
+| Honest voting rather than `equivocate` | _Finality Conflict_ | No in-band gain from equivocating. All of the finalizer's own bonds are at risk of being burned. | Unknown | Social |
+
+### Stakers
+
+| Choice | Scenario | Estimate | Uncertainty | Directness |
+|---|---|---|---|---|
+| `create` rather than `stay-out` | _Steady_ | +0.031 `ZEC` per day on a 100 `ZEC` bond, or 11.4% per year. The yearly rate would be 22.7% with 1,000,000 `ZEC` staked in total, and 4.5% with 5,000,000. | Strategic: falls as others stake | Direct |
+| `unbond` rather than `hold` | _Steady_ | Gives up 0.031 `ZEC` per day, and frees 100 `ZEC` on a later staking day | Certain | Direct |
+| `pick-diligent` and `monitor` rather than not | _Steady_ | No difference in income | Certain | None |
+| `pick-diligent` rather than `pick-careless` | Before a _Pending Slash Fork_ | The whole 100 `ZEC` if the chosen finalizer is slashed. Each percentage point of yearly slash risk costs 1 `ZEC` per year on average, or about 9% of the yearly return. | Unknown | Direct for the choice, Social for whether a slash happens |
+| `retarget` to a voting finalizer rather than `stay` | _Thin Quorum_ | Preventing a one-week _Stall_ saves this bond 0.22 `ZEC`. Multiplied by a 0.015% pivot chance, that is 0.00003 `ZEC`, about the size of a transaction fee. | Strategic | Threshold |
+| No choice available | _Stall_ | -0.031 `ZEC` per day of lost returns | Length unknown | None |
+| No choice available | _Stall_ | A missed withdrawal locks 100 `ZEC` for at least 7 days, because it must wait for the next staking day | Length unknown | None |
+| `retarget` before the burn window opens rather than `stay` | _Pending Slash Fork_ | +100 `ZEC` if the fork activates and succeeds | Unknown | Direct for the choice, Social for whether a slash happens |
+
+### Wallets
+
+| Choice | Scenario | Estimate | Uncertainty | Directness |
+|---|---|---|---|---|
+| Any choice | Any | 0 | Certain | None |
+| `default-one`, pointing at a finalizer the wallet maker also runs | _Steady_ | +6.9 `ZEC` per day of commission if the wallet steers 10% of all stake | Strategic: depends on users keeping the default | Direct |
+
+The second row is really a coalition of a wallet and a finalizer. It is listed because it is the only in-band income we found that a wallet maker can earn from a wallet choice.
+
+### Users
+
+| Choice | Scenario | Estimate | Uncertainty | Directness |
+|---|---|---|---|---|
+| Send a transaction | Any | -0.00002 `ZEC` at the minimum fee | Certain | Direct |
+| `wait-final` rather than `accept-confirmed` | _Steady_ | Locks the payment for about 2 minutes or more, with the prototype's `σ` = 4 | Random: block timing | Direct |
+| `wait-final` rather than `accept-confirmed` | _Stall_ | Locks the payment until finality resumes | Length unknown | Direct |
+| `accept-confirmed` rather than `wait-final` | _Unfinalized Rollback_ | Up to the whole payment is lost | Strategic | Direct for the choice, None for whether a rollback happens |
+| `adopt` rather than `decline` | _Pending Slash Fork_ | No protocol income. Funds received on a chain that loses support may be worthless. | Unknown | Social |
+
+## What the Estimates Suggest
+
+As in the previous chapter, these are hypotheses to test rather than results.
+
+1. **Production is rewarded directly, and oversight is not.** Publishing blocks, citing certificates, and bonding stake all pay directly. Voting and retargeting, which keep finality running, are threshold incentives.
+2. **Threshold incentives grow with the square of size.** Both the amount at stake and the pivot chance grow with the player's stake. Preventing a one-week _Stall_ is worth about 0.003 `ZEC` to a 1,000 `ZEC` bond, 0.00003 `ZEC` to a 100 `ZEC` bond, and 0.0000003 `ZEC` to a 10 `ZEC` bond. Small stakers gain less than a transaction fee by retargeting.
+3. **A finalizer's reason to vote appears late.** In _Steady_, the saving from being absent is direct and certain, while the loss is a threshold effect with a pivot chance near 0. The balance reverses in _Thin Quorum_, but only for finalizers large enough to be pivotal.
+4. **Censorship is almost free in-band.** Leaving out a minimum-fee transaction costs a miner about 1/27,000 of a block's income.
+5. **Faster certificates are worth real money.** If certificates take 2 seconds to reach miners, about 58 `ZEC` per day is burned even in _Steady_.
+6. **Most of the cost of a _Stall_ falls on players who cannot end it.** Bonds lose 622 of the 749 `ZEC` burned per day, and the frozen roster leaves stakers with no staking action that helps.
+
+These estimates also suggest one answer to the question in the [Incentives Model](./incentives-model.md) about how indirect is too indirect. A mechanism could count as reliable only if the amount at stake, multiplied by the pivot chance, is larger than the cost of acting. By that test, retargeting by a 100 `ZEC` bond is borderline.
+
+## Limits of These Estimates
+
+- **Several inputs are guesses.** Total stake, finalizer sizes, and the time to decide a certificate are not known yet. Returns per bond are inversely proportional to total stake.
+- **The pivot chance is the weakest number here.** It assumes every level of voting stake is equally likely. It also ignores correlated failures, such as many finalizers sharing a hosting provider or a software bug.
+- **Everyone else is held fixed.** Over time, stakers may leave an absent finalizer, miners may respond to lower income, and stake may flow in or out as returns change. None of this is included.
+- **Waiting has no price.** Locked funds are reported as an amount and a time. The real cost depends on what the owner needed the funds for.
+- **Commission sharing is assumed to be proportional to stake.** If it is equal per finalizer, every commission figure for `w` = 5% changes.
+- **Income halves at the next halving**, along with every income figure here. Compounding and the later reissue of burned `ZEC` are ignored.
+- **The reference values assume Crosslink launches on today's rules.** A change to block spacing, the dev fund, or fees would change the results.
