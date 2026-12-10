@@ -10,6 +10,8 @@
   - [The Five Component Model](./concepts/five-component-model.md)
     - [User-Led Emergency Hardforks](./concepts/user-led-emergency-hardforks.md)
   - [Incentives Model](./concepts/incentives-model.md)
+    - [Participant Behaviors by Scenario](./concepts/participant-behaviors.md)
+    - [First-Order Incentive Estimates](./concepts/incentive-estimates.md)
     - [Penalty for Failure to Defend](./concepts/penalty-for-failure-to-defend.md)
     - [Finality & Incentives](./concepts/finality-and-incentives.md)
   - [Ledger State](./concepts/ledger-state.md)

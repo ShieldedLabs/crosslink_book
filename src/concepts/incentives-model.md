@@ -24,7 +24,10 @@
     - [Specify in the book current behavior of "finalization catch-up choice" (big leaps or incremental updates) (#196)](https://github.com/ShieldedLabs/crosslink_book/issues/196) 
     - [Explain the finality-gated withdrawal options as a Claude artifact (#211)](https://github.com/ShieldedLabs/crosslink_book/issues/211)
   - Baseline: Incentives in PoW Zcash
-  - Crosslink
+  - Crosslink (one entry per component in [The Five Component Model](./five-component-model.md))
+    - The possible behaviors of each role are inventoried in [Participant Behaviors by Scenario](./participant-behaviors.md).
+    - Rough `ZEC` amounts, uncertainty, and directness for those behaviors are in [First-Order Incentive Estimates](./incentive-estimates.md).
+    - Wallet incentives
     - Miner incentives
     - Finalizer incentives
     - Staker / Guardian incentives
