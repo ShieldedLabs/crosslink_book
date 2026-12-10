@@ -26,6 +26,7 @@
   - Baseline: Incentives in PoW Zcash
   - Crosslink (one entry per component in [The Five Component Model](./five-component-model.md))
     - The possible behaviors of each role are inventoried in [Participant Behaviors by Scenario](./participant-behaviors.md).
+    - Rough `ZEC` amounts, uncertainty, and directness for those behaviors are in [First-Order Incentive Estimates](./incentive-estimates.md).
     - Wallet incentives
     - Miner incentives
     - Finalizer incentives
