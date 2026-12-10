@@ -91,3 +91,130 @@ Green means blocks are paying with margin to spare. Orange means finality is pro
 ### The Staking Calendar
 
 Staking days are not a scenario. They limit when some staker moves are available: creating, unbonding, and withdrawing a bond are possible only on a staking day, while retargeting is always possible ([§12](../crosslink-design-overview-20260914.md#section-12), [§13](../crosslink-design-overview-20260914.md#section-13)).
+
+## How to Read the Role Sections
+
+Each role below has two tables. The first names the role's choices, with the option the design hopes for listed first. The second walks through the scenarios and says which choices matter there and what they lead to. "Directly" always refers to the payouts in [Who Gets Paid, and When](#who-gets-paid-and-when). Every other incentive is indirect.
+
+## Wallets
+
+**Player:** whoever ships the wallet and runs any servers it depends on. **Direct payoff:** none. A wallet only gains or loses users and reputation.
+
+| Choice | Options |
+|---|---|
+| Settlement display | `show-final`: treat incoming funds as settled only once final. `show-confirmed`: treat them as settled after some PoW confirmations. |
+| Finalizer guidance | `rank`: show finalizer performance and encourage spreading stake. `list`: list finalizers without performance data. `default-one`: steer most users to one finalizer. |
+| Alerts | `alert`: tell users about absent finalizers, stalls, and slash exposure. `silent`: do not. |
+| Broadcast | `private`: use network privacy such as Tor or Nym, and several peers. `single-server`: send everything through one server. |
+| Slash configs | `ask`: let the user choose. `decide`: ship the wallet maker's choice. `ignore`: ship no support. |
+
+| Scenario | What the choices mean here |
+|---|---|
+| **Steady** | Every choice is made here in advance, when users cannot see the difference between a careful wallet and a careless one. |
+| **Thin Quorum** | `alert` can prompt stakers to leave absent finalizers while that still helps. A `default-one` wallet can move a lot of stake by changing its default. `silent` has no visible cost yet. |
+| **Stall** | `show-final` wallets show new funds as pending for as long as the stall lasts. `show-confirmed` wallets keep working and pass the rollback risk to their users. The longer the stall, the stronger the pull from the first to the second. |
+| **Catch-Up** | As in _Stall_, until finality reaches the user's transactions. A wallet may also announce recovery too early. |
+| **Withheld Pointer** | Looks like _Stall_ to a user. `alert` is useful only if the wallet can report that certificates exist but are not being cited. |
+| **Censorship** | `private` hides who sent a transaction and can route around a censoring peer. It cannot hide that a transaction is a staking action. |
+| **Unfinalized Rollback** | `show-final` wallets never showed the lost funds as settled. `show-confirmed` wallets must reverse a balance the user relied on. Either kind can rebroadcast dropped transactions, or not. |
+| **Finality Conflict** | Stop and warn, or keep showing whichever branch the wallet's server follows. |
+| **Pending Slash Fork** | `ask`, `decide`, or `ignore` takes effect. `alert` matters most to holders of bonds on the named finalizers. |
+
+## Miners
+
+**Player:** whoever chooses block contents, which is often a pool operator. **Direct payoff:** the 48% subsidy and fees in every block they win, plus the 4% bounty in paying blocks. **Cost:** energy and hardware, whether or not they win.
+
+| Choice | Options |
+|---|---|
+| Participation | `mine`, or `leave`: switch off or mine something else. |
+| Branch | `extend-best`: build on the best chain and publish at once. `private-branch`: withhold blocks or build a rival branch. |
+| Finality pointer | `cite-newest`: cite the newest certificate. `cite-stale`: repeat the parent block's certificate. |
+| Transactions | `include-by-fee`. `exclude-targets`: leave out chosen transactions. `exclude-all`: mine empty blocks. |
+| Other miners' blocks | `accept`. `orphan`: refuse to build on blocks that break the miner's own policy. This is reliably effective only for a hashpower majority. |
+| Slash configs | `adopt`, or `decline`: whether to mine under the new rules from the activation height. |
+
+| Scenario | What the choices mean here |
+|---|---|
+| **Steady** | `cite-stale` gives up the miner's 4% bounty and burns the 48% that stakers and finalizers would have earned in that block. `private-branch` works as in pure PoW, except that nodes refuse any branch that forks below their finalized block. |
+| **Thin Quorum** | The same moves and payoffs as _Steady_. |
+| **Stall** | There is nothing new to cite, so miners lose only the 4% bounty. The finalized block stays where it is, so `private-branch` can reach further back the longer the stall lasts. |
+| **Catch-Up** | `cite-newest` earns nothing until the gap closes, so the miner is directly indifferent to citing. |
+| **Withheld Pointer** | This is `cite-stale` plus `orphan` by a hashpower majority, at a cost to them of the 4% bounty. Minority miners can `cite-newest` and risk losing the whole block, or go along. |
+| **Censorship** | This is `exclude-targets` plus `orphan` by a hashpower majority, at a cost to them of the excluded fees. Minority miners can include a target and risk losing the block, or comply. Once a transaction is final, it can no longer be orphaned. |
+| **Unfinalized Rollback** | The attacker publishes a `private-branch`. Other miners switch to the heavier branch and lose their rewards on the old one. In a partition, each side simply mines the branch it sees. |
+| **Finality Conflict** | Each miner's node stays on its own branch unless the operator intervenes. Rewards are worth something only on a branch that survives. |
+| **Pending Slash Fork** | `adopt` or `decline`. Choosing the losing side means mining a chain with few users. |
+
+## Finalizers
+
+**Player:** whoever controls a finalizer's keys. **Direct payoff:** a share of the 4.8% commission while on the active roster, plus ordinary returns on their own bonds, in paying blocks only. **Cost:** running the node. Nothing in the protocol reduces one finalizer's pay for being absent.
+
+| Choice | Options |
+|---|---|
+| Voting | `vote` after fully checking each proposal. `vote-blind`: vote without checking. `withhold`: do not vote, for any reason, including being offline. `veto`: withhold only from proposals that would finalize certain transactions. `equivocate`: sign conflicting votes. |
+| Proposing, when it is their turn | `propose-near-tip`: finalize as much as possible at once. `propose-step`: finalize a smaller, older range. `no-proposal`. |
+| Identity | `single`: run one finalizer. `split`: spread stake over several. `exit`: shut down permanently, with or without notice. |
+| Slash configs | `adopt`, or `decline`: which set of rules to sign votes under. |
+
+Moving commission out of the finalizer's lockbox and into a bond is treated as a staker move.
+
+| Scenario | What the choices mean here |
+|---|---|
+| **Steady** | `withhold` and `vote-blind` save costs and lose no income, as long as enough others vote properly. |
+| **Thin Quorum** | Each sizable finalizer is now pivotal. If it starts to `withhold`, it ends everyone's income, including its own. This is where a direct incentive to vote first appears. It is also where a threat to `withhold` gains leverage. |
+| **Stall** | Those not voting can return or stay away. Those still voting earn nothing, and if they give up, more finalizers must return before finality resumes. A coalition holding 1/3 or more can also cause this scenario on purpose, as an attack or as a precaution while a suspected exploit is investigated. |
+| **Catch-Up** | `propose-near-tip` restores income sooner. `propose-step` is easier for others to agree on, because they are more likely to already share the older blocks. See [#8](https://github.com/ShieldedLabs/crosslink_book/issues/8). |
+| **Withheld Pointer** | Voting continues without pay. Finalizers have no move inside the protocol that makes miners cite a certificate. |
+| **Censorship** | Voting as usual is the defense, since a finalized transaction cannot be orphaned. In the other direction, a coalition of 1/3 or more can `veto`, but this produces a _Stall_ rather than quiet censorship, because finality cannot skip a block. |
+| **Unfinalized Rollback** | In a partition, a side with 2/3 or less of the stake stalls. If one side has more, it keeps finalizing, and its nodes will refuse the other side's branch when the partition heals. |
+| **Finality Conflict** | This requires a large coalition to `equivocate`, together with a deep PoW fork. Afterward, each finalizer signs on one branch or on both. |
+| **Pending Slash Fork** | A named finalizer can return, which may defuse the fork, or stay away, or `exit`. The others `adopt` or `decline`. Once the named finalizers are jailed, the rest need 2/3 of a smaller total. |
+
+## Stakers
+
+**Player:** whoever holds a bond's key. **Direct payoff:** a share of the 43.2%, in proportion to bond size, in paying blocks only. This is the same whichever finalizer the bond targets, even one that is off the active roster or absent. **Risk:** principal can be lost only through a slash fork.
+
+| Choice | Options |
+|---|---|
+| Entry | `create` a bond, or `stay-out`. |
+| Target | `pick-diligent`: choose on evidence of performance. `pick-careless`: choose by default, brand, or chance. `self-delegate`: choose a finalizer they run. |
+| Attention | `monitor` the chosen finalizer, or `ignore` it. |
+| Adjustment | `retarget` to another finalizer at any time, or `stay`. |
+| Exit | `unbond` on one staking day and `withdraw` on a later one, or `hold`. |
+
+Stakers also choose a slash config, which is covered under [Users](#users).
+
+| Scenario | What the choices mean here |
+|---|---|
+| **Steady** | `pick-careless` and `ignore` cost nothing directly. |
+| **Thin Quorum** | Moving a bond from an absent finalizer to a working one helps everyone and pays the mover nothing extra. This is the last scenario in which `retarget` can prevent a _Stall_. |
+| **Stall** | The roster is frozen, so `retarget` cannot restart finality. It can still limit slash exposure if done early enough. `create` earns nothing and adds no votes until finality resumes. `unbond` is accepted, but `withdraw` works only for bonds whose unbond was already final. |
+| **Catch-Up** | Waiting staking actions take effect as the blocks containing them become final, possibly many at once. |
+| **Withheld Pointer** | `retarget` does change the roster, but finalizers are not at fault. Nobody earns staking rewards, and `withdraw` is blocked if the rule reads finality from cited certificates. |
+| **Censorship** | Staking actions are recognizable on chain, so they can be targeted. Stakers may be unable to `retarget` or `unbond`, and so stay exposed to a slash they tried to avoid. |
+| **Unfinalized Rollback** | A staking action can be undone and need resubmitting. A `create`, `unbond`, or `withdraw` may then miss its staking day. |
+| **Finality Conflict** | The same bond exists on both branches and may be handled differently on each. |
+| **Pending Slash Fork** | The burn covers bonds delegated to a named finalizer within a window reaching back two staking days before activation. `retarget` therefore helps only if it happens before that window opens. `withdraw` also escapes the burn if it completes before activation, which requires that the unbond was already final. |
+
+## Users
+
+**Player:** anyone who holds or transacts in `ZEC` without acting in another role. This includes exchanges and bridges as well as individuals. **Direct payoff:** none from the protocol. Users bear delays and rollback losses.
+
+| Choice | Options |
+|---|---|
+| Settlement | `wait-final`: rely on funds only once final. `accept-confirmed`: rely on PoW confirmations. `pause`: stop accepting funds. |
+| Verification | `run-node`, or `trust-service`: rely on someone else's node. |
+| Slash configs | `adopt`, `decline`, or `wait-and-see`. |
+| Holding | `hold` or `sell`. |
+
+| Scenario | What the choices mean here |
+|---|---|
+| **Steady** | `accept-confirmed` is faster, and `wait-final` is safer. Users of `trust-service` inherit someone else's choice. |
+| **Thin Quorum** | The same as _Steady_. Few users will notice, though this is when public pressure on stakers would do the most good. |
+| **Stall** | `wait-final` has the same effect as `pause`. `accept-confirmed` users carry on with growing rollback exposure, so the two groups drift apart. Users may start to propose and debate a slash config. |
+| **Catch-Up** | The backlog settles as finality advances. Users decide whether to drop any slash config drafted during the stall. |
+| **Withheld Pointer** | The same settlement choices as _Stall_. A slash config does not help, because it punishes finalizers and the cause is miners. |
+| **Censorship** | Shield the transaction, raise the fee, or wait for a miner who does not censor. Beyond that, the remaining option is an [emergency hard fork](./user-led-emergency-hardforks.md). |
+| **Unfinalized Rollback** | `accept-confirmed` users can lose funds they relied on, and `wait-final` users cannot. A double-spending attacker is also a user, colluding with miners. |
+| **Finality Conflict** | Choose a branch or `pause`. Agreeing on one branch has to happen outside the protocol. |
+| **Pending Slash Fork** | `adopt`, `decline`, or `wait-and-see`. Each user does best on the side most others choose, so early public commitments carry extra weight. |
