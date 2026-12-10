@@ -2,7 +2,7 @@
 
 This chapter lists what each participant in [The Five Component Model](./five-component-model.md) can do in each scenario they can encounter. It is raw material for a more rigorous incentives model: it names the players, the states of the system, the moves, and who gets paid. It does not claim which moves are rational or which outcomes are stable.
 
-**Status:** This is a first draft. The choice of scenarios and behaviors is a best estimate.
+**Status:** This is a first draft. The choice of scenarios and behaviors is a best estimate, and [Fuzziness, Nuance, and Gaps](#fuzziness-nuance-and-gaps) lists where we know it is weak.
 
 ## Choosing the Granularity
 
@@ -115,7 +115,7 @@ Each role below has two tables. The first names the role's choices, with the opt
 | **Stall** | `show-final` wallets show new funds as pending for as long as the stall lasts. `show-confirmed` wallets keep working and pass the rollback risk to their users. The longer the stall, the stronger the pull from the first to the second. |
 | **Catch-Up** | As in _Stall_, until finality reaches the user's transactions. A wallet may also announce recovery too early. |
 | **Withheld Pointer** | Looks like _Stall_ to a user. `alert` is useful only if the wallet can report that certificates exist but are not being cited. |
-| **Censorship** | `private` hides who sent a transaction and can route around a censoring peer. It cannot hide that a transaction is a staking action. |
+| **Censorship** | `private` hides who sent a transaction and can route around a censoring peer. It cannot hide that a transaction is a staking action. With `single-server`, that server can also censor the user. |
 | **Unfinalized Rollback** | `show-final` wallets never showed the lost funds as settled. `show-confirmed` wallets must reverse a balance the user relied on. Either kind can rebroadcast dropped transactions, or not. |
 | **Finality Conflict** | Stop and warn, or keep showing whichever branch the wallet's server follows. |
 | **Pending Slash Fork** | `ask`, `decide`, or `ignore` takes effect. `alert` matters most to holders of bonds on the named finalizers. |
@@ -140,7 +140,7 @@ Each role below has two tables. The first names the role's choices, with the opt
 | **Stall** | There is nothing new to cite, so miners lose only the 4% bounty. The finalized block stays where it is, so `private-branch` can reach further back the longer the stall lasts. |
 | **Catch-Up** | `cite-newest` earns nothing until the gap closes, so the miner is directly indifferent to citing. |
 | **Withheld Pointer** | This is `cite-stale` plus `orphan` by a hashpower majority, at a cost to them of the 4% bounty. Minority miners can `cite-newest` and risk losing the whole block, or go along. |
-| **Censorship** | This is `exclude-targets` plus `orphan` by a hashpower majority, at a cost to them of the excluded fees. Minority miners can include a target and risk losing the block, or comply. Once a transaction is final, it can no longer be orphaned. |
+| **Censorship** | This is `exclude-targets` plus `orphan` by a hashpower majority, at a cost to them of the excluded fees. Minority miners can include a target and risk losing the block, or comply. Once a transaction is final, it can no longer be orphaned. If the majority uses `exclude-all` instead, the chain stops being usable for everyone, which is much easier to notice. |
 | **Unfinalized Rollback** | The attacker publishes a `private-branch`. Other miners switch to the heavier branch and lose their rewards on the old one. In a partition, each side simply mines the branch it sees. |
 | **Finality Conflict** | Each miner's node stays on its own branch unless the operator intervenes. Rewards are worth something only on a branch that survives. |
 | **Pending Slash Fork** | `adopt` or `decline`. Choosing the losing side means mining a chain with few users. |
@@ -160,7 +160,7 @@ Moving commission out of the finalizer's lockbox and into a bond is treated as a
 
 | Scenario | What the choices mean here |
 |---|---|
-| **Steady** | `withhold` and `vote-blind` save costs and lose no income, as long as enough others vote properly. |
+| **Steady** | `withhold` and `vote-blind` save costs and lose no income, as long as enough others vote properly. `no-proposal` delays the next certificate until another finalizer's turn. `split` pays off only if commission is shared equally per finalizer, which is [not settled](#rules-that-are-not-settled). |
 | **Thin Quorum** | Each sizable finalizer is now pivotal. If it starts to `withhold`, it ends everyone's income, including its own. This is where a direct incentive to vote first appears. It is also where a threat to `withhold` gains leverage. |
 | **Stall** | Those not voting can return or stay away. Those still voting earn nothing, and if they give up, more finalizers must return before finality resumes. A coalition holding 1/3 or more can also cause this scenario on purpose, as an attack or as a precaution while a suspected exploit is investigated. |
 | **Catch-Up** | `propose-near-tip` restores income sooner. `propose-step` is easier for others to agree on, because they are more likely to already share the older blocks. See [#8](https://github.com/ShieldedLabs/crosslink_book/issues/8). |
@@ -218,3 +218,69 @@ Stakers also choose a slash config, which is covered under [Users](#users).
 | **Unfinalized Rollback** | `accept-confirmed` users can lose funds they relied on, and `wait-final` users cannot. A double-spending attacker is also a user, colluding with miners. |
 | **Finality Conflict** | Choose a branch or `pause`. Agreeing on one branch has to happen outside the protocol. |
 | **Pending Slash Fork** | `adopt`, `decline`, or `wait-and-see`. Each user does best on the side most others choose, so early public commitments carry extra weight. |
+
+## What the Inventory Suggests
+
+These observations follow from the tables above. They are hypotheses for the model to test, not results.
+
+1. **Choosing a good finalizer has no direct reward.** A bond earns the same whichever finalizer it targets. Stakers hold finalizers accountable only to protect the shared income stream and to avoid a slash fork.
+2. **Retargeting can prevent a _Stall_ but cannot end one.** The roster is frozen during a _Stall_, so the only ways out are for enough voters to return or for a slash fork to remove the absent ones.
+3. **Not citing finality is cheap for miners.** A miner who does so gives up 4% of the block's issuance and burns 48% that belonged to others, which is twelve times as much.
+4. **A _Stall_ costs roles very unequally.** Stakers and finalizers lose all of their protocol income. Miners lose the 4% bounty out of their 52%, which is about 8% of their issuance income.
+5. **Halting finality to keep out new deposits looks unprofitable.** This is a concern raised in [Finality & Incentives](./finality-and-incentives.md). The coalition would avoid being diluted, but it would also earn nothing while finality is halted.
+6. **Wallets and users have no direct payoff, yet several scenarios depend on them.** This bears on the open question in the [Incentives Model](./incentives-model.md) about how indirect an incentive can be and still count as a design mechanism.
+
+## Fuzziness, Nuance, and Gaps
+
+### Scenario Boundaries
+
+- **A _Stall_ has no exact start.** Slow finality is a series of short stalls, and the Design Overview calls a flaky stall "a gradient, not a category." A model needs a cutoff, such as a number of consecutive blocks without a payout.
+- **A _Thin Quorum_ cannot be measured exactly.** Nodes may hold different subsets of the votes behind a certificate. One missing signature proves nothing, while a long absence is only suggestive. What counts as a "sizable" finalizer also depends on how stake is distributed.
+- **_Withheld Pointer_ is a matter of degree.** A minority miner who does not cite finality burns payouts only in their own blocks. We treat that as _Steady_ with fewer paying blocks.
+- **Overlays are described one at a time.** Three combinations seem most worth studying:
+  - _Stall_ with _Unfinalized Rollback_, because the most history is exposed.
+  - _Stall_ with _Pending Slash Fork_, because this is the expected path to a slash.
+  - _Censorship_ with _Pending Slash Fork_, because stakers may be kept from leaving before the burn.
+- **Some outcomes cannot be scored.** After a _Finality Conflict_ or a contested slash fork there are two ledgers, each with its own `ZEC`. Comparing them needs market values, which assumption 1 excludes.
+- **Roles act on different time scales.** Miners act every block and finalizers every voting round. Most staker moves come once a week, which is about 8,000 blocks at Zcash's 75-second target. Slash forks take as long as people need to coordinate. A model has to choose a time step or nest several.
+
+### Players
+
+- **A wallet is software more than a player.** A first model could treat wallet choices as fixed settings that limit what stakers and users do, then vary the settings to see which ones matter.
+- **Users are not uniform.** An exchange and a casual holder differ in what they can lose, whether they run a node, and how much their slash config choice influences others. They may need to be two roles.
+- **Roles overlap.** A finalizer with a large bond of its own has more to lose than one relying on delegated stake. A custodian may stake customer funds, so that the party choosing is not the party at risk.
+- **Mining pools are collapsed into one player.** Pool operators choose block contents, while the owners of the hardware choose the pool. This resembles the relationship between finalizers and stakers, and it is not modeled.
+- **Intent is hidden.** An outage, an attack, and a precautionary halt all look like `withhold` and pay the same. Users deciding on a slash config have to guess which one they are seeing, so that decision needs a model with beliefs rather than full information.
+- **"Guardian" is undefined.** The Incentives Model outline pairs it with "Staker", but no other chapter uses it. We treat it as a synonym for staker.
+
+### Rules That Are Not Settled
+
+The payoffs above depend on these choices, and some chapters of this book currently disagree about them.
+
+| Rule | What is unclear | Behaviors affected |
+|---|---|---|
+| Issuance split | [Rewards Distribution](../spec/rewards-distribution.md) has a 50/50 split with no miner bounty and no withheld payouts. We follow the Design Overview. | Every direct payoff, and `cite-stale` in particular |
+| Sharing of finalizer commission | The Design Overview says "uniformly", which could mean equal shares. Rewards Distribution says in proportion to stake. | `split`: equal shares would reward it, and proportional shares would not |
+| Base for finalizer commission | It could be measured against active-roster stake or total stake. | Targeting finalizers that are off the active roster |
+| Stake weights used for rewards | They could come from the finalized roster or the current PoW roster ([#189](https://github.com/ShieldedLabs/crosslink_book/issues/189)). | Timing of `create` and `unbond` |
+| Withdrawal rule | [Bond Actions and States](../spec/bond-actions-and-states.md) still lists a stricter rule as provisional. The update is tracked in [#228](https://github.com/ShieldedLabs/crosslink_book/issues/228). | `withdraw` in every scenario where finality lags |
+| Source of finality for withdrawals | We assume the rule reads finality from certificates cited on the PoW chain. | `withdraw` in _Withheld Pointer_ |
+| Exit delay compared with the slash window | The Design Overview gives a two-week minimum exit, but consecutive staking days are one week apart. It is unclear whether stake can exit before a slash reaches it. | Misbehaving, then using `unbond` and `withdraw` |
+| Size of catch-up steps | Proposers could finalize near the tip or in steps ([#8](https://github.com/ShieldedLabs/crosslink_book/issues/8), [#196](https://github.com/ShieldedLabs/crosslink_book/issues/196)). | `propose-near-tip` and `propose-step` |
+| Evidence of votes | [Terminology](./terminology.md#crosslink-finality) says the chain holds explicit voting records. The Design Overview says they cannot serve as evidence, and we follow it. | `withhold` and `equivocate`, and how well stakers can `monitor` |
+| Misbehavior that justifies a slash | Only failures to vote have been worked out. | `equivocate` and `veto` |
+| Stake needed for a _Finality Conflict_ | The Five Component Model says more than 2/3. In standard BFT analysis, 1/3 can be enough if the honest voters are split. | `equivocate` |
+| Staking actions after a chain split | Whether an action signed for one branch is also valid on the other is not specified. | Every staker move in _Finality Conflict_ and after a contested slash fork |
+
+### Behaviors Left Out
+
+- **Deals between players**, such as bribing miners to censor, or finalizers sharing commission to attract stake. These could change several conclusions, since many of the direct incentives above are small or zero.
+- **Profit from outside the protocol**, such as double-spending an exchange, stealing from a bridge, or shorting `ZEC`. This is usually the reason for an attack.
+- **Stolen or compromised stake.** An attacker using stake they do not own has nothing to lose in a slash.
+- **Stake that helps finalize its own exit.** A coalition can vote to finalize its own `unbond` actions and then misbehave. This concern was raised with Rule B in [#11](https://github.com/ShieldedLabs/crosslink_book/issues/11).
+- **Partial citing.** A miner could cite a new certificate that is not the newest, leaving the newest for the next block. This might allow more paying blocks when certificates arrive unevenly, and it needs checking.
+- **Network-level attacks**, such as withholding block data, citing certificates that do not exist, or knocking finalizers offline.
+- **Abuse of slash forks**, such as false accusations or using the threat of a slash as leverage.
+- **Entry, exit, and concentration over time.** The choices to `mine` or `leave`, `create` or `stay-out`, and `hold` or `sell` are named above but not worked out per scenario, because they respond to expected income over long periods. The inventory also does not cover how finalizers compete for the last places on the active roster.
+- **The later effect of burned rewards.** Burned `ZEC` may be reissued through the NSM, which would return some of it to all roles.
+- **Privacy costs of staking**, and any special behavior around Crosslink's activation.
