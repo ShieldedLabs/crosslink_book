@@ -242,7 +242,7 @@ These observations follow from the tables above. They are hypotheses for the mod
   - _Stall_ with _Pending Slash Fork_, because this is the expected path to a slash.
   - _Censorship_ with _Pending Slash Fork_, because stakers may be kept from leaving before the burn.
 - **Some outcomes cannot be scored.** After a _Finality Conflict_ or a contested slash fork there are two ledgers, each with its own `ZEC`. Comparing them needs market values, which assumption 1 excludes.
-- **Roles act on different time scales.** Miners act every block and finalizers every voting round. Most staker moves come once a week, which is about 8,000 blocks at Zcash's 75-second target. Slash forks take as long as people need to coordinate. A model has to choose a time step or nest several.
+- **Roles act on different time scales.** Miners act every block and finalizers every voting round. Most staker moves come once a week, which is about 24,000 blocks at Zcash's [25-second target](https://zips.z.cash/zip-0218). Slash forks take as long as people need to coordinate. A model has to choose a time step or nest several.
 
 ### Players
 
