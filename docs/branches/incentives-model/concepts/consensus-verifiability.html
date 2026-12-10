@@ -1,0 +1,282 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Consensus &amp; Verifiability - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="../overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="../overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/consensus-verifiability.html" class="active"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="../concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.1.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.2.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="../concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">3.</strong> Specification</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/rewards-distribution.html"><strong aria-hidden="true">3.1.</strong> Rewards Distribution</a></li><li class="chapter-item expanded "><a href="../spec/bond-actions-and-states.html"><strong aria-hidden="true">3.2.</strong> Bond Actions and States</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.3.</strong> Zebra Crosslink: Design Overview 2026-09-14</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/tfl-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">6.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">6.2.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="consensus--verifiability"><a class="header" href="#consensus--verifiability">Consensus &amp; Verifiability</a></h1>
+<p>Consensus protocols (of the kind used in Zcash) enable anyone to permissionlessly verify that a particular state update has been included in a global consensus. Additionally they enable anyone to construct potential updates and attempt to get them included in consensus.</p>
+<p>In this chapter we clarify more precisely the class of consensus protocols we're focused on, as well as what verification, "in consensus", state, and updates mean in this context.</p>
+<h2 id="human-group-decisions-a-different-kind-of-consensus"><a class="header" href="#human-group-decisions-a-different-kind-of-consensus">Human Group Decisions: A Different Kind of Consensus</a></h2>
+<p>First, it's important to distinguish the term of art <em>consensus</em> used throughout this book from other uses, especially because many common denotations are <em>also</em> frequently and importantly used in the day-to-day reality of working on Zcash, especially social, community, or group consensus about values or directions.</p>
+<p>In the rest of this book, when we discuss some group of people arriving at a conclusion or decision by <em>any</em> process, we'll refer to that in terms of "group decision making". So for example rather than saying "when there's widespread consensus on a change to the protocol, ...", we would say "when there's a community decision to change the protocol, ...".</p>
+<p>This leaves the unadorned word "consensus" free in this book to refer specifically to the terchnical term of art in this class of protocol designs.</p>
+<h2 id="constraining-the-protocol-class"><a class="header" href="#constraining-the-protocol-class">Constraining the Protocol Class</a></h2>
+<p>From the brief introduction of this chapter, we can infer particular contraints and implications that clarify the class of protocols of interest, one of which is the Crosslink protocol specified in later chapters.</p>
+<p>Let's revisit the two introductory sentences:</p>
+<p>First:</p>
+<blockquote>
+<p>Consensus protocols (of the kind used in Zcash) enable anyone to permissionlessly verify that a particular state update has been included in a global consensus.</p>
+</blockquote>
+<p>-and second:</p>
+<blockquote>
+<p>Additionally they enable anyone to construct potential updates and attempt to get them included in consensus.</p>
+</blockquote>
+<h3 id="open-specification"><a class="header" href="#open-specification">Open Specification</a></h3>
+<p>Enabling anyone requires that the protocol must be fully, publicly, and widely specified, so that anyone can interact within the protocol using any technology of their own creation or choosing.</p>
+<h3 id="permissionless-peer-to-peer-networking"><a class="header" href="#permissionless-peer-to-peer-networking">Permissionless, Peer-to-Peer Networking</a></h3>
+<p>"Permissionlessly"<sup class="footnote-reference"><a href="#permissionless-etymology">1</a></sup> prevents the protocol from relying on any social authority or identification, since it must enable participants which any authority or identification system is unaware of, or which any authority or identification system has excluded. Thus, the protocol can only rely on the results of pure message passing between otherwise indistinguishable network peers.<sup class="footnote-reference"><a href="#cryptographic-interaction-integrity">2</a></sup></p>
+<div class="footnote-definition" id="permissionless-etymology"><sup class="footnote-definition-label">1</sup>
+<p>According to ChatGPT, the earliest use of this term comes from <a href="https://blog.p2pfoundation.net/design-in-a-p2p-world-interview-by-julien-mchardy/">a 2008 p2pfoundation interview of Michel Bauwens by Julien McHardy</a>, although it suggests the concept was prevalent in internet engineering and hacker culture as early as the 90's. When I pressed it for earlier examples, it admitted it had no concrete ones but more recent retrospectives writing of the era, primarily <a href="https://policyreview.info/glossary/permissionlessness">Permissionless, by Kelsie Nabben and Michael Zargham</a>. (<a href="https://chatgpt.com/share/6b12eac6-bc08-83e8-be0f-61c7bc7e1b29">ChatGPT transcript</a>)</p>
+</div>
+<div class="footnote-definition" id="cryptographic-interaction-integrity"><sup class="footnote-definition-label">2</sup>
+<p>One of the miracles of modern cryptography is to enable arbitrary peers to establish authenticated integrity for their particular history of interactions, although ensuring that two network peers correspond directly to two people or organizations requires out-of-band authentication in this paradigm, to overcome "man-in-the-middle / interceptor attacks". This requirement for out-of-band authentication of a network peer to any entity outside the network does not violate the concept of "permissionlessness", because it's always possible for any two participants to do so, provided they both opt-in, and no third party can prevent that so long as they can authentically communicate.</p>
+</div>
+<p>Importantly in this paradigm <em>a purported authority preventing participation is indistinguishable from a denial-of-service attacker</em>. While this may sound contentious in social, legal, political, or ethical terms, in purely <em>technical terms</em> it is an extremely compelling simplification which is at the heart of why this class of protocols can have such robust security properties.[^permissionless-introduction]</p>
+<p>A challenge to the practical notion of permissionless arises around "the introduction problem": how can a potential new user discover and connect to the network?</p>
+<p>There's a social layer of this problem, such as how people learn about the network in the first place, how they decide which software or products to use to interact with the network, and so on. We consider these out-of-scope in this book and design, although they deserve careful consideration for the broader ambitions of projects like Zcash.</p>
+<p>There's also a network protocol bootstrapping layer to this problem: how does any software find network peers to interact with?</p>
+<p>An extremely idealistic, but worthwhile to consider, introduction protocol might be an unobtrustive way to ask every internet peer a node discovers (such as ubiquitous routers, websites, etc...) if they speak the consensus protocol.</p>
+<p>In practice so far, node software typically "hard-codes" a set of introductory peers, presumably selected from a variety of reliable participants to avoid authority/collusion. Different software implementations provide some resilience against exclusion attacks.</p>
+<h2 id="xxx-fixme-below"><a class="header" href="#xxx-fixme-below">XXX FIXME Below</a></h2>
+<p>where a person's locally controlled devices can provide safe, timely guarantees that some globally available state was consistently updated, and to enable people to initiate attempts at such updates.</p>
+<p>To do this, a person needs to be able to find determine that a global consensus of the network has recently converged on state which includes the update</p>
+<p><em>verify</em> that a particular interaction resulted in a change to some <em>available</em>, <em>consistent</em>, and <em>global</em> state.</p>
+<h3 id="objectivity-and-subjectivity-in-consensus"><a class="header" href="#objectivity-and-subjectivity-in-consensus">Objectivity and Subjectivity in Consensus</a></h3>
+<h4 id="objective-verifiability"><a class="header" href="#objective-verifiability">Objective Verifiability</a></h4>
+<p>Verifying nodes run software which <em>verifies</em> whether a particular ledge history is valid according to consensus rules, which all nodes must agree on to arrive at the same view of the network's ledger. In order to ensure any two nodes would arrive at the same decision as to whether a given history is valid or not, their decision must be <em>objectively verifiable</em>. Precisely:</p>
+<blockquote>
+<p>An <strong>objectively verifiable</strong> property of a ledger history can be computed using <em>only</em> that ledger history as input.</p>
+</blockquote>
+<p>Objectively verifiable properties include all of the <em>ledger state</em> that users care about: balances, when transfers occurred, what authorization criteria were fulfilled to enable a transfer, the current total supply, the supply totals for different shielded pools, how changes to balances and ownership were bundled into (objectively verifiable) transactions, and so forth.</p>
+<p>By relying <em>only</em> on the ledger history, and not any other auxillary, node-specific information, a node ensures that a property it verifies is the same value any other node would verify from that same history. If nodes relied on non-objective input to their verification process, they would lose the guarantee that other nodes would arrive at the same conclusion for a given history.</p>
+<p>The top-line objectively verifiable property of a ledger history is a boolean value: <em>consensus-valid</em>. By accurately <em>excluding</em> any ledger history which is not objectively verifiable as consensus-valid, nodes protect their users from large categories of malice and accident with respect to the ledger state.</p>
+<h4 id="intersubjectivity"><a class="header" href="#intersubjectivity">Intersubjectivity</a></h4>
+<p>Nodes, like people, are immersed in subjectivity. Local data and code can compute values locally, which nodes can then rely on innately through the magic of computation, but there's no a priori guarantee any other entity has access to the the same input or calculated data. Furthermore, if presented with arbitrary data along with a claim that it is a conclusion or result of some kind of verification, a node can only rely on this claim by either performing their own verification locally, or relying on the third party as an authority (or anyone who can foil authentication attempts of that authority).</p>
+<p>When performing local verification, a wonderful advancement Zcash in particular has leveraged are proofs-of-integrity which allow verifying a claim objectively without needing to reproduce all of the original input data and direct calculation steps.</p>
+<p>However, none of this can</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../overview/deliverables.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../concepts/security-properties.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../overview/deliverables.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../concepts/security-properties.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
