@@ -1,0 +1,394 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>First-Order Incentive Estimates - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="../overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="../overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/consensus-verifiability.html"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="../concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/participant-behaviors.html"><strong aria-hidden="true">2.4.1.</strong> Participant Behaviors by Scenario</a></li><li class="chapter-item expanded "><a href="../concepts/incentive-estimates.html" class="active"><strong aria-hidden="true">2.4.2.</strong> First-Order Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.4.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="../concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">3.</strong> Specification</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/rewards-distribution.html"><strong aria-hidden="true">3.1.</strong> Rewards Distribution</a></li><li class="chapter-item expanded "><a href="../spec/bond-actions-and-states.html"><strong aria-hidden="true">3.2.</strong> Bond Actions and States</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.3.</strong> Zebra Crosslink: Design Overview 2026-09-14</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/tfl-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">6.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">6.2.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="first-order-incentive-estimates"><a class="header" href="#first-order-incentive-estimates">First-Order Incentive Estimates</a></h1>
+<p>This chapter puts rough <code>ZEC</code> amounts on the choices listed in <a href="./participant-behaviors.html">Participant Behaviors by Scenario</a>. For each choice it asks three questions:</p>
+<ol>
+<li><strong>How much?</strong> What does the player gain or lose inside the protocol, in <code>ZEC</code> or <code>ZEC</code> per unit of time?</li>
+<li><strong>How uncertain?</strong> Is the result fixed by the rules, or does it depend on chance or on other people?</li>
+<li><strong>How direct?</strong> Does the player's own choice settle the result, or is it only one contribution among many?</li>
+</ol>
+<p><strong>Status:</strong> This is a first draft. The amounts are first-order: each choice is considered alone, with everyone else's behavior held fixed. The assumptions and scenario names are those of the previous chapter.</p>
+<h2 id="what-counts-as-in-band"><a class="header" href="#what-counts-as-in-band">What Counts as In-Band</a></h2>
+<p>An incentive is <em>in-band</em> if the protocol itself pays it, withholds it, or locks it. Three kinds appear:</p>
+<div class="table-wrapper"><table><thead><tr><th>Kind</th><th>Unit</th><th>Example</th></tr></thead><tbody>
+<tr><td>Income</td><td><code>ZEC</code> per block or per day</td><td>Staking returns, or losing them during a <em>Stall</em></td></tr>
+<tr><td>Principal</td><td><code>ZEC</code>, once</td><td>A bond burned by a slash fork</td></tr>
+<tr><td>Locked funds</td><td><code>ZEC</code> × days</td><td>A bond that cannot be withdrawn until finality resumes</td></tr>
+</tbody></table>
+</div>
+<p>The first two match the "rate" and "gauge" types in <a href="./penalty-for-failure-to-defend.html">Penalty for Failure to Defend</a>, and they cannot simply be added together. Locked funds are not lost, and the protocol sets no price for waiting. We therefore report the amount and the time, and do not convert them to a loss.</p>
+<p>Operating costs such as energy and servers are paid outside the protocol, so they are named but not estimated.</p>
+<h2 id="reference-values"><a class="header" href="#reference-values">Reference Values</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Value used</th><th>Basis</th></tr></thead><tbody>
+<tr><td></td><td>Block spacing</td><td>25 seconds, or 3,456 blocks per day</td><td><a href="https://zips.z.cash/zip-0218">ZIP 218</a></td></tr>
+<tr><td></td><td>Block subsidy</td><td>0.5208 <code>ZEC</code></td><td><a href="https://zips.z.cash/zip-0218">ZIP 218</a>. It halves at the next halving.</td></tr>
+<tr><td></td><td>Dev fund</td><td>20%</td><td><a href="https://zips.z.cash/zip-1016">ZIP 1016</a></td></tr>
+<tr><td></td><td>Transaction fee</td><td>0.00002 <code>ZEC</code>, of which the miner keeps 40%</td><td>Minimum in <a href="https://zips.z.cash/zip-2009">ZIP 2009</a>, and <a href="https://zips.z.cash/zip-0235">ZIP 235</a></td></tr>
+<tr><td><code>S</code></td><td>Total bonded stake</td><td>2,000,000 <code>ZEC</code></td><td>Illustrative</td></tr>
+<tr><td><code>b</code></td><td>One staker's bond</td><td>100 <code>ZEC</code></td><td>Illustrative</td></tr>
+<tr><td><code>w</code></td><td>One finalizer's share of active-roster stake</td><td>5%</td><td>Illustrative</td></tr>
+<tr><td><code>h</code></td><td>One miner's share of hashpower</td><td>1%</td><td>Illustrative</td></tr>
+</tbody></table>
+</div>
+<p>We also assume that all bonded stake is on the active roster, and that finalizer commission is shared in proportion to stake. The second point is <a href="./participant-behaviors.html#rules-that-are-not-settled">not settled</a>.</p>
+<h2 id="income-by-scenario"><a class="header" href="#income-by-scenario">Income by Scenario</a></h2>
+<p>With the <a href="./participant-behaviors.html#who-gets-paid-and-when">proposed issuance split</a>, the reference values give these totals for each role as a whole:</p>
+<div class="table-wrapper"><table><thead><tr><th>Recipient</th><th>Per paying block</th><th>Per day, if every block pays</th></tr></thead><tbody>
+<tr><td>Miner subsidy</td><td>0.2000 <code>ZEC</code></td><td>691.2 <code>ZEC</code></td></tr>
+<tr><td>Miner bounty</td><td>0.0167 <code>ZEC</code></td><td>57.6 <code>ZEC</code></td></tr>
+<tr><td>Bonds</td><td>0.1800 <code>ZEC</code></td><td>622.1 <code>ZEC</code></td></tr>
+<tr><td>Finalizers</td><td>0.0200 <code>ZEC</code></td><td>69.1 <code>ZEC</code></td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>Miners, per day</th><th>Bonds, per day</th><th>Finalizers, per day</th><th>Burned, per day</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong> and <strong>Thin Quorum</strong></td><td>748.8 <code>ZEC</code></td><td>622.1 <code>ZEC</code></td><td>69.1 <code>ZEC</code></td><td>0</td></tr>
+<tr><td><strong>Stall</strong>, <strong>Catch-Up</strong>, and <strong>Withheld Pointer</strong></td><td>691.2 <code>ZEC</code></td><td>0</td><td>0</td><td>748.8 <code>ZEC</code></td></tr>
+</tbody></table>
+</div>
+<p>The overlays do not change these totals by themselves. They change who receives the income, or whether the chain it was paid on survives.</p>
+<h3 id="even-steady-does-not-pay-every-block"><a class="header" href="#even-steady-does-not-pay-every-block">Even <em>Steady</em> Does Not Pay Every Block</a></h3>
+<p>A block pays only if it cites a new certificate. If the next PoW block arrives before finalizers have decided a certificate and miners have picked it up, that block goes unpaid. Block arrival is random, so if this takes <code>t</code> seconds, the share of blocks that pay is roughly <code>e^(-t/25)</code>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Time from a block to its certificate reaching miners</th><th>Share of blocks that pay</th></tr></thead><tbody>
+<tr><td>1 second</td><td>96%</td></tr>
+<tr><td>2 seconds</td><td>92%</td></tr>
+<tr><td>5 seconds</td><td>82%</td></tr>
+<tr><td>10 seconds</td><td>67%</td></tr>
+</tbody></table>
+</div>
+<p>The amounts in this chapter assume that every block pays, so they are upper bounds. Multiply the finality-dependent ones by this share for a better estimate.</p>
+<h2 id="uncertainty"><a class="header" href="#uncertainty">Uncertainty</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Certain</strong></td><td>The rules fix the result once the scenario is known.</td></tr>
+<tr><td><strong>Random</strong></td><td>The result depends on chance with known odds, such as finding a block.</td></tr>
+<tr><td><strong>Strategic</strong></td><td>The result depends on what other players choose.</td></tr>
+<tr><td><strong>Unknown</strong></td><td>The result depends on human judgment or coordination, and we have no basis for odds.</td></tr>
+</tbody></table>
+</div>
+<h2 id="directness"><a class="header" href="#directness">Directness</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><strong>Direct</strong></td><td>The player's own choice settles their result, apart from chance.</td></tr>
+<tr><td><strong>Threshold</strong></td><td>The result changes only if enough players choose the same way. Each one's choice usually makes no difference, and occasionally makes all of it.</td></tr>
+<tr><td><strong>Social</strong></td><td>The result depends on people coordinating outside the protocol.</td></tr>
+<tr><td><strong>None</strong></td><td>Nothing the player does in this role changes their own result.</td></tr>
+</tbody></table>
+</div>
+<p>Uncertainty and directness are separate questions. A miner who publishes a new block at once has a direct effect on their reward, even though chance decides whether they find one. A finalizer who skips a voting round has only a threshold effect, because finality continues if enough others vote and fails if they do not.</p>
+<h3 id="estimating-a-threshold-incentive"><a class="header" href="#estimating-a-threshold-incentive">Estimating a Threshold Incentive</a></h3>
+<p>For threshold choices, a rough expected value is:</p>
+<blockquote>
+<p>expected incentive = amount at stake × chance that this player's choice decides the result</p>
+</blockquote>
+<p>The second factor is the <em>pivot chance</em>. It is close to 1 for a direct choice and close to 0 for a small player in a large group, so it can serve as a numeric measure of directness.</p>
+<p>For finality, a player is pivotal if voting stake is above 2/3 with them and not above 2/3 without them. Suppose we know only that voting stake is somewhere between 2/3 and all of it, with every value equally likely. Then the pivot chance is three times the player's share of stake:</p>
+<div class="table-wrapper"><table><thead><tr><th>Player</th><th>Share of stake</th><th>Pivot chance</th></tr></thead><tbody>
+<tr><td>Finalizer with <code>w</code> = 5%</td><td>5%</td><td>15%</td></tr>
+<tr><td>Bond of 1,000 <code>ZEC</code></td><td>0.05%</td><td>0.15%</td></tr>
+<tr><td>Bond of 100 <code>ZEC</code></td><td>0.005%</td><td>0.015%</td></tr>
+</tbody></table>
+</div>
+<p>The "equally likely" assumption is only a placeholder. In <em>Steady</em> the true chance is lower, because voting stake is well above 2/3. In <em>Thin Quorum</em> it is higher, and it is near 1 for any finalizer larger than the remaining margin.</p>
+<h2 id="estimates-by-role"><a class="header" href="#estimates-by-role">Estimates by Role</a></h2>
+<p>Each row compares one choice with its alternative. A positive amount means the protocol rewards the first choice. "Length unknown" means the rate is known, but nobody can say how long the scenario will last.</p>
+<h3 id="miners"><a class="header" href="#miners">Miners</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Scenario</th><th>Estimate</th><th>Uncertainty</th><th>Directness</th></tr></thead><tbody>
+<tr><td><code>mine</code> rather than <code>leave</code></td><td><em>Steady</em></td><td>+0.2167 <code>ZEC</code> per block won, plus fees. At <code>h</code> = 1%, about 7.5 <code>ZEC</code> per day.</td><td>Random: about 35 blocks per day, give or take 6</td><td>Direct</td></tr>
+<tr><td>Publish a new block at once rather than delay</td><td>Any</td><td>Each second of delay puts about 0.009 <code>ZEC</code> more at risk. After 10 seconds, there is a 33% chance that someone has found a rival block.</td><td>Random. Strategic for large miners, who can sometimes gain by withholding blocks.</td><td>Direct</td></tr>
+<tr><td><code>extend-best</code> rather than a <code>private-branch</code> replacing <code>k</code> blocks</td><td><em>Unfinalized Rollback</em></td><td>A failed attempt loses about <code>k</code> × 0.2167 <code>ZEC</code>.</td><td>Random: for a minority miner, the chance of success falls quickly as <code>k</code> grows</td><td>Direct</td></tr>
+<tr><td><code>cite-newest</code> rather than <code>cite-stale</code></td><td><em>Steady</em></td><td>+0.0167 <code>ZEC</code> per block won. It also preserves 0.2000 <code>ZEC</code> for stakers and finalizers.</td><td>Certain once the block is won</td><td>Direct</td></tr>
+<tr><td><code>cite-newest</code> rather than <code>cite-stale</code></td><td><em>Catch-Up</em></td><td>0</td><td>Certain</td><td>None, until the gap closes</td></tr>
+<tr><td>Join a majority that will <code>cite-stale</code> and <code>orphan</code></td><td><em>Withheld Pointer</em></td><td>-0.0167 <code>ZEC</code> per block won. Orphaning rivals may win the coalition more blocks and offset this.</td><td>Strategic</td><td>Threshold: needs over 1/2 of hashpower</td></tr>
+<tr><td><code>include-by-fee</code> rather than <code>exclude-targets</code></td><td><em>Censorship</em></td><td>+0.000008 <code>ZEC</code> per minimum-fee transaction</td><td>Certain</td><td>Direct</td></tr>
+<tr><td>Include a target that a majority will <code>orphan</code></td><td><em>Censorship</em></td><td>+0.000008 <code>ZEC</code> in fees, against the 0.2167 <code>ZEC</code> block. It pays only if the chance of being orphaned is below about 1 in 27,000.</td><td>Strategic</td><td>Direct</td></tr>
+<tr><td>No choice available</td><td><em>Stall</em></td><td>-0.0167 <code>ZEC</code> per block won</td><td>Length unknown</td><td>None</td></tr>
+<tr><td><code>adopt</code> rather than <code>decline</code></td><td><em>Pending Slash Fork</em></td><td>All income earned on whichever chain loses support</td><td>Unknown</td><td>Social</td></tr>
+</tbody></table>
+</div>
+<h3 id="finalizers"><a class="header" href="#finalizers">Finalizers</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Scenario</th><th>Estimate</th><th>Uncertainty</th><th>Directness</th></tr></thead><tbody>
+<tr><td><code>vote</code> rather than <code>withhold</code>, for one round</td><td><em>Steady</em></td><td>At most one payout: 0.0010 <code>ZEC</code> of commission at <code>w</code> = 5%, plus 0.0009 <code>ZEC</code> per 10,000 <code>ZEC</code> of its own bonds</td><td>Strategic</td><td>Threshold, with a pivot chance near 0</td></tr>
+<tr><td><code>withhold</code> rather than <code>vote</code></td><td><em>Steady</em></td><td>Saves running costs, which are paid outside the protocol</td><td>Certain</td><td>Direct</td></tr>
+<tr><td><code>vote</code> rather than <code>withhold</code>, for as long as it matters</td><td><em>Thin Quorum</em>, <em>Stall</em></td><td>3.5 <code>ZEC</code> per day of commission at <code>w</code> = 5%, plus 3.1 <code>ZEC</code> per day per 10,000 <code>ZEC</code> of its own bonds</td><td>Strategic, length unknown</td><td>Threshold, with a pivot chance up to 1</td></tr>
+<tr><td>As above</td><td><em>Stall</em></td><td>The finalizer's own bonds and commission are also locked until finality resumes</td><td>Strategic, length unknown</td><td>Threshold</td></tr>
+<tr><td>Propose rather than <code>no-proposal</code></td><td><em>Steady</em></td><td>At most one payout, as in the first row</td><td>Random: depends on whether another proposal succeeds before the next block</td><td>Direct</td></tr>
+<tr><td><code>propose-near-tip</code> rather than <code>propose-step</code></td><td><em>Catch-Up</em></td><td>3.5 <code>ZEC</code> per day for the time saved. A one-day <em>Stall</em> leaves 3,456 blocks, or about 86 steps at the prototype's limit of 40 blocks. If steps take seconds, the time saved is minutes.</td><td>Strategic: depends on others agreeing</td><td>Threshold</td></tr>
+<tr><td><code>split</code> rather than <code>single</code></td><td><em>Steady</em></td><td>0 if commission is proportional to stake. If it is shared equally among 100 finalizers, each extra active identity earns 0.69 <code>ZEC</code> per day.</td><td>Certain once the rule is settled</td><td>Direct</td></tr>
+<tr><td>Honest voting rather than <code>equivocate</code></td><td><em>Finality Conflict</em></td><td>No in-band gain from equivocating. All of the finalizer's own bonds are at risk of being burned.</td><td>Unknown</td><td>Social</td></tr>
+</tbody></table>
+</div>
+<h3 id="stakers"><a class="header" href="#stakers">Stakers</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Scenario</th><th>Estimate</th><th>Uncertainty</th><th>Directness</th></tr></thead><tbody>
+<tr><td><code>create</code> rather than <code>stay-out</code></td><td><em>Steady</em></td><td>+0.031 <code>ZEC</code> per day on a 100 <code>ZEC</code> bond, or 11.4% per year. The yearly rate would be 22.7% with 1,000,000 <code>ZEC</code> staked in total, and 4.5% with 5,000,000.</td><td>Strategic: falls as others stake</td><td>Direct</td></tr>
+<tr><td><code>unbond</code> rather than <code>hold</code></td><td><em>Steady</em></td><td>Gives up 0.031 <code>ZEC</code> per day, and frees 100 <code>ZEC</code> on a later staking day</td><td>Certain</td><td>Direct</td></tr>
+<tr><td><code>pick-diligent</code> and <code>monitor</code> rather than not</td><td><em>Steady</em></td><td>No difference in income</td><td>Certain</td><td>None</td></tr>
+<tr><td><code>pick-diligent</code> rather than <code>pick-careless</code></td><td>Before a <em>Pending Slash Fork</em></td><td>The whole 100 <code>ZEC</code> if the chosen finalizer is slashed. Each percentage point of yearly slash risk costs 1 <code>ZEC</code> per year on average, or about 9% of the yearly return.</td><td>Unknown</td><td>Direct for the choice, Social for whether a slash happens</td></tr>
+<tr><td><code>retarget</code> to a voting finalizer rather than <code>stay</code></td><td><em>Thin Quorum</em></td><td>Preventing a one-week <em>Stall</em> saves this bond 0.22 <code>ZEC</code>. Multiplied by a 0.015% pivot chance, that is 0.00003 <code>ZEC</code>, about the size of a transaction fee.</td><td>Strategic</td><td>Threshold</td></tr>
+<tr><td>No choice available</td><td><em>Stall</em></td><td>-0.031 <code>ZEC</code> per day of lost returns</td><td>Length unknown</td><td>None</td></tr>
+<tr><td>No choice available</td><td><em>Stall</em></td><td>A missed withdrawal locks 100 <code>ZEC</code> for at least 7 days, because it must wait for the next staking day</td><td>Length unknown</td><td>None</td></tr>
+<tr><td><code>retarget</code> before the burn window opens rather than <code>stay</code></td><td><em>Pending Slash Fork</em></td><td>+100 <code>ZEC</code> if the fork activates and succeeds</td><td>Unknown</td><td>Direct for the choice, Social for whether a slash happens</td></tr>
+</tbody></table>
+</div>
+<h3 id="wallets"><a class="header" href="#wallets">Wallets</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Scenario</th><th>Estimate</th><th>Uncertainty</th><th>Directness</th></tr></thead><tbody>
+<tr><td>Any choice</td><td>Any</td><td>0</td><td>Certain</td><td>None</td></tr>
+<tr><td><code>default-one</code>, pointing at a finalizer the wallet maker also runs</td><td><em>Steady</em></td><td>+6.9 <code>ZEC</code> per day of commission if the wallet steers 10% of all stake</td><td>Strategic: depends on users keeping the default</td><td>Direct</td></tr>
+</tbody></table>
+</div>
+<p>The second row is really a coalition of a wallet and a finalizer. It is listed because it is the only in-band income we found that a wallet maker can earn from a wallet choice.</p>
+<h3 id="users"><a class="header" href="#users">Users</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Scenario</th><th>Estimate</th><th>Uncertainty</th><th>Directness</th></tr></thead><tbody>
+<tr><td>Send a transaction</td><td>Any</td><td>-0.00002 <code>ZEC</code> at the minimum fee</td><td>Certain</td><td>Direct</td></tr>
+<tr><td><code>wait-final</code> rather than <code>accept-confirmed</code></td><td><em>Steady</em></td><td>Locks the payment for about 2 minutes or more, with the prototype's <code>σ</code> = 4</td><td>Random: block timing</td><td>Direct</td></tr>
+<tr><td><code>wait-final</code> rather than <code>accept-confirmed</code></td><td><em>Stall</em></td><td>Locks the payment until finality resumes</td><td>Length unknown</td><td>Direct</td></tr>
+<tr><td><code>accept-confirmed</code> rather than <code>wait-final</code></td><td><em>Unfinalized Rollback</em></td><td>Up to the whole payment is lost</td><td>Strategic</td><td>Direct for the choice, None for whether a rollback happens</td></tr>
+<tr><td><code>adopt</code> rather than <code>decline</code></td><td><em>Pending Slash Fork</em></td><td>No protocol income. Funds received on a chain that loses support may be worthless.</td><td>Unknown</td><td>Social</td></tr>
+</tbody></table>
+</div>
+<h2 id="what-the-estimates-suggest"><a class="header" href="#what-the-estimates-suggest">What the Estimates Suggest</a></h2>
+<p>As in the previous chapter, these are hypotheses to test rather than results.</p>
+<ol>
+<li><strong>Production is rewarded directly, and oversight is not.</strong> Publishing blocks, citing certificates, and bonding stake all pay directly. Voting and retargeting, which keep finality running, are threshold incentives.</li>
+<li><strong>Threshold incentives grow with the square of size.</strong> Both the amount at stake and the pivot chance grow with the player's stake. Preventing a one-week <em>Stall</em> is worth about 0.003 <code>ZEC</code> to a 1,000 <code>ZEC</code> bond, 0.00003 <code>ZEC</code> to a 100 <code>ZEC</code> bond, and 0.0000003 <code>ZEC</code> to a 10 <code>ZEC</code> bond. Small stakers gain less than a transaction fee by retargeting.</li>
+<li><strong>A finalizer's reason to vote appears late.</strong> In <em>Steady</em>, the saving from being absent is direct and certain, while the loss is a threshold effect with a pivot chance near 0. The balance reverses in <em>Thin Quorum</em>, but only for finalizers large enough to be pivotal.</li>
+<li><strong>Censorship is almost free in-band.</strong> Leaving out a minimum-fee transaction costs a miner about 1/27,000 of a block's income.</li>
+<li><strong>Faster certificates are worth real money.</strong> If certificates take 2 seconds to reach miners, about 58 <code>ZEC</code> per day is burned even in <em>Steady</em>.</li>
+<li><strong>Most of the cost of a <em>Stall</em> falls on players who cannot end it.</strong> Bonds lose 622 of the 749 <code>ZEC</code> burned per day, and the frozen roster leaves stakers with no staking action that helps.</li>
+</ol>
+<p>These estimates also suggest one answer to the question in the <a href="./incentives-model.html">Incentives Model</a> about how indirect is too indirect. A mechanism could count as reliable only if the amount at stake, multiplied by the pivot chance, is larger than the cost of acting. By that test, retargeting by a 100 <code>ZEC</code> bond is borderline.</p>
+<h2 id="limits-of-these-estimates"><a class="header" href="#limits-of-these-estimates">Limits of These Estimates</a></h2>
+<ul>
+<li><strong>Several inputs are guesses.</strong> Total stake, finalizer sizes, and the time to decide a certificate are not known yet. Returns per bond are inversely proportional to total stake.</li>
+<li><strong>The pivot chance is the weakest number here.</strong> It assumes every level of voting stake is equally likely. It also ignores correlated failures, such as many finalizers sharing a hosting provider or a software bug.</li>
+<li><strong>Everyone else is held fixed.</strong> Over time, stakers may leave an absent finalizer, miners may respond to lower income, and stake may flow in or out as returns change. None of this is included.</li>
+<li><strong>Waiting has no price.</strong> Locked funds are reported as an amount and a time. The real cost depends on what the owner needed the funds for.</li>
+<li><strong>Commission sharing is assumed to be proportional to stake.</strong> If it is equal per finalizer, every commission figure for <code>w</code> = 5% changes.</li>
+<li><strong>Income halves at the next halving</strong>, along with every income figure here. Compounding and the later reissue of burned <code>ZEC</code> are ignored.</li>
+<li><strong>The reference values assume Crosslink launches on today's rules.</strong> A change to block spacing, the dev fund, or fees would change the results.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../concepts/participant-behaviors.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../concepts/penalty-for-failure-to-defend.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../concepts/participant-behaviors.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../concepts/penalty-for-failure-to-defend.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
