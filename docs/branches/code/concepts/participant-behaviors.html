@@ -1,0 +1,482 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Participant Behaviors by Scenario - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="../overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="../overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/consensus-verifiability.html"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="../concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/participant-behaviors.html" class="active"><strong aria-hidden="true">2.4.1.</strong> Participant Behaviors by Scenario</a></li><li class="chapter-item expanded "><a href="../concepts/incentive-estimates.html"><strong aria-hidden="true">2.4.2.</strong> First-Order Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.4.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="../concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">3.</strong> Specification</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/rewards-distribution.html"><strong aria-hidden="true">3.1.</strong> Rewards Distribution</a></li><li class="chapter-item expanded "><a href="../spec/bond-actions-and-states.html"><strong aria-hidden="true">3.2.</strong> Bond Actions and States</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.3.</strong> Zebra Crosslink: Design Overview 2026-09-14</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/tfl-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">6.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">6.2.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="participant-behaviors-by-scenario"><a class="header" href="#participant-behaviors-by-scenario">Participant Behaviors by Scenario</a></h1>
+<p>This chapter lists what each participant in <a href="./five-component-model.html">The Five Component Model</a> can do in each scenario they can encounter. It is raw material for a more rigorous incentives model: it names the players, the states of the system, the moves, and who gets paid. It does not claim which moves are rational or which outcomes are stable.</p>
+<p><strong>Status:</strong> This is a first draft. The choice of scenarios and behaviors is a best estimate, and <a href="#fuzziness-nuance-and-gaps">Fuzziness, Nuance, and Gaps</a> lists where we know it is weak.</p>
+<h2 id="choosing-the-granularity"><a class="header" href="#choosing-the-granularity">Choosing the Granularity</a></h2>
+<p>Two rules decide what gets its own entry:</p>
+<ul>
+<li>Two <strong>behaviors</strong> are separate only if they can lead to different scenarios, or if they pay somebody differently.</li>
+<li>Two <strong>scenarios</strong> are separate only if some role has different moves available, or gets a different result from the same move.</li>
+</ul>
+<p>For example, a finalizer whose server crashed and a finalizer who refuses to vote are the same behavior in this model, because the rest of the system sees and pays the same thing. A finality stall and miners refusing to cite finality are different scenarios, because retargeting a bond changes the roster in one and not in the other.</p>
+<h2 id="simplifying-assumptions"><a class="header" href="#simplifying-assumptions">Simplifying Assumptions</a></h2>
+<ol>
+<li><strong>Scores are nominal <code>ZEC</code>.</strong> This follows the <a href="./incentives-model.html">Incentives Model</a> outline. Price effects, outside positions, and attack profits are excluded.</li>
+<li><strong>Each role is a separate player.</strong> Someone who mines, stakes, and runs a finalizer is modeled as a coalition of three players.</li>
+<li><strong>Players differ only by size.</strong> A miner has a share of hashpower and a finalizer has a share of active-roster stake. What matters is whether a player or coalition crosses a threshold: 1/2 of hashpower, or 1/3 or 2/3 of active-roster stake.</li>
+<li><strong>Invalid messages count as silence.</strong> Nodes reject a block or proposal that breaks consensus rules, so producing one is the same as producing nothing.</li>
+<li><strong>Everyone sees the same public data promptly</strong>, except during a network partition, which is part of the <em>Unfinalized Rollback</em> scenario.</li>
+<li><strong>Votes are not provable.</strong> Nodes agree that a certificate was decided, but not on exactly who voted for it (see <a href="../crosslink-design-overview-20260914.html#section-6">§6</a>). No move can depend on proving that a finalizer did not vote.</li>
+<li><strong>No side payments.</strong> Bribes, commission kickbacks, and similar deals are excluded.</li>
+<li><strong>The rules are those of the <a href="../crosslink-design-overview-20260914.html">Design Overview</a></strong>, plus the withdrawal rule selected in <a href="https://github.com/ShieldedLabs/crosslink_book/issues/11">#11</a> ("Rule B"): a bond can be withdrawn only once its unbond action is final.</li>
+</ol>
+<h2 id="who-gets-paid-and-when"><a class="header" href="#who-gets-paid-and-when">Who Gets Paid, and When</a></h2>
+<p>The direct payoffs below all come from the proposed issuance rule in <a href="../crosslink-design-overview-20260914.html#section-14">§14</a>. We call a PoW block a <em>paying block</em> if it cites a new certificate, and that certificate finalizes a block close to the tip.</p>
+<div class="table-wrapper"><table><thead><tr><th>Recipient</th><th>Share of issuance after dev fund</th><th>Paid in</th></tr></thead><tbody>
+<tr><td>Miner subsidy</td><td>48%</td><td>Every block</td></tr>
+<tr><td>Miner bounty</td><td>4%</td><td>Paying blocks only</td></tr>
+<tr><td>Bonds, pro rata by size</td><td>43.2% (90% of 48%)</td><td>Paying blocks only</td></tr>
+<tr><td>Active finalizers</td><td>4.8% (10% of 48%)</td><td>Paying blocks only</td></tr>
+</tbody></table>
+</div>
+<p>In any other block, the 52% that depends on finality is burned. It is not paid back later. Transaction fees are handled as in Zcash today and do not depend on finality.</p>
+<h2 id="scenarios"><a class="header" href="#scenarios">Scenarios</a></h2>
+<p>The system is always in exactly one <em>base scenario</em>, which describes how finality is progressing. Any number of <em>overlays</em> can apply on top of it.</p>
+<h3 id="base-scenarios"><a class="header" href="#base-scenarios">Base Scenarios</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>Defining condition</th><th>Paying blocks?</th><th>Does the roster update?</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td>Certificates are decided and cited promptly, and voting stake is comfortably above 2/3.</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td>As <em>Steady</em>, but losing one more sizable finalizer would stop finality.</td><td>Yes</td><td>Yes</td></tr>
+<tr><td><strong>Stall</strong></td><td>1/3 or more of active-roster stake is not voting, so no new certificates are decided.</td><td>No</td><td>No, it is frozen at the last certificate</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td>New certificates are decided, but they finalize blocks too far behind the tip to pay.</td><td>No</td><td>Yes, following the lagging certificates</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td>Certificates are decided promptly, but a hashpower majority keeps them from being cited.</td><td>No</td><td>Yes, because the roster follows certificates rather than citations</td></tr>
+</tbody></table>
+</div>
+<p>The roster column follows from <a href="../crosslink-design-overview-20260914.html#section-10">§10</a>: the roster for each BFT height is read from the block finalized by the previous certificate.</p>
+<pre class="mermaid">graph TD
+    Steady([&quot;Steady&quot;]):::output
+    Thin([&quot;Thin Quorum&quot;]):::compute
+    Stall([&quot;Stall&quot;]):::storage
+    CatchUp([&quot;Catch-Up&quot;]):::compute
+    Withheld([&quot;Withheld Pointer&quot;]):::storage
+
+    Steady --&gt;|&quot;some finalizers stop voting&quot;| Thin
+    Thin --&gt;|&quot;they return, or stakers retarget&quot;| Steady
+    Thin --&gt;|&quot;one more stops voting&quot;| Stall
+    Steady --&gt;|&quot;1/3 or more stop at once&quot;| Stall
+    Stall --&gt;|&quot;voters return, or a slash fork removes them&quot;| CatchUp
+    CatchUp --&gt;|&quot;gap to the tip closes&quot;| Steady
+    CatchUp --&gt;|&quot;voters drop out again&quot;| Stall
+    Steady --&gt;|&quot;hashpower majority stops citing&quot;| Withheld
+    Withheld --&gt;|&quot;a prompt certificate is cited&quot;| Steady
+
+    %% Styles defined in mermaid-common-styles.js and mermaid-styles.md
+    classDef compute fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
+    classDef output fill:#e8f5e9,stroke:#1b5e20,stroke-width:3px,color:#000
+    classDef storage fill:#fce4ec,stroke:#880e4f,stroke-width:2px,color:#000
+</pre>
+<p>Green means blocks are paying with margin to spare. Orange means finality is progressing, but with thin support or too late to pay. Pink means finality is not progressing on the PoW chain.</p>
+<h3 id="overlays"><a class="header" href="#overlays">Overlays</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Overlay</th><th>Defining condition</th></tr></thead><tbody>
+<tr><td><strong>Censorship</strong></td><td>A hashpower majority keeps chosen transactions out of the chain.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td>A heavier branch replaces blocks that were not yet final, because of an attack or a healed network partition.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>Two groups of nodes hold finalized blocks on incompatible branches. This is the failure Crosslink exists to prevent.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td>A <a href="../crosslink-design-overview-20260914.html#section-16">slash config</a> naming finalizers and an activation height is circulating, and has not yet activated.</td></tr>
+</tbody></table>
+</div>
+<h3 id="the-staking-calendar"><a class="header" href="#the-staking-calendar">The Staking Calendar</a></h3>
+<p>Staking days are not a scenario. They limit when some staker moves are available: creating, unbonding, and withdrawing a bond are possible only on a staking day, while retargeting is always possible (<a href="../crosslink-design-overview-20260914.html#section-12">§12</a>, <a href="../crosslink-design-overview-20260914.html#section-13">§13</a>).</p>
+<h2 id="how-to-read-the-role-sections"><a class="header" href="#how-to-read-the-role-sections">How to Read the Role Sections</a></h2>
+<p>Each role below has two tables. The first names the role's choices, with the option the design hopes for listed first. The second walks through the scenarios and says which choices matter there and what they lead to. "Directly" always refers to the payouts in <a href="#who-gets-paid-and-when">Who Gets Paid, and When</a>. Every other incentive is indirect.</p>
+<h2 id="wallets"><a class="header" href="#wallets">Wallets</a></h2>
+<p><strong>Player:</strong> whoever ships the wallet and runs any servers it depends on. <strong>Direct payoff:</strong> none. A wallet only gains or loses users and reputation.</p>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody>
+<tr><td>Settlement display</td><td><code>show-final</code>: treat incoming funds as settled only once final. <code>show-confirmed</code>: treat them as settled after some PoW confirmations.</td></tr>
+<tr><td>Finalizer guidance</td><td><code>rank</code>: show finalizer performance and encourage spreading stake. <code>list</code>: list finalizers without performance data. <code>default-one</code>: steer most users to one finalizer.</td></tr>
+<tr><td>Alerts</td><td><code>alert</code>: tell users about absent finalizers, stalls, and slash exposure. <code>silent</code>: do not.</td></tr>
+<tr><td>Broadcast</td><td><code>private</code>: use network privacy such as Tor or Nym, and several peers. <code>single-server</code>: send everything through one server.</td></tr>
+<tr><td>Slash configs</td><td><code>ask</code>: let the user choose. <code>decide</code>: ship the wallet maker's choice. <code>ignore</code>: ship no support.</td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>What the choices mean here</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td>Every choice is made here in advance, when users cannot see the difference between a careful wallet and a careless one.</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td><code>alert</code> can prompt stakers to leave absent finalizers while that still helps. A <code>default-one</code> wallet can move a lot of stake by changing its default. <code>silent</code> has no visible cost yet.</td></tr>
+<tr><td><strong>Stall</strong></td><td><code>show-final</code> wallets show new funds as pending for as long as the stall lasts. <code>show-confirmed</code> wallets keep working and pass the rollback risk to their users. The longer the stall, the stronger the pull from the first to the second.</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td>As in <em>Stall</em>, until finality reaches the user's transactions. A wallet may also announce recovery too early.</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td>Looks like <em>Stall</em> to a user. <code>alert</code> is useful only if the wallet can report that certificates exist but are not being cited.</td></tr>
+<tr><td><strong>Censorship</strong></td><td><code>private</code> hides who sent a transaction and can route around a censoring peer. It cannot hide that a transaction is a staking action. With <code>single-server</code>, that server can also censor the user.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td><code>show-final</code> wallets never showed the lost funds as settled. <code>show-confirmed</code> wallets must reverse a balance the user relied on. Either kind can rebroadcast dropped transactions, or not.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>Stop and warn, or keep showing whichever branch the wallet's server follows.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td><code>ask</code>, <code>decide</code>, or <code>ignore</code> takes effect. <code>alert</code> matters most to holders of bonds on the named finalizers.</td></tr>
+</tbody></table>
+</div>
+<h2 id="miners"><a class="header" href="#miners">Miners</a></h2>
+<p><strong>Player:</strong> whoever chooses block contents, which is often a pool operator. <strong>Direct payoff:</strong> the 48% subsidy and fees in every block they win, plus the 4% bounty in paying blocks. <strong>Cost:</strong> energy and hardware, whether or not they win.</p>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody>
+<tr><td>Participation</td><td><code>mine</code>, or <code>leave</code>: switch off or mine something else.</td></tr>
+<tr><td>Branch</td><td><code>extend-best</code>: build on the best chain and publish at once. <code>private-branch</code>: withhold blocks or build a rival branch.</td></tr>
+<tr><td>Finality pointer</td><td><code>cite-newest</code>: cite the newest certificate. <code>cite-stale</code>: repeat the parent block's certificate.</td></tr>
+<tr><td>Transactions</td><td><code>include-by-fee</code>. <code>exclude-targets</code>: leave out chosen transactions. <code>exclude-all</code>: mine empty blocks.</td></tr>
+<tr><td>Other miners' blocks</td><td><code>accept</code>. <code>orphan</code>: refuse to build on blocks that break the miner's own policy. This is reliably effective only for a hashpower majority.</td></tr>
+<tr><td>Slash configs</td><td><code>adopt</code>, or <code>decline</code>: whether to mine under the new rules from the activation height.</td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>What the choices mean here</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td><code>cite-stale</code> gives up the miner's 4% bounty and burns the 48% that stakers and finalizers would have earned in that block. <code>private-branch</code> works as in pure PoW, except that nodes refuse any branch that forks below their finalized block.</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td>The same moves and payoffs as <em>Steady</em>.</td></tr>
+<tr><td><strong>Stall</strong></td><td>There is nothing new to cite, so miners lose only the 4% bounty. The finalized block stays where it is, so <code>private-branch</code> can reach further back the longer the stall lasts.</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td><code>cite-newest</code> earns nothing until the gap closes, so the miner is directly indifferent to citing.</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td>This is <code>cite-stale</code> plus <code>orphan</code> by a hashpower majority, at a cost to them of the 4% bounty. Minority miners can <code>cite-newest</code> and risk losing the whole block, or go along.</td></tr>
+<tr><td><strong>Censorship</strong></td><td>This is <code>exclude-targets</code> plus <code>orphan</code> by a hashpower majority, at a cost to them of the excluded fees. Minority miners can include a target and risk losing the block, or comply. Once a transaction is final, it can no longer be orphaned. If the majority uses <code>exclude-all</code> instead, the chain stops being usable for everyone, which is much easier to notice.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td>The attacker publishes a <code>private-branch</code>. Other miners switch to the heavier branch and lose their rewards on the old one. In a partition, each side simply mines the branch it sees.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>Each miner's node stays on its own branch unless the operator intervenes. Rewards are worth something only on a branch that survives.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td><code>adopt</code> or <code>decline</code>. Choosing the losing side means mining a chain with few users.</td></tr>
+</tbody></table>
+</div>
+<h2 id="finalizers"><a class="header" href="#finalizers">Finalizers</a></h2>
+<p><strong>Player:</strong> whoever controls a finalizer's keys. <strong>Direct payoff:</strong> a share of the 4.8% commission while on the active roster, plus ordinary returns on their own bonds, in paying blocks only. <strong>Cost:</strong> running the node. Nothing in the protocol reduces one finalizer's pay for being absent.</p>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody>
+<tr><td>Voting</td><td><code>vote</code> after fully checking each proposal. <code>vote-blind</code>: vote without checking. <code>withhold</code>: do not vote, for any reason, including being offline. <code>veto</code>: withhold only from proposals that would finalize certain transactions. <code>equivocate</code>: sign conflicting votes.</td></tr>
+<tr><td>Proposing, when it is their turn</td><td><code>propose-near-tip</code>: finalize as much as possible at once. <code>propose-step</code>: finalize a smaller, older range. <code>no-proposal</code>.</td></tr>
+<tr><td>Identity</td><td><code>single</code>: run one finalizer. <code>split</code>: spread stake over several. <code>exit</code>: shut down permanently, with or without notice.</td></tr>
+<tr><td>Slash configs</td><td><code>adopt</code>, or <code>decline</code>: which set of rules to sign votes under.</td></tr>
+</tbody></table>
+</div>
+<p>Moving commission out of the finalizer's lockbox and into a bond is treated as a staker move.</p>
+<div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>What the choices mean here</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td><code>withhold</code> and <code>vote-blind</code> save costs and lose no income, as long as enough others vote properly. <code>no-proposal</code> delays the next certificate until another finalizer's turn. <code>split</code> pays off only if commission is shared equally per finalizer, which is <a href="#rules-that-are-not-settled">not settled</a>.</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td>Each sizable finalizer is now pivotal. If it starts to <code>withhold</code>, it ends everyone's income, including its own. This is where a direct incentive to vote first appears. It is also where a threat to <code>withhold</code> gains leverage.</td></tr>
+<tr><td><strong>Stall</strong></td><td>Those not voting can return or stay away. Those still voting earn nothing, and if they give up, more finalizers must return before finality resumes. A coalition holding 1/3 or more can also cause this scenario on purpose, as an attack or as a precaution while a suspected exploit is investigated.</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td><code>propose-near-tip</code> restores income sooner. <code>propose-step</code> is easier for others to agree on, because they are more likely to already share the older blocks. See <a href="https://github.com/ShieldedLabs/crosslink_book/issues/8">#8</a>.</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td>Voting continues without pay. Finalizers have no move inside the protocol that makes miners cite a certificate.</td></tr>
+<tr><td><strong>Censorship</strong></td><td>Voting as usual is the defense, since a finalized transaction cannot be orphaned. In the other direction, a coalition of 1/3 or more can <code>veto</code>, but this produces a <em>Stall</em> rather than quiet censorship, because finality cannot skip a block.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td>In a partition, a side with 2/3 or less of the stake stalls. If one side has more, it keeps finalizing, and its nodes will refuse the other side's branch when the partition heals.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>This requires a large coalition to <code>equivocate</code>, together with a deep PoW fork. Afterward, each finalizer signs on one branch or on both.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td>A named finalizer can return, which may defuse the fork, or stay away, or <code>exit</code>. The others <code>adopt</code> or <code>decline</code>. Once the named finalizers are jailed, the rest need 2/3 of a smaller total.</td></tr>
+</tbody></table>
+</div>
+<h2 id="stakers"><a class="header" href="#stakers">Stakers</a></h2>
+<p><strong>Player:</strong> whoever holds a bond's key. <strong>Direct payoff:</strong> a share of the 43.2%, in proportion to bond size, in paying blocks only. This is the same whichever finalizer the bond targets, even one that is off the active roster or absent. <strong>Risk:</strong> principal can be lost only through a slash fork.</p>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody>
+<tr><td>Entry</td><td><code>create</code> a bond, or <code>stay-out</code>.</td></tr>
+<tr><td>Target</td><td><code>pick-diligent</code>: choose on evidence of performance. <code>pick-careless</code>: choose by default, brand, or chance. <code>self-delegate</code>: choose a finalizer they run.</td></tr>
+<tr><td>Attention</td><td><code>monitor</code> the chosen finalizer, or <code>ignore</code> it.</td></tr>
+<tr><td>Adjustment</td><td><code>retarget</code> to another finalizer at any time, or <code>stay</code>.</td></tr>
+<tr><td>Exit</td><td><code>unbond</code> on one staking day and <code>withdraw</code> on a later one, or <code>hold</code>.</td></tr>
+</tbody></table>
+</div>
+<p>Stakers also choose a slash config, which is covered under <a href="#users">Users</a>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>What the choices mean here</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td><code>pick-careless</code> and <code>ignore</code> cost nothing directly.</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td>Moving a bond from an absent finalizer to a working one helps everyone and pays the mover nothing extra. This is the last scenario in which <code>retarget</code> can prevent a <em>Stall</em>.</td></tr>
+<tr><td><strong>Stall</strong></td><td>The roster is frozen, so <code>retarget</code> cannot restart finality. It can still limit slash exposure if done early enough. <code>create</code> earns nothing and adds no votes until finality resumes. <code>unbond</code> is accepted, but <code>withdraw</code> works only for bonds whose unbond was already final.</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td>Waiting staking actions take effect as the blocks containing them become final, possibly many at once.</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td><code>retarget</code> does change the roster, but finalizers are not at fault. Nobody earns staking rewards, and <code>withdraw</code> is blocked if the rule reads finality from cited certificates.</td></tr>
+<tr><td><strong>Censorship</strong></td><td>Staking actions are recognizable on chain, so they can be targeted. Stakers may be unable to <code>retarget</code> or <code>unbond</code>, and so stay exposed to a slash they tried to avoid.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td>A staking action can be undone and need resubmitting. A <code>create</code>, <code>unbond</code>, or <code>withdraw</code> may then miss its staking day.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>The same bond exists on both branches and may be handled differently on each.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td>The burn covers bonds delegated to a named finalizer within a window reaching back two staking days before activation. <code>retarget</code> therefore helps only if it happens before that window opens. <code>withdraw</code> also escapes the burn if it completes before activation, which requires that the unbond was already final.</td></tr>
+</tbody></table>
+</div>
+<h2 id="users"><a class="header" href="#users">Users</a></h2>
+<p><strong>Player:</strong> anyone who holds or transacts in <code>ZEC</code> without acting in another role. This includes exchanges and bridges as well as individuals. <strong>Direct payoff:</strong> none from the protocol. Users bear delays and rollback losses.</p>
+<div class="table-wrapper"><table><thead><tr><th>Choice</th><th>Options</th></tr></thead><tbody>
+<tr><td>Settlement</td><td><code>wait-final</code>: rely on funds only once final. <code>accept-confirmed</code>: rely on PoW confirmations. <code>pause</code>: stop accepting funds.</td></tr>
+<tr><td>Verification</td><td><code>run-node</code>, or <code>trust-service</code>: rely on someone else's node.</td></tr>
+<tr><td>Slash configs</td><td><code>adopt</code>, <code>decline</code>, or <code>wait-and-see</code>.</td></tr>
+<tr><td>Holding</td><td><code>hold</code> or <code>sell</code>.</td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Scenario</th><th>What the choices mean here</th></tr></thead><tbody>
+<tr><td><strong>Steady</strong></td><td><code>accept-confirmed</code> is faster, and <code>wait-final</code> is safer. Users of <code>trust-service</code> inherit someone else's choice.</td></tr>
+<tr><td><strong>Thin Quorum</strong></td><td>The same as <em>Steady</em>. Few users will notice, though this is when public pressure on stakers would do the most good.</td></tr>
+<tr><td><strong>Stall</strong></td><td><code>wait-final</code> has the same effect as <code>pause</code>. <code>accept-confirmed</code> users carry on with growing rollback exposure, so the two groups drift apart. Users may start to propose and debate a slash config.</td></tr>
+<tr><td><strong>Catch-Up</strong></td><td>The backlog settles as finality advances. Users decide whether to drop any slash config drafted during the stall.</td></tr>
+<tr><td><strong>Withheld Pointer</strong></td><td>The same settlement choices as <em>Stall</em>. A slash config does not help, because it punishes finalizers and the cause is miners.</td></tr>
+<tr><td><strong>Censorship</strong></td><td>Shield the transaction, raise the fee, or wait for a miner who does not censor. Beyond that, the remaining option is an <a href="./user-led-emergency-hardforks.html">emergency hard fork</a>.</td></tr>
+<tr><td><strong>Unfinalized Rollback</strong></td><td><code>accept-confirmed</code> users can lose funds they relied on, and <code>wait-final</code> users cannot. A double-spending attacker is also a user, colluding with miners.</td></tr>
+<tr><td><strong>Finality Conflict</strong></td><td>Choose a branch or <code>pause</code>. Agreeing on one branch has to happen outside the protocol.</td></tr>
+<tr><td><strong>Pending Slash Fork</strong></td><td><code>adopt</code>, <code>decline</code>, or <code>wait-and-see</code>. Each user does best on the side most others choose, so early public commitments carry extra weight.</td></tr>
+</tbody></table>
+</div>
+<h2 id="what-the-inventory-suggests"><a class="header" href="#what-the-inventory-suggests">What the Inventory Suggests</a></h2>
+<p>These observations follow from the tables above. They are hypotheses for the model to test, not results.</p>
+<ol>
+<li><strong>Choosing a good finalizer has no direct reward.</strong> A bond earns the same whichever finalizer it targets. Stakers hold finalizers accountable only to protect the shared income stream and to avoid a slash fork.</li>
+<li><strong>Retargeting can prevent a <em>Stall</em> but cannot end one.</strong> The roster is frozen during a <em>Stall</em>, so the only ways out are for enough voters to return or for a slash fork to remove the absent ones.</li>
+<li><strong>Not citing finality is cheap for miners.</strong> A miner who does so gives up 4% of the block's issuance and burns 48% that belonged to others, which is twelve times as much.</li>
+<li><strong>A <em>Stall</em> costs roles very unequally.</strong> Stakers and finalizers lose all of their protocol income. Miners lose the 4% bounty out of their 52%, which is about 8% of their issuance income.</li>
+<li><strong>Halting finality to keep out new deposits looks unprofitable.</strong> This is a concern raised in <a href="./finality-and-incentives.html">Finality &amp; Incentives</a>. The coalition would avoid being diluted, but it would also earn nothing while finality is halted.</li>
+<li><strong>Wallets and users have no direct payoff, yet several scenarios depend on them.</strong> This bears on the open question in the <a href="./incentives-model.html">Incentives Model</a> about how indirect an incentive can be and still count as a design mechanism.</li>
+</ol>
+<h2 id="fuzziness-nuance-and-gaps"><a class="header" href="#fuzziness-nuance-and-gaps">Fuzziness, Nuance, and Gaps</a></h2>
+<h3 id="scenario-boundaries"><a class="header" href="#scenario-boundaries">Scenario Boundaries</a></h3>
+<ul>
+<li><strong>A <em>Stall</em> has no exact start.</strong> Slow finality is a series of short stalls, and the Design Overview calls a flaky stall "a gradient, not a category." A model needs a cutoff, such as a number of consecutive blocks without a payout.</li>
+<li><strong>A <em>Thin Quorum</em> cannot be measured exactly.</strong> Nodes may hold different subsets of the votes behind a certificate. One missing signature proves nothing, while a long absence is only suggestive. What counts as a "sizable" finalizer also depends on how stake is distributed.</li>
+<li><strong><em>Withheld Pointer</em> is a matter of degree.</strong> A minority miner who does not cite finality burns payouts only in their own blocks. We treat that as <em>Steady</em> with fewer paying blocks.</li>
+<li><strong>Overlays are described one at a time.</strong> Three combinations seem most worth studying:
+<ul>
+<li><em>Stall</em> with <em>Unfinalized Rollback</em>, because the most history is exposed.</li>
+<li><em>Stall</em> with <em>Pending Slash Fork</em>, because this is the expected path to a slash.</li>
+<li><em>Censorship</em> with <em>Pending Slash Fork</em>, because stakers may be kept from leaving before the burn.</li>
+</ul>
+</li>
+<li><strong>Some outcomes cannot be scored.</strong> After a <em>Finality Conflict</em> or a contested slash fork there are two ledgers, each with its own <code>ZEC</code>. Comparing them needs market values, which assumption 1 excludes.</li>
+<li><strong>Roles act on different time scales.</strong> Miners act every block and finalizers every voting round. Most staker moves come once a week, which is about 24,000 blocks at Zcash's <a href="https://zips.z.cash/zip-0218">25-second target</a>. Slash forks take as long as people need to coordinate. A model has to choose a time step or nest several.</li>
+</ul>
+<h3 id="players"><a class="header" href="#players">Players</a></h3>
+<ul>
+<li><strong>A wallet is software more than a player.</strong> A first model could treat wallet choices as fixed settings that limit what stakers and users do, then vary the settings to see which ones matter.</li>
+<li><strong>Users are not uniform.</strong> An exchange and a casual holder differ in what they can lose, whether they run a node, and how much their slash config choice influences others. They may need to be two roles.</li>
+<li><strong>Roles overlap.</strong> A finalizer with a large bond of its own has more to lose than one relying on delegated stake. A custodian may stake customer funds, so that the party choosing is not the party at risk.</li>
+<li><strong>Mining pools are collapsed into one player.</strong> Pool operators choose block contents, while the owners of the hardware choose the pool. This resembles the relationship between finalizers and stakers, and it is not modeled.</li>
+<li><strong>Intent is hidden.</strong> An outage, an attack, and a precautionary halt all look like <code>withhold</code> and pay the same. Users deciding on a slash config have to guess which one they are seeing, so that decision needs a model with beliefs rather than full information.</li>
+<li><strong>"Guardian" is undefined.</strong> The Incentives Model outline pairs it with "Staker", but no other chapter uses it. We treat it as a synonym for staker.</li>
+</ul>
+<h3 id="rules-that-are-not-settled"><a class="header" href="#rules-that-are-not-settled">Rules That Are Not Settled</a></h3>
+<p>The payoffs above depend on these choices, and some chapters of this book currently disagree about them.</p>
+<div class="table-wrapper"><table><thead><tr><th>Rule</th><th>What is unclear</th><th>Behaviors affected</th></tr></thead><tbody>
+<tr><td>Issuance split</td><td><a href="../spec/rewards-distribution.html">Rewards Distribution</a> has a 50/50 split with no miner bounty and no withheld payouts. We follow the Design Overview.</td><td>Every direct payoff, and <code>cite-stale</code> in particular</td></tr>
+<tr><td>Sharing of finalizer commission</td><td>The Design Overview says "uniformly", which could mean equal shares. Rewards Distribution says in proportion to stake.</td><td><code>split</code>: equal shares would reward it, and proportional shares would not</td></tr>
+<tr><td>Base for finalizer commission</td><td>It could be measured against active-roster stake or total stake.</td><td>Targeting finalizers that are off the active roster</td></tr>
+<tr><td>Stake weights used for rewards</td><td>They could come from the finalized roster or the current PoW roster (<a href="https://github.com/ShieldedLabs/crosslink_book/issues/189">#189</a>).</td><td>Timing of <code>create</code> and <code>unbond</code></td></tr>
+<tr><td>Withdrawal rule</td><td><a href="../spec/bond-actions-and-states.html">Bond Actions and States</a> still lists a stricter rule as provisional. The update is tracked in <a href="https://github.com/ShieldedLabs/crosslink_book/issues/228">#228</a>.</td><td><code>withdraw</code> in every scenario where finality lags</td></tr>
+<tr><td>Source of finality for withdrawals</td><td>We assume the rule reads finality from certificates cited on the PoW chain.</td><td><code>withdraw</code> in <em>Withheld Pointer</em></td></tr>
+<tr><td>Exit delay compared with the slash window</td><td>The Design Overview gives a two-week minimum exit, but consecutive staking days are one week apart. It is unclear whether stake can exit before a slash reaches it.</td><td>Misbehaving, then using <code>unbond</code> and <code>withdraw</code></td></tr>
+<tr><td>Size of catch-up steps</td><td>Proposers could finalize near the tip or in steps (<a href="https://github.com/ShieldedLabs/crosslink_book/issues/8">#8</a>, <a href="https://github.com/ShieldedLabs/crosslink_book/issues/196">#196</a>).</td><td><code>propose-near-tip</code> and <code>propose-step</code></td></tr>
+<tr><td>Evidence of votes</td><td><a href="./terminology.html#crosslink-finality">Terminology</a> says the chain holds explicit voting records. The Design Overview says they cannot serve as evidence, and we follow it.</td><td><code>withhold</code> and <code>equivocate</code>, and how well stakers can <code>monitor</code></td></tr>
+<tr><td>Misbehavior that justifies a slash</td><td>Only failures to vote have been worked out.</td><td><code>equivocate</code> and <code>veto</code></td></tr>
+<tr><td>Stake needed for a <em>Finality Conflict</em></td><td>The Five Component Model says more than 2/3. In standard BFT analysis, 1/3 can be enough if the honest voters are split.</td><td><code>equivocate</code></td></tr>
+<tr><td>Staking actions after a chain split</td><td>Whether an action signed for one branch is also valid on the other is not specified.</td><td>Every staker move in <em>Finality Conflict</em> and after a contested slash fork</td></tr>
+</tbody></table>
+</div>
+<h3 id="behaviors-left-out"><a class="header" href="#behaviors-left-out">Behaviors Left Out</a></h3>
+<ul>
+<li><strong>Deals between players</strong>, such as bribing miners to censor, or finalizers sharing commission to attract stake. These could change several conclusions, since many of the direct incentives above are small or zero.</li>
+<li><strong>Profit from outside the protocol</strong>, such as double-spending an exchange, stealing from a bridge, or shorting <code>ZEC</code>. This is usually the reason for an attack.</li>
+<li><strong>Stolen or compromised stake.</strong> An attacker using stake they do not own has nothing to lose in a slash.</li>
+<li><strong>Stake that helps finalize its own exit.</strong> A coalition can vote to finalize its own <code>unbond</code> actions and then misbehave. This concern was raised with Rule B in <a href="https://github.com/ShieldedLabs/crosslink_book/issues/11">#11</a>.</li>
+<li><strong>Partial citing.</strong> A miner could cite a new certificate that is not the newest, leaving the newest for the next block. This might allow more paying blocks when certificates arrive unevenly, and it needs checking.</li>
+<li><strong>Network-level attacks</strong>, such as withholding block data, citing certificates that do not exist, or knocking finalizers offline.</li>
+<li><strong>Abuse of slash forks</strong>, such as false accusations or using the threat of a slash as leverage.</li>
+<li><strong>Entry, exit, and concentration over time.</strong> The choices to <code>mine</code> or <code>leave</code>, <code>create</code> or <code>stay-out</code>, and <code>hold</code> or <code>sell</code> are named above but not worked out per scenario, because they respond to expected income over long periods. The inventory also does not cover how finalizers compete for the last places on the active roster.</li>
+<li><strong>The later effect of burned rewards.</strong> Burned <code>ZEC</code> may be reissued through the NSM, which would return some of it to all roles.</li>
+<li><strong>Privacy costs of staking</strong>, and any special behavior around Crosslink's activation.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../concepts/incentives-model.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../concepts/incentive-estimates.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../concepts/incentives-model.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../concepts/incentive-estimates.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
