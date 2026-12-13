@@ -1,0 +1,270 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Glossary - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="concepts/consensus-verifiability.html"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="concepts/participant-behaviors.html"><strong aria-hidden="true">2.4.1.</strong> Participant Behaviors by Scenario</a></li><li class="chapter-item expanded "><a href="concepts/incentive-estimates.html"><strong aria-hidden="true">2.4.2.</strong> First-Order Incentive Estimates</a></li><li class="chapter-item expanded "><a href="concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.4.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/01-purpose.html"><strong aria-hidden="true">3.1.</strong> Purpose</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/02-one-paragraph-version.html"><strong aria-hidden="true">3.2.</strong> The one-paragraph version</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/03-proof-of-work-side.html"><strong aria-hidden="true">3.3.</strong> The proof-of-work side: the fat pointer and where it lives</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/04-bft-side.html"><strong aria-hidden="true">3.4.</strong> The BFT side: TFCs and σ</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/05-mutual-reference.html"><strong aria-hidden="true">3.5.</strong> Mutual reference and its consequences</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/06-bft-implementation.html"><strong aria-hidden="true">3.6.</strong> The BFT implementation</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/07-networking-and-sync.html"><strong aria-hidden="true">3.7.</strong> Networking and sync</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/08-bootstrap-and-activation.html"><strong aria-hidden="true">3.8.</strong> Bootstrap and activation</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/09-sticky-fork-choice.html"><strong aria-hidden="true">3.9.</strong> Sticky fork choice</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/10-kinds-of-finality.html"><strong aria-hidden="true">3.10.</strong> Kinds of finality and which ledger state is current</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/11-finalizers-and-rosters.html"><strong aria-hidden="true">3.11.</strong> Finalizers and rosters</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/12-delegation-bonds.html"><strong aria-hidden="true">3.12.</strong> Delegation bonds</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="spec/bond-actions-and-states.html"><strong aria-hidden="true">3.12.1.</strong> Bond Actions and States</a></li></ol></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/13-staking-days.html"><strong aria-hidden="true">3.13.</strong> Staking days</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/14-rewards.html"><strong aria-hidden="true">3.14.</strong> Rewards</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="spec/rewards-distribution.html"><strong aria-hidden="true">3.14.1.</strong> Rewards Distribution</a></li></ol></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/15-accounting.html"><strong aria-hidden="true">3.15.</strong> Accounting and the acceleration structure</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/16-social-slashing.html"><strong aria-hidden="true">3.16.</strong> Social slashing</a></li><li class="chapter-item expanded "><a href="crosslink-design-overview-20260914/open-questions.html"><strong aria-hidden="true">3.17.</strong> Open questions</a></li></ol></li><li class="chapter-item expanded "><a href="zips.html"><strong aria-hidden="true">4.</strong> ZIP Drafts (Work in Progress)</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">4.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">4.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">4.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">4.4.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="analysis.html"><strong aria-hidden="true">5.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="analysis/history.html"><strong aria-hidden="true">5.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">5.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">5.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="guides/tour.html"><strong aria-hidden="true">6.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="guides/tfl-lexicon.html"><strong aria-hidden="true">6.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="guides/finality-and-fork-choice.html"><strong aria-hidden="true">6.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><a href="glossary.html" class="active"><strong aria-hidden="true">7.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">8.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="editing/writing-style.html"><strong aria-hidden="true">8.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="editing/zips.html"><strong aria-hidden="true">8.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="editing/mermaid-styles.html"><strong aria-hidden="true">8.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="glossary"><a class="header" href="#glossary">Glossary</a></h1>
+<div class="draft-bar"><strong><span class="yellow">Unofficial draft.</span> <span class="red">WORK IN PROGRESS.</span></strong></div>
+<div class="draft-notice">
+<p>Like the <a href="./zips.html">ZIP drafts</a>, this list is maintained automatically, largely by AI coding agents, as Crosslink develops, and changes often. It is not an official statement or commitment by Shielded Labs.</p>
+</div>
+<p>Crosslink's terms, as the <a href="./zips.html">ZIP drafts</a> use them. "Code" gives the name the
+reference implementation uses where it differs; it appears nowhere else in the book's prose.
+<a href="./editing/zips.html#terms">Writing the ZIPs</a> says how this list is kept.</p>
+<p><strong>Activation stages (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>).</strong> The heights from which staking actions are valid (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>), whose stake selects the first roster (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>), and above which blocks may carry a fat pointer (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>). Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#activation-stages">Trailing Finality § Activation stages</a>. Code: <code>staking_height</code>, <code>roster_height</code>, <code>activation_height</code>.</p>
+<p><strong>BFT chain.</strong> The chain of trailing finality certificates that finalizers decide with bounded Tendermint. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#overview">Trailing Finality § Overview</a>.</p>
+<p><strong>BFT-final snapshot.</strong> The snapshot of the newest trailing finality certificate a node knows to be decided. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#bft-finality">Trailing Finality § BFT finality</a>. Code: <code>bft_final_snapshot</code>.</p>
+<p><strong>BFT height.</strong> A trailing finality certificate's position in the BFT chain, counted from 0. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#trailing-finality-certificates">Trailing Finality § Trailing finality certificates</a>. Code: <code>BftHeight</code>.</p>
+<p><strong>Bond.</strong> An amount locked and delegated to one finalizer, adding to its voting power and earning staking rewards. Also "delegation bond". Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#delegation-bonds">Staking § Delegation bonds</a>. Code: <code>DelegationBond</code>.</p>
+<p><strong>Bond key.</strong> The key whose signature authorizes staking actions on a bond. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#bond-keys">Staking § Bond keys</a>. Code: <code>BondKey</code>.</p>
+<p><strong>Bond state.</strong> Where a bond is in its life: active, unbonding, withdrawn or burned. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#bond-states">Staking § Bond states</a>. Code: <code>BondStatus</code>.</p>
+<p><strong>Bounded Tendermint.</strong> Crosslink's BFT protocol: a variant of Tendermint in which each node's memory stays bounded. Defined in <a href="./zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#overview">Bounded Tendermint § Overview</a>. Code: <code>tenderlink</code>, whose bounded engine is named D28.</p>
+<p><strong>Confirmation depth (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>).</strong> The number of proof-of-work headers a trailing finality certificate carries above its snapshot. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#snapshots-and-confirmation-depth">Trailing Finality § Snapshots and confirmation depth</a>. Code: <code>bc_confirmation_depth_sigma</code>.</p>
+<p><strong>Fat pointer.</strong> The field of a proof-of-work block header that names a trailing finality certificate and carries the finalizer signatures that decided it. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#fat-pointer">Trailing Finality § Fat pointer</a>. Code: <code>FatPointerToTFC</code>.</p>
+<p><strong>Finalizer.</strong> A participant that votes in bounded Tendermint, with voting power equal to the stake delegated to it. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#finalizers">Staking § Finalizers</a>. Code: validator, in <code>tenderlink</code>.</p>
+<p><strong>Finalizer address.</strong> A finalizer's public key with its signature consenting to act as a finalizer; bonds are delegated to it. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#finalizer-keys-and-signatures">Trailing Finality § Finalizer keys and signatures</a>. Code: <code>FinalizerAddress</code>.</p>
+<p><strong>Finalizer commission.</strong> The share of staking rewards paid to roster finalizers rather than to bonds. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#finalizer-commission">Staking § Finalizer commission</a>. Code: <code>FINALIZER_COMMISSION_DIVISOR</code>.</p>
+<p><strong>Inclusion Depth rule.</strong> A proof-of-work block may name a trailing finality certificate only if it lies at least <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> blocks above that certificate's snapshot. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#validity-of-proof-of-work-blocks">Trailing Finality § Validity of proof-of-work blocks</a>.</p>
+<p><strong>Last Final Snapshot rule.</strong> The snapshot of the certificate a proof-of-work block's fat pointer names is an ancestor of that block. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#validity-of-proof-of-work-blocks">Trailing Finality § Validity of proof-of-work blocks</a>.</p>
+<p><strong>Linearity rule.</strong> Each trailing finality certificate's snapshot is its parent certificate's snapshot or a descendant of it. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#validity-of-trailing-finality-certificates">Trailing Finality § Validity of trailing finality certificates</a>.</p>
+<p><strong>Local finality (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span>).</strong> The block a node treats as final; it moves only forward, along the node's best chain. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#local-finality">Trailing Finality § Local finality</a>. Code: <code>fin</code>.</p>
+<p><strong>Lockbox.</strong> A finalizer's ledger balance of earned commission, which a staking action turns into a bond. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#finalizer-lockboxes">Staking § Finalizer lockboxes</a>. Code: bank.</p>
+<p><strong>Proposer.</strong> The finalizer chosen, weighted by stake, to propose the certificate for one round of bounded Tendermint. Defined in <a href="./zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#proposer-selection">Bounded Tendermint § Proposer selection</a>.</p>
+<p><strong>Roster.</strong> The finalizers whose votes count at a BFT height, with their stake: the largest by stake, up to a fixed number. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#rosters">Staking § Rosters</a>. Code: <code>VotingRoster</code>, <code>active_roster_max_n</code>.</p>
+<p><strong>Slash fork.</strong> A rule set users adopt that terminates named finalizers from a given height and burns the bonds delegated to them. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#slash-forks">Staking § Slash forks</a>. Code: <code>SlashForkConfig</code>.</p>
+<p><strong>Snapshot.</strong> The proof-of-work block a trailing finality certificate finalizes: the parent of the first header it carries. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#snapshots-and-confirmation-depth">Trailing Finality § Snapshots and confirmation depth</a>. Code: <code>snapshot_block_hash</code>.</p>
+<p><strong>Staking action.</strong> The part of a transaction that creates, unbonds, withdraws or retargets a bond, or turns lockbox balance into a bond. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#staking-actions">Staking § Staking actions</a>. Code: <code>StakingAction</code>.</p>
+<p><strong>Staking action delay.</strong> The blocks that must pass between a bond's creation and its unbond, and between its unbond and its withdrawal: one more than a staking day's length, so the later action falls on a later staking day. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#staking-days">Staking § Staking days</a>. Code: <code>STAKING_ACTION_DELAY</code>.</p>
+<p><strong>Staking day.</strong> The window at the start of each staking period in which bonds can be created, unbonded and withdrawn. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#staking-days">Staking § Staking days</a>. Code: <code>STAKING_DAY_WINDOW</code>.</p>
+<p><strong>Staking period.</strong> The fixed number of blocks from one staking day to the next. Defined in <a href="./zips/draft-shieldedlabs-crosslink-staking.html#staking-days">Staking § Staking days</a>. Code: <code>STAKING_PERIOD</code>.</p>
+<p><strong>STP.</strong> Shielded Transport Protocol: the encrypted transport over which Crosslink nodes and finalizers talk. Defined in <a href="./zips/draft-shieldedlabs-crosslink-networking.html#transport">Network Protocol § Transport</a>. Code: <code>shielded_transport_pigeon</code>.</p>
+<p><strong>Tail Confirmation rule.</strong> The headers a trailing finality certificate carries are the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>-block tail of a valid proof-of-work chain. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#validity-of-trailing-finality-certificates">Trailing Finality § Validity of trailing finality certificates</a>.
+<strong>Trailing finality certificate (TFC).</strong> A block of the BFT chain. Decided by the finalizers, it finalizes one snapshot. Defined in <a href="./zips/draft-shieldedlabs-crosslink-finality.html#trailing-finality-certificates">Trailing Finality § Trailing finality certificates</a>. Code: <code>TFC</code>, <code>BftBlock</code>.</p>
+<p><strong>Vote namespace.</strong> Bytes appended to each vote before signing, so that a vote cast under one set of slash forks does not count under another. Defined in <a href="./zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#votes">Bounded Tendermint § Votes</a>. Code: <code>VoteNamespace</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="guides/finality-and-fork-choice.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="editing/writing-style.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="guides/finality-and-fork-choice.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="editing/writing-style.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="mermaid.min.js"></script>
+        <script src="mermaid-init.js"></script>
+        <script src="mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
