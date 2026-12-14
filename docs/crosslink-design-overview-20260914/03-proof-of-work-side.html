@@ -1,0 +1,286 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>The proof-of-work side: the fat pointer and where it lives - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="../overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="../overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/consensus-verifiability.html"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="../concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/participant-behaviors.html"><strong aria-hidden="true">2.4.1.</strong> Participant Behaviors by Scenario</a></li><li class="chapter-item expanded "><a href="../concepts/incentive-estimates.html"><strong aria-hidden="true">2.4.2.</strong> First-Order Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.4.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="../concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/01-purpose.html"><strong aria-hidden="true">3.1.</strong> Purpose</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/02-one-paragraph-version.html"><strong aria-hidden="true">3.2.</strong> The one-paragraph version</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/03-proof-of-work-side.html" class="active"><strong aria-hidden="true">3.3.</strong> The proof-of-work side: the fat pointer and where it lives</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/04-bft-side.html"><strong aria-hidden="true">3.4.</strong> The BFT side: TFCs and σ</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/05-mutual-reference.html"><strong aria-hidden="true">3.5.</strong> Mutual reference and its consequences</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/06-bft-implementation.html"><strong aria-hidden="true">3.6.</strong> The BFT implementation</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/07-networking-and-sync.html"><strong aria-hidden="true">3.7.</strong> Networking and sync</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/08-bootstrap-and-activation.html"><strong aria-hidden="true">3.8.</strong> Bootstrap and activation</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/09-sticky-fork-choice.html"><strong aria-hidden="true">3.9.</strong> Sticky fork choice</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/10-kinds-of-finality.html"><strong aria-hidden="true">3.10.</strong> Kinds of finality and which ledger state is current</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/11-finalizers-and-rosters.html"><strong aria-hidden="true">3.11.</strong> Finalizers and rosters</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/12-delegation-bonds.html"><strong aria-hidden="true">3.12.</strong> Delegation bonds</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/bond-actions-and-states.html"><strong aria-hidden="true">3.12.1.</strong> Bond Actions and States</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/13-staking-days.html"><strong aria-hidden="true">3.13.</strong> Staking days</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/14-rewards.html"><strong aria-hidden="true">3.14.</strong> Rewards</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/rewards-distribution.html"><strong aria-hidden="true">3.14.1.</strong> Rewards Distribution</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/15-accounting.html"><strong aria-hidden="true">3.15.</strong> Accounting and the acceleration structure</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/16-social-slashing.html"><strong aria-hidden="true">3.16.</strong> Social slashing</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/open-questions.html"><strong aria-hidden="true">3.17.</strong> Open questions</a></li></ol></li><li class="chapter-item expanded "><a href="../zips.html"><strong aria-hidden="true">4.</strong> ZIP Drafts (Work in Progress)</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">4.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">4.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">4.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">4.4.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">5.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">5.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">5.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">5.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">6.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/tfl-lexicon.html"><strong aria-hidden="true">6.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">6.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Engineering</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../FINALITY.html"><strong aria-hidden="true">7.1.</strong> Finality in Zebra Crosslink</a></li></ol></li><li class="chapter-item expanded "><a href="../glossary.html"><strong aria-hidden="true">8.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">9.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">9.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/zips.html"><strong aria-hidden="true">9.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">9.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<p><a id="part-ii"></a></p>
+<h1 id="part-ii--the-two-chains"><a class="header" href="#part-ii--the-two-chains">PART II — THE TWO CHAINS</a></h1>
+<p><a id="section-3"></a></p>
+<h2 id="3-the-proof-of-work-side-the-fat-pointer-and-where-it-lives"><a class="header" href="#3-the-proof-of-work-side-the-fat-pointer-and-where-it-lives">3. THE PROOF-OF-WORK SIDE: THE FAT POINTER AND WHERE IT LIVES</a></h2>
+<h3 id="what-the-fat-pointer-is"><a class="header" href="#what-the-fat-pointer-is">What the fat pointer is</a></h3>
+<p>The PoW chain carries, per block, a "fat pointer" to the BFT chain:</p>
+<ul>
+<li>a hash identifying a BFT certificate, and</li>
+<li>a set of Ed25519 signatures attesting to that certificate.</li>
+</ul>
+<p>The certificate is referenced by hash rather than embedded by value.</p>
+<p>All ledger state — balances, bonds, rosters — lives on the PoW chain. The BFT chain finalizes and holds no state of its own. Every payout, burn or slash is computed from what the PoW chain can observe about the BFT chain, and the fat pointer is the only window.</p>
+<details>
+<summary><strong>Rationale</strong>: why a hash, and why the signatures sit beside it</summary>
+<p>A certificate contains PoW headers, so embedding it in a PoW block would be recursive. Referring by hash breaks the recursion at the cost of the "not yet known" state discussed in section 5.</p>
+<p>The fat pointer exists because a certificate cannot carry its own signatures: the signatures are over the certificate, so they cannot be inside it. Several places for the signatures were considered; alongside the hash on the PoW side is the one settled on.</p>
+</details>
+<details>
+<summary><strong>Other details</strong>: fixed-size signature set</summary>
+<p>Whether the signature set could be made fixed-size with a different scheme is an open question (Part VI).</p>
+</details>
+<h3 id="where-in-the-pow-block-it-lives"><a class="header" href="#where-in-the-pow-block-it-lives">Where in the PoW block it lives</a></h3>
+<p>Which storage option to adopt is not yet settled (Part VI).</p>
+<details>
+<summary><strong>Implementation detail</strong>: the current approach</summary>
+<p>The current implementation modifies the block header directly and bumps the header version. (The version number is [TBC]; "version 5" was dictated but may be a confusion with transaction v5.)</p>
+</details>
+<details>
+<summary><strong>Other details</strong>: consultation with ZIP editors</summary>
+<p>A ZIP call on 2025-08-05 with Jack "str4d" Grigg and Daira-Emma established that this is possible but "fractally difficult", and that the options below should be weighed first. Jack has offered to review early designs.</p>
+</details>
+<details>
+<summary><strong>Rationale</strong>: why changing the header is hard</summary>
+<ul>
+<li>ASIC miners may have hardcoded header interpretation. Breaking most miners would structurally reduce PoW security.</li>
+<li>The version field has been used inconsistently in the wild (e.g. big-endian 4 and other small numbers). If mining follows the Stratum protocol of ZIP 301, a strict version == 4 is already required and a plain bump would work; if not, the little-endian signed value must still be positive, so the top bit is available as a flag (the approach ZIP 202 uses for "overwintered"). [TODO: survey actual version-field use on chain.]</li>
+<li>Exchanges and others may have custom parsers. SPV and lightwallet protocols are little used, and the mining-pool population is small enough to talk to individually, which may make this tractable.</li>
+</ul>
+</details>
+<details>
+<summary><strong>Implementation detail</strong>: storage options, in increasing order of change required</summary>
+<ul>
+<li><strong>a. Commit only.</strong> Do not store Crosslink data; add it to the tree behind the existing 32-byte commitment field whose meaning is versioned. Probably insufficient, since some data must actually be stored.</li>
+<li><strong>b. Coinbase sigscript.</strong> ~100 bytes, and the cap is far easier to raise than the header. Fits a 32-byte hash of the certificate but not signatures. Compatible with designs that ignore signatures on the PoW side, at the cost that a new PoW block's link cannot be verified as carrying the required votes without consulting an up-to-date PoS service.</li>
+<li><strong>c. Typed memo bundle on the coinbase transaction (all-zero key), committed to.</strong> Up to 16 KB — ample for the current signature format, perhaps not for anything post-quantum.</li>
+<li><strong>d. Modify the header directly (current approach).</strong> Daira-Emma's caution: unless notarization proofs are short and constant length they do not belong in the header, and putting them in the coinbase merges the indirection with one that is needed anyway to validate the block. A variable-length vector of 32-byte fields, length fixed by semantic version, is one shape.</li>
+<li><strong>e. Two-level header:</strong> a small fixed-size header committing to a variable-length non-transaction "sidecar" section that holds the Crosslink data and other things. Jack and Daira-Emma were both in favour if the pain of a breaking header change is being paid anyway; there is a backlog of things they would like to fix at the same time (promoting data currently back-doored through the commitment tree, etc.). Top-level headers should fit in a network MTU; if PoW is not in the fixed part, P2P may need care.</li>
+</ul>
+<p>A caveat for any option that keeps the data outside the header: PoS blocks cannot then use the PoW headers they carry to directly reach back-references to earlier PoS blocks.</p>
+</details>
+<details>
+<summary><strong>Other details</strong>: further reading</summary>
+<p>ZIP 200 (network upgrade mechanism); zcash issues #172, #5755, #1040.</p>
+</details>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../crosslink-design-overview-20260914/02-one-paragraph-version.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../crosslink-design-overview-20260914/04-bft-side.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../crosslink-design-overview-20260914/02-one-paragraph-version.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../crosslink-design-overview-20260914/04-bft-side.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>The BFT side: TFCs and σ - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../overview.html"><strong aria-hidden="true">1.</strong> Overview</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../overview/scope.html"><strong aria-hidden="true">1.1.</strong> Scope and Goals</a></li><li class="chapter-item expanded "><a href="../overview/design.html"><strong aria-hidden="true">1.2.</strong> Design Overview</a></li><li class="chapter-item expanded "><a href="../overview/deliverables.html"><strong aria-hidden="true">1.3.</strong> Engineering Deliverables</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">2.</strong> Concepts</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/consensus-verifiability.html"><strong aria-hidden="true">2.1.</strong> Consensus & Verifiability</a></li><li class="chapter-item expanded "><a href="../concepts/security-properties.html"><strong aria-hidden="true">2.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../concepts/five-component-model.html"><strong aria-hidden="true">2.3.</strong> The Five Component Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/user-led-emergency-hardforks.html"><strong aria-hidden="true">2.3.1.</strong> User-Led Emergency Hardforks</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/incentives-model.html"><strong aria-hidden="true">2.4.</strong> Incentives Model</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../concepts/participant-behaviors.html"><strong aria-hidden="true">2.4.1.</strong> Participant Behaviors by Scenario</a></li><li class="chapter-item expanded "><a href="../concepts/incentive-estimates.html"><strong aria-hidden="true">2.4.2.</strong> First-Order Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../concepts/penalty-for-failure-to-defend.html"><strong aria-hidden="true">2.4.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../concepts/finality-and-incentives.html"><strong aria-hidden="true">2.4.4.</strong> Finality & Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../concepts/ledger-state.html"><strong aria-hidden="true">2.5.</strong> Ledger State</a></li><li class="chapter-item expanded "><a href="../concepts/terminology.html"><strong aria-hidden="true">2.6.</strong> Terminology</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/01-purpose.html"><strong aria-hidden="true">3.1.</strong> Purpose</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/02-one-paragraph-version.html"><strong aria-hidden="true">3.2.</strong> The one-paragraph version</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/03-proof-of-work-side.html"><strong aria-hidden="true">3.3.</strong> The proof-of-work side: the fat pointer and where it lives</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/04-bft-side.html" class="active"><strong aria-hidden="true">3.4.</strong> The BFT side: TFCs and σ</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/05-mutual-reference.html"><strong aria-hidden="true">3.5.</strong> Mutual reference and its consequences</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/06-bft-implementation.html"><strong aria-hidden="true">3.6.</strong> The BFT implementation</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/07-networking-and-sync.html"><strong aria-hidden="true">3.7.</strong> Networking and sync</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/08-bootstrap-and-activation.html"><strong aria-hidden="true">3.8.</strong> Bootstrap and activation</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/09-sticky-fork-choice.html"><strong aria-hidden="true">3.9.</strong> Sticky fork choice</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/10-kinds-of-finality.html"><strong aria-hidden="true">3.10.</strong> Kinds of finality and which ledger state is current</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/11-finalizers-and-rosters.html"><strong aria-hidden="true">3.11.</strong> Finalizers and rosters</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/12-delegation-bonds.html"><strong aria-hidden="true">3.12.</strong> Delegation bonds</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/bond-actions-and-states.html"><strong aria-hidden="true">3.12.1.</strong> Bond Actions and States</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/13-staking-days.html"><strong aria-hidden="true">3.13.</strong> Staking days</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/14-rewards.html"><strong aria-hidden="true">3.14.</strong> Rewards</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../spec/rewards-distribution.html"><strong aria-hidden="true">3.14.1.</strong> Rewards Distribution</a></li></ol></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/15-accounting.html"><strong aria-hidden="true">3.15.</strong> Accounting and the acceleration structure</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/16-social-slashing.html"><strong aria-hidden="true">3.16.</strong> Social slashing</a></li><li class="chapter-item expanded "><a href="../crosslink-design-overview-20260914/open-questions.html"><strong aria-hidden="true">3.17.</strong> Open questions</a></li></ol></li><li class="chapter-item expanded "><a href="../zips.html"><strong aria-hidden="true">4.</strong> ZIP Drafts (Work in Progress)</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">4.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">4.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">4.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">4.4.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">5.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">5.1.</strong> Design Analysis History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">5.1.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">5.1.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">6.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">6.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/tfl-lexicon.html"><strong aria-hidden="true">6.2.</strong> A Visual Lexicon of the TFL Book</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">6.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Engineering</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../FINALITY.html"><strong aria-hidden="true">7.1.</strong> Finality in Zebra Crosslink</a></li></ol></li><li class="chapter-item expanded "><a href="../glossary.html"><strong aria-hidden="true">8.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">9.</strong> APPENDIX: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">9.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/zips.html"><strong aria-hidden="true">9.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">9.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<p><a id="section-4"></a></p>
+<h2 id="4-the-bft-side-tfcs-and-σ"><a class="header" href="#4-the-bft-side-tfcs-and-σ">4. THE BFT SIDE: TFCs AND σ</a></h2>
+<p>The unit of the BFT chain is a TFC. Each non-genesis TFC carries <code>headers_bc</code>: exactly <code>σ</code> PoW headers, deepest first. The block it finalizes (its "snapshot") is not among them. It is the parent of the first header, named by that header's parent hash. So the <code>σ</code> headers are the confirmations above the snapshot, and the snapshot is <code>σ</code>-confirmed by construction.</p>
+<pre><code class="language-text">snapshot(B) := the PoW genesis block      if B is the genesis TFC
+            := parent(B.headers_bc[0])    otherwise
+</code></pre>
+<p><code>σ</code> is a protocol parameter.</p>
+<details>
+<summary><strong>Implementation detail</strong>: the prototype's value of <code>σ</code></summary>
+<p>The prototype sets <code>σ</code> = 4. This value has not been checked for security or performance.</p>
+</details>
+<h3 id="tfc-validity-rules"><a class="header" href="#tfc-validity-rules">TFC validity rules</a></h3>
+<p>Beside the BFT protocol's own rules, a TFC <code>B</code> is valid only if:</p>
+<ul>
+<li><strong>Tail Confirmation:</strong> <code>B.headers_bc</code> is <code>σ</code> consecutive PoW headers, each naming the one below it as its parent and each carrying valid proof of work, and the deepest names as its parent a block the validator holds.</li>
+<li><strong>Strict Linearity:</strong> <code>snapshot(parent(B)) ≺bc snapshot(B)</code>, unless <code>parent(B)</code> is the genesis TFC. Final snapshots move strictly forward along one PoW chain, so a TFC never repeats its parent's snapshot. The exemption keeps the first TFC valid when its snapshot is the PoW genesis block, which is also the genesis TFC's snapshot.</li>
+</ul>
+<p>Tail Confirmation is objective: every validator checks the same headers the same way, whatever its own best chain. A validator must hold the snapshot; it never needs the blocks behind the headers. A proposal whose snapshot it does not hold is not yet determinable (section 5).</p>
+<details>
+<summary><strong>Rationale</strong>: why validators need the snapshot but not the blocks behind the headers</summary>
+<p>The headers are the proposer's best chain at proposal time, and the PoW chain may orphan them afterwards, after which no node can serve their blocks. The headers' own proof of work is the evidence of work a TFC carries. The snapshot is what the TFC finalizes, so a validator must hold it, with its ancestry, to place it on a chain.</p>
+</details>
+<details>
+<summary><strong>Rationale</strong>: why Linearity is strict</summary>
+<p>The <em>TFL Book</em>'s Linearity is non-strict, <code>snapshot(parent(B)) ⪯bc snapshot(B)</code>, and its honest proposer repeats its parent's headers when its own tail would break Linearity, because the underlying BFT protocol might need a minimum proposal rate. Tendermint does not: its nodes can all wait while none of them holds a valid proposal. Proof of work does not stop, so the wait ends with the next PoW block on a chain that contains the parent's snapshot. A repeated snapshot finalizes nothing new, so repeating would not end the wait sooner.</p>
+<p>Strict Linearity also rate-limits the BFT chain: it decides at most one TFC per new PoW snapshot, and anything a TFC carries, such as <code>do_not_include_until_bc_height</code>, waits for the PoW chain to advance.</p>
+</details>
+<h3 id="pow-block-validity-rules"><a class="header" href="#pow-block-validity-rules">PoW block validity rules</a></h3>
+<p>Beside Zcash's existing rules, a PoW block <code>H</code> is valid only if:</p>
+<ul>
+<li><strong>Valid Context:</strong> the TFC that <code>H.context_bft</code> names is valid.</li>
+<li><strong>Extension:</strong> <code>LF(parent(H)) ⪯bft LF(H)</code>, where <code>LF(H)</code> is the TFC that <code>H.context_bft</code> points at (section 5). A block never cites an older TFC than its parent does.</li>
+<li><strong>Last Final Snapshot:</strong> <code>snapshot(LF(H)) ⪯bc H</code>. The snapshot of the TFC a block cites lies on the block's own chain.</li>
+</ul>
+<p>Checking Last Final Snapshot takes a PoW → PoS → PoW lookup: resolve the pointer to its TFC, take the TFC's snapshot, and place it on the chain. A block whose snapshot is not yet known is deferred, not rejected.</p>
+<p>There is no Finality Depth rule and no Stalled Mode (section 10).</p>
+<details>
+<summary><strong>Implementation detail</strong>: block templates</summary>
+<p>Block templates apply the same tests, so a miner is never handed a TFC it could not include.</p>
+</details>
+<details>
+<summary><strong>Rationale</strong>: what Linearity and Last Final Snapshot each contribute</summary>
+<p>The <em>TFL Book</em>'s <a href="https://github.com/daira/tfl-book/blob/fe6e1d6f403f62da46c64e8f5a7db3cb188ffae2/src/design/crosslink/construction.md#L587-L594">informal safety argument</a> uses the two rules as follows:</p>
+<ul>
+<li><strong>Linearity, with the BFT protocol's Final Agreement,</strong> puts the snapshots of final TFCs on one PoW chain, which the Book says implies Assured Finality without any safety assumption about proof of work.</li>
+<li><strong>Last Final Snapshot, with the <code>σ</code> carried headers,</strong> makes each candidate final snapshot a <code>σ</code>-confirmed prefix of the observer's best chain, so proof of work's Prefix Agreement gives safety without any assumption about the BFT protocol.</li>
+<li><strong>Together</strong> they remove the sanitization of ledgers that Snap-and-Chat and Crosslink 1 needed (<a href="https://github.com/daira/tfl-book/blob/fe6e1d6f403f62da46c64e8f5a7db3cb188ffae2/src/design/crosslink/potential-changes.md#L320-L371">potential changes, lines 320–371</a>).</li>
+</ul>
+<p>The Book's safety section is <a href="https://github.com/daira/tfl-book/blob/fe6e1d6f403f62da46c64e8f5a7db3cb188ffae2/src/design/crosslink/security-analysis.md#L52-L54">marked as not updated for Crosslink 2</a>, and <a href="https://github.com/daira/tfl-book/blob/fe6e1d6f403f62da46c64e8f5a7db3cb188ffae2/src/design/crosslink/security-analysis.md#L281">a later edit</a> says Linearity so far contributes to security only heuristically. These arguments are sketches, not proofs.</p>
+</details>
+<h3 id="which-tfc-a-pow-block-cites"><a class="header" href="#which-tfc-a-pow-block-cites">Which TFC a PoW block cites</a></h3>
+<p>An honest miner chooses <code>H.context_bft</code> by the <em>TFL Book</em>'s <a href="https://github.com/daira/tfl-book/blob/fe6e1d6f403f62da46c64e8f5a7db3cb188ffae2/src/design/crosslink/construction.md#L705-L716">context-selection procedure</a>: among eligible valid TFC tips, a longest chain, with ties broken by final-snapshot score and then by hash. That is behaviour, not validity: reusing the parent's <code>context_bft</code> always satisfies the rules above. With no Finality Depth rule, this procedure is the only thing that makes a miner advance its context (section 10).</p>
+<h3 id="honest-proposal"><a class="header" href="#honest-proposal">Honest proposal</a></h3>
+<p>An honest proposer carries the <code>σ</code>-block tail of its own best chain, if that tail satisfies Strict Linearity against the parent TFC. Otherwise it makes no proposal, and starts no proposal timeouts, until a new PoW block makes one possible. It makes no proposal at all until its best chain is at least <code>σ</code> + 1 blocks long.</p>
+<p>A decision at PoW tip T therefore finalizes T - <code>σ</code>. Each decision advances the snapshot by however many PoW blocks arrived since the last decision, and jumps several blocks when decisions are slow.</p>
+<p>Honest proposal is behaviour, not a validity rule: a validator cannot tell whether the carried headers were the proposer's best-chain tail.</p>
+<details>
+<summary><strong>Other details</strong>: the rolling window is inherent</summary>
+<p>This rolling window is how the construction already works; it does not depend on incentives.</p>
+</details>
+<details>
+<summary><strong>Implementation detail</strong>: our proposer's clamp and when it declines</summary>
+<ul>
+<li>Our proposer clamps the snapshot to at most 40 blocks above the previous final snapshot. When the clamp binds, the proposal is a window of the best chain ending below its tip rather than its tail. The window still satisfies Tail Confirmation. The clamp is a proposer heuristic, not part of Crosslink 2 and not a validity rule: no validator checks it, so a proposal that advances further is still valid.</li>
+<li>Beside the Strict Linearity case, it also makes no proposal when the candidate would not improve on the last final snapshot, and when a PoW reorganization lands between reading the tip and reading the tail.</li>
+</ul>
+</details>
+<h3 id="linearity-and-pow-reorganizations"><a class="header" href="#linearity-and-pow-reorganizations">Linearity and PoW reorganizations</a></h3>
+<p>Let <code>B</code> be the newest final TFC. Linearity requires every later final snapshot to extend <code>snapshot(B)</code>. When a node's best chain reorganizes onto a branch that forks below <code>snapshot(B)</code>, the tail of that branch fails Linearity, so proposers on that branch make no proposal. Last Final Snapshot admits a block <code>H</code> on that branch only if <code>snapshot(LF(H))</code> lies on the branch, so <code>H</code> cannot cite <code>B</code> or any later final TFC, and <code>candidate(H)</code> (section 9) stays at or below the fork point. Finality for nodes on that branch resumes when a chain containing <code>snapshot(B)</code> becomes their best chain again. Under honest proposal at every PoW block, <code>snapshot(B)</code> sits about <code>σ</code> blocks below the proposer's tip, so a reorganization slightly deeper than <code>σ</code> reaches this case.</p>
+<h3 id="finality-lag"><a class="header" href="#finality-lag">Finality lag</a></h3>
+<p>A proposer at tip T carries headers T - <code>σ</code> + 1 through T, so the decided TFC's snapshot is T - <code>σ</code>. On the proposer's chain, the first PoW block that can cite that decision is T + 1, and only if its template was built after the decision arrived; then <code>candidate(T + 1)</code> = T - <code>σ</code>. So local finality trails the best tip by at least <code>σ</code> + 1 blocks in steady state. Every PoW block built from a template that predates the latest decision cites an older TFC and adds one more block of lag, and a decision that takes longer than a PoW block interval adds more.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../crosslink-design-overview-20260914/03-proof-of-work-side.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../crosslink-design-overview-20260914/05-mutual-reference.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../crosslink-design-overview-20260914/03-proof-of-work-side.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../crosslink-design-overview-20260914/05-mutual-reference.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
