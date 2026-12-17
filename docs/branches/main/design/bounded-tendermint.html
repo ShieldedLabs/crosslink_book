@@ -1,0 +1,274 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Bounded Tendermint - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../introduction/goals-and-scope.html"><strong aria-hidden="true">1.1.</strong> Goals and Scope</a></li><li class="chapter-item expanded "><a href="../introduction/security-properties.html"><strong aria-hidden="true">1.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../introduction/crosslink-in-brief.html"><strong aria-hidden="true">1.3.</strong> Crosslink in Brief</a></li></ol></li><li class="chapter-item expanded "><a href="../design.html"><strong aria-hidden="true">2.</strong> Design</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality.html"><strong aria-hidden="true">2.1.</strong> Trailing Finality</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality/two-chains.html"><strong aria-hidden="true">2.1.1.</strong> The Two Chains</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/chain-rules.html"><strong aria-hidden="true">2.1.2.</strong> Chain Rules</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/fork-choice.html"><strong aria-hidden="true">2.1.3.</strong> Fork Choice and Local Finality</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/finality-and-ledger-state.html"><strong aria-hidden="true">2.1.4.</strong> Finality and Ledger State</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/activation.html"><strong aria-hidden="true">2.1.5.</strong> Activation</a></li></ol></li><li class="chapter-item expanded "><a href="../design/bounded-tendermint.html" class="active"><strong aria-hidden="true">2.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../design/staking.html"><strong aria-hidden="true">2.3.</strong> Staking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/staking/finalizers-and-rosters.html"><strong aria-hidden="true">2.3.1.</strong> Finalizers and Rosters</a></li><li class="chapter-item expanded "><a href="../design/staking/bonds.html"><strong aria-hidden="true">2.3.2.</strong> Bonds</a></li><li class="chapter-item expanded "><a href="../design/staking/rewards.html"><strong aria-hidden="true">2.3.3.</strong> Rewards</a></li></ol></li><li class="chapter-item expanded "><a href="../design/slash-forks.html"><strong aria-hidden="true">2.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../design/network-protocol.html"><strong aria-hidden="true">2.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../zips.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">3.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">3.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">3.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html"><strong aria-hidden="true">3.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">3.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/security.html"><strong aria-hidden="true">4.1.</strong> Security</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/consensus-verifiability.html"><strong aria-hidden="true">4.1.1.</strong> Consensus Verifiability</a></li><li class="chapter-item expanded "><a href="../analysis/five-component-model.html"><strong aria-hidden="true">4.1.2.</strong> The Five Component Model</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/incentives.html"><strong aria-hidden="true">4.2.</strong> Incentives</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/incentives/participant-behaviors.html"><strong aria-hidden="true">4.2.1.</strong> Participant Behaviors</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/incentive-estimates.html"><strong aria-hidden="true">4.2.2.</strong> Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/penalty-for-failure-to-defend.html"><strong aria-hidden="true">4.2.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/finality-and-incentives.html"><strong aria-hidden="true">4.2.4.</strong> Finality and Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.3.</strong> Review History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.3.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.3.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/crosslink-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><a href="../glossary.html"><strong aria-hidden="true">6.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Appendix: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">7.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/zips.html"><strong aria-hidden="true">7.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">7.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="bounded-tendermint"><a class="header" href="#bounded-tendermint">Bounded Tendermint</a></h1>
+<p>Finalizers agree on one trailing finality certificate (TFC) for each BFT height by running Tendermint BFT with votes weighted by stake. This page explains how a height is decided and why the protocol is shaped as it is. The rules themselves are in the <a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html">Bounded Tendermint ZIP</a>.</p>
+<h2 id="what-the-finalizers-decide"><a class="header" href="#what-the-finalizers-decide">What the finalizers decide</a></h2>
+<p>Proof of work orders transactions. The BFT protocol decides only which snapshots of the proof-of-work chain are final, so the value a height decides is a TFC: a snapshot of the proof-of-work chain, given as a short run of block headers (see <a href="./trailing-finality/chain-rules.html">Chain Rules</a>). Each height is decided on its own. It starts when the previous height is decided, with no delay, and it ends with a decision that any node can check from signatures alone, without having taken part.</p>
+<p>Tendermint fits this job. It is a leader-based protocol for a small known set of voters. Its safety needs no assumption about timing, its liveness needs only that the network is eventually well behaved, and a decision is a single quorum of signed precommits, which fits in the fat pointer of a proof-of-work block.</p>
+<h2 id="who-votes-and-how-much-a-vote-counts"><a class="header" href="#who-votes-and-how-much-a-vote-counts">Who votes, and how much a vote counts</a></h2>
+<p>The voters at a height are the finalizers of its voting roster, the finalizers with the most stake, up to a fixed number (see <a href="./staking/finalizers-and-rosters.html">Finalizers and Rosters</a>). A finalizer's voting power is its stake, so the share of voting power an attacker holds equals the stake it puts at risk. Counting finalizers instead would let a holder who splits its stake vote once for every piece.</p>
+<p>Two thresholds do all the work. A quorum is more than two thirds of the voting power, and a witness set is more than one third. Any two quorums overlap in more than a third of the power, so they share a finalizer that is honest as long as the faulty finalizers hold less than a third. And the faulty finalizers alone can never form a witness set. The thresholds are strict, because stake is not a count of the form 3f + 1 and a threshold of exactly two thirds could let a few equivocators bring two values to a quorum.</p>
+<h2 id="a-round"><a class="header" href="#a-round">A round</a></h2>
+<p>Each height runs in rounds, and each round has a proposer, then a prevote step, then a precommit step.</p>
+<ol>
+<li><strong>Propose.</strong> The round's proposer sends a TFC it has built, or a value it was locked on in an earlier round. Proposers rotate through the roster, so every finalizer proposes once in every full turn of the roster whatever its stake, and an honest proposer always comes up within a bounded number of rounds. Whether to draw proposers in proportion to stake is open (see the TODO in <a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#proposer-selection">Proposer selection</a>).</li>
+<li><strong>Prevote.</strong> Each finalizer votes for the proposal if it is valid and the finalizer is willing to vote for it, and votes nil otherwise. A finalizer votes for at most one value in a round.</li>
+<li><strong>Precommit.</strong> A finalizer that sees a quorum of prevotes for the proposal precommits it, and locks on it. A finalizer that sees a quorum of nil prevotes, or whose prevote timer runs out, precommits nil.</li>
+</ol>
+<p>A quorum of precommits for a value in a round decides it. The ZIP's <a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#rounds-and-steps">Rounds and steps</a> section lists every rule.</p>
+<p>For example, take four finalizers of equal stake, with F0 the proposer. F0 proposes a TFC, F0, F1 and F2 prevote for it, and F3, whose proof-of-work chain lacks a block the TFC needs, prevotes nil. Three of four is a quorum, so F0, F1 and F2 precommit and lock on the value. Their three precommits are a quorum of precommits, and the height is decided, whatever F3 did.</p>
+<h2 id="locks-keep-a-decision-from-being-undone"><a class="header" href="#locks-keep-a-decision-from-being-undone">Locks keep a decision from being undone</a></h2>
+<p>A finalizer that precommits a value locks on it, and in later rounds prevotes only that value or a re-proposal that comes with proof that a quorum prevoted something newer. A value decided in one round was precommitted, and so locked, by a quorum, and a quorum overlaps every other quorum in a finalizer that stays locked. A different value therefore cannot gather a quorum in a later round unless a member of the first quorum broke its lock. This is Tendermint's own agreement argument, and it uses quorum overlap, locks and signatures, not timing.</p>
+<p>One change follows from keeping only the votes of the current round: a proposer that re-proposes a value from an earlier round sends the prevote certificate that justifies it, so that every finalizer can check the claim.</p>
+<h2 id="when-a-round-fails"><a class="header" href="#when-a-round-fails">When a round fails</a></h2>
+<p>A proposer may be offline, slow or faulty, and a finalizer cannot tell which. Three timers, for proposing, prevoting and precommitting, bound how long a finalizer waits in each step, and each grows with the round number, so that from some round on the timers outlast any message delay and a round with an honest proposer goes through. Once a quorum of precommits has arrived without agreeing on a value, and the precommit timer has run out, the finalizer starts the next round.</p>
+<p>A finalizer that has missed messages catches up without a clock agreed between finalizers. Each finalizer announces every round it enters with a signed round entry vote, and a finalizer that holds votes from a witness set of finalizers in a later round joins that round at once, since at least one of them is honest. A finalizer sends its own votes again until it leaves the round, because the network may lose a message.</p>
+<h2 id="validity-and-the-voting-rule"><a class="header" href="#validity-and-the-voting-rule">Validity and the voting rule</a></h2>
+<p>Tendermint was written for a validity test that every correct process answers the same way at every time. Crosslink's test does not behave like that, in two ways, and the protocol takes each into account without changing Tendermint's safety argument.</p>
+<ul>
+<li><strong>Validity depends on blocks a finalizer may not have yet.</strong> A TFC is valid if the headers it names form a proper snapshot (see <a href="./trailing-finality/chain-rules.html">Chain Rules</a>), and a finalizer can judge that only when it holds the blocks the question needs. A value is therefore valid, invalid, or not yet determinable. A finding of valid or invalid is final. A value that is not yet determinable is judged again as blocks arrive, and may become valid or invalid, but never changes after that. A finalizer that cannot accept a proposal yet prevotes nil, and may still lock on, adopt or decide the value later if it proves valid.</li>
+<li><strong>The voting rule depends on what the finalizer has seen.</strong> Beyond valid, an honest finalizer votes for a TFC only if it fits the finalizer's own best chain (see <a href="./trailing-finality/fork-choice.html">Fork Choice and Local Finality</a>). This answer is not final and is never recorded. While it is no, the finalizer behaves as if the votes had not arrived yet, and the step's timer casts nil. A decision does not ask it: a quorum has already voted.</li>
+</ul>
+<p>The ZIP defines both under <a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#validity-and-the-voting-rule">Validity and the voting rule</a>, and Trailing Finality defines the questions themselves: <a href="../zips/draft-shieldedlabs-crosslink-finality.html#validity-of-trailing-finality-certificates">validity</a> and <a href="../zips/draft-shieldedlabs-crosslink-finality.html#voting-on-trailing-finality-certificates">voting</a>.</p>
+<p>A height can therefore wait for proof of work and for no other cause: a proposer proposes only when its headers satisfy the chain rules, which can wait on one proof-of-work block. Liveness assumes the blocks a proposal needs reach the honest finalizers soon after the proposal does, and that the proof-of-work chain they follow stays stable to the confirmation depth.</p>
+<h2 id="deciding-and-what-a-decision-leaves"><a class="header" href="#deciding-and-what-a-decision-leaves">Deciding, and what a decision leaves</a></h2>
+<p>When a finalizer holds a proposal and a quorum of precommits for it in one round, it decides the TFC for that height, drops its lock and starts the next height. A node that took no part decides the same way from a decision message: a proposal, and precommits of distinct roster members that make a quorum. The <a href="../zips/draft-shieldedlabs-crosslink-finality.html#fat-pointer">fat pointer</a> of the TFC is built from that certificate.</p>
+<p>The outcome is agreed, but the exact set of signatures is not. Peers hold different quorums of the same round's precommits and build different, equally valid fat pointers for one TFC. This shapes the rest of Crosslink: nothing may depend on who voted for what. No finalizer is paid for a vote or punished for a missing one, and no rule burns stake for what a vote set shows (see <a href="./staking/rewards.html">Rewards</a> and <a href="./slash-forks.html">Slash Forks</a>).</p>
+<h2 id="equivocation-and-restarts"><a class="header" href="#equivocation-and-restarts">Equivocation and restarts</a></h2>
+<p>A finalizer equivocates when it signs two different prevotes or two different precommits in one round, or when a proposer signs two different proposals for one round. Any node can check two such messages against the roster of the height, so they are evidence. The protocol does not punish on it, because a rule that burned stake automatically would let a software bug, a duplicated key or a bad release destroy bonds with no human judgement. Users decide whether to terminate a finalizer, by a slash fork, which equivocation evidence can inform.</p>
+<p>The risk the protocol does guard against is accidental. A finalizer writes to durable storage, and confirms the write reached the disk, before it signs any message, so that after a crash or restart it signs the same message again rather than a different one. A finalizer that has lost records of heights it may have signed at stays silent until its chain has passed them, and a key signs from one node only.</p>
+<h2 id="messages-and-finding-finalizers"><a class="header" href="#messages-and-finding-finalizers">Messages and finding finalizers</a></h2>
+<p>Proposals, votes, round entry votes and the statuses that tell a peer where a finalizer is travel as signed messages on the live channel of the network, described in <a href="./network-protocol.html">Network Protocol</a>. A finalizer proves it holds a roster key to each peer with a signed hello, and sends its votes to the peers that proved they hold roster keys. A status is only a hint: it lets a peer send the one missing piece, and since every vote and certificate in a message is checked on its own, a false status costs only bandwidth.</p>
+<p>Proposals, votes and their signers are public. A finalizer's network address can reveal where it runs, and a finalizer that wants to hide its address can connect through a relay it controls.</p>
+<h2 id="what-is-open"><a class="header" href="#what-is-open">What is open</a></h2>
+<p>The voting roster's size, the timeouts and the proposal size limit for Mainnet are not yet chosen, and the signed bytes of messages under post-quantum finalizer keys are not yet specified. The TODO lines in the ZIP list them.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../design/trailing-finality/activation.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../design/staking.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../design/trailing-finality/activation.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../design/staking.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Finality and Ledger State - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../../highlight.css">
+        <link rel="stylesheet" href="../../tomorrow-night.css">
+        <link rel="stylesheet" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../introduction/goals-and-scope.html"><strong aria-hidden="true">1.1.</strong> Goals and Scope</a></li><li class="chapter-item expanded "><a href="../../introduction/security-properties.html"><strong aria-hidden="true">1.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../../introduction/crosslink-in-brief.html"><strong aria-hidden="true">1.3.</strong> Crosslink in Brief</a></li></ol></li><li class="chapter-item expanded "><a href="../../design.html"><strong aria-hidden="true">2.</strong> Design</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../design/trailing-finality.html"><strong aria-hidden="true">2.1.</strong> Trailing Finality</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../design/trailing-finality/two-chains.html"><strong aria-hidden="true">2.1.1.</strong> The Two Chains</a></li><li class="chapter-item expanded "><a href="../../design/trailing-finality/chain-rules.html"><strong aria-hidden="true">2.1.2.</strong> Chain Rules</a></li><li class="chapter-item expanded "><a href="../../design/trailing-finality/fork-choice.html"><strong aria-hidden="true">2.1.3.</strong> Fork Choice and Local Finality</a></li><li class="chapter-item expanded "><a href="../../design/trailing-finality/finality-and-ledger-state.html" class="active"><strong aria-hidden="true">2.1.4.</strong> Finality and Ledger State</a></li><li class="chapter-item expanded "><a href="../../design/trailing-finality/activation.html"><strong aria-hidden="true">2.1.5.</strong> Activation</a></li></ol></li><li class="chapter-item expanded "><a href="../../design/bounded-tendermint.html"><strong aria-hidden="true">2.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../../design/staking.html"><strong aria-hidden="true">2.3.</strong> Staking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../design/staking/finalizers-and-rosters.html"><strong aria-hidden="true">2.3.1.</strong> Finalizers and Rosters</a></li><li class="chapter-item expanded "><a href="../../design/staking/bonds.html"><strong aria-hidden="true">2.3.2.</strong> Bonds</a></li><li class="chapter-item expanded "><a href="../../design/staking/rewards.html"><strong aria-hidden="true">2.3.3.</strong> Rewards</a></li></ol></li><li class="chapter-item expanded "><a href="../../design/slash-forks.html"><strong aria-hidden="true">2.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../../design/network-protocol.html"><strong aria-hidden="true">2.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../../zips.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">3.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">3.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">3.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../../zips/draft-shieldedlabs-crosslink-slash-forks.html"><strong aria-hidden="true">3.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">3.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../analysis/security.html"><strong aria-hidden="true">4.1.</strong> Security</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../analysis/consensus-verifiability.html"><strong aria-hidden="true">4.1.1.</strong> Consensus Verifiability</a></li><li class="chapter-item expanded "><a href="../../analysis/five-component-model.html"><strong aria-hidden="true">4.1.2.</strong> The Five Component Model</a></li></ol></li><li class="chapter-item expanded "><a href="../../analysis/incentives.html"><strong aria-hidden="true">4.2.</strong> Incentives</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../analysis/incentives/participant-behaviors.html"><strong aria-hidden="true">4.2.1.</strong> Participant Behaviors</a></li><li class="chapter-item expanded "><a href="../../analysis/incentives/incentive-estimates.html"><strong aria-hidden="true">4.2.2.</strong> Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../../analysis/incentives/penalty-for-failure-to-defend.html"><strong aria-hidden="true">4.2.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../../analysis/incentives/finality-and-incentives.html"><strong aria-hidden="true">4.2.4.</strong> Finality and Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../../analysis/history.html"><strong aria-hidden="true">4.3.</strong> Review History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.3.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.3.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../../guides/crosslink-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of Crosslink</a></li><li class="chapter-item expanded "><a href="../../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><a href="../../glossary.html"><strong aria-hidden="true">6.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Appendix: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../../editing/writing-style.html"><strong aria-hidden="true">7.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../../editing/zips.html"><strong aria-hidden="true">7.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../../editing/mermaid-styles.html"><strong aria-hidden="true">7.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="finality-and-ledger-state"><a class="header" href="#finality-and-ledger-state">Finality and Ledger State</a></h1>
+<p>This page explains what "final" means to a node, what a wallet is told, and which ledger state
+consensus reads. The ZIP defines the rules in <a href="../../zips/draft-shieldedlabs-crosslink-finality.html#finality">Finality</a>
+and <a href="../../zips/draft-shieldedlabs-crosslink-finality.html#wallets-and-light-clients">Wallets and light clients</a>.</p>
+<h2 id="the-quantities-a-node-tracks"><a class="header" href="#the-quantities-a-node-tracks">The quantities a node tracks</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>Quantity</th><th>What it is</th><th>Kind</th></tr></thead><tbody>
+<tr><td>Best chain</td><td>The chain <a href="fork-choice.html">sticky fork choice</a> selects.</td><td>Node-local.</td></tr>
+<tr><td>Candidate of a block</td><td>The lower of the snapshot of the TFC the block names and the block <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> below it.</td><td>A function of the block and its ancestry.</td></tr>
+<tr><td>Local finality, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span></td><td>Moves to the candidate of the best tip; never backward.</td><td>Node-local.</td></tr>
+<tr><td>BFT-final snapshot</td><td>The snapshot of the newest decided TFC the node holds.</td><td>The same on every node that holds the same TFCs.</td></tr>
+</tbody></table>
+</div>
+<p>Two relations hold. Local finality is always on the best chain, and under Linearity and the
+agreement of the BFT chain it is at or below the BFT-final snapshot, because it is at or below the
+snapshot of some decided TFC and those snapshots lie on one chain.</p>
+<p>The BFT-final snapshot is what a decision of the finalizers has finalized. It may lie on a chain the
+node does not consider best, for any length of time, and the node reaches it only by switching to
+that chain on work alone. Local finality is what the node itself treats as final. It reaches the
+BFT-final snapshot only through the node's own best chain: a block that names the decision must be
+on that chain, and the snapshot must be <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep on it.</p>
+<p>No quantity of the protocol lies between the best tip and local finality. A block above local
+finality is confirmed to a proof-of-work depth and is not final.</p>
+<h2 id="the-finality-gap"><a class="header" href="#the-finality-gap">The finality gap</a></h2>
+<p>The finality gap is the number of blocks of the best chain above local finality. The protocol
+places no bound on it.</p>
+<ul>
+<li>A chain can fall behind in what it cites at no cost in validity, because naming the parent's TFC
+is always valid. While the BFT chain is live, local finality advances because miners name the
+latest decided TFC, which is behaviour and not a rule. A miner with enough hash rate to dominate
+the best chain can withhold progress of finality.</li>
+<li>Local finality trails the best tip by at least <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> blocks in steady state. A proposer at
+tip <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span> finalizes the block at height <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>, and the first block that can name that
+decision is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. Every block built from a template that predates the latest decision names an
+older TFC and adds a block of lag, and a decision slower than a block interval adds more.</li>
+<li>During a stall of the BFT chain the best chain keeps accepting ordinary transactions, and their
+exposure to rollback grows with the gap.</li>
+</ul>
+<p>A bound on the gap would stop the proof-of-work chain, or at least its spending, during every stall
+of the BFT chain, since no citation can shorten the distance to a snapshot while no TFC is decided.
+A halted chain has serious security problems, and any loss of best-chain liveness allows
+tail-thrashing attacks on the unfinalized tail. An attacker who could stall the BFT chain would stop
+the coin, which is a bigger harm than the lag a bound prevents. Crosslink therefore keeps the chain
+and its spending live through every stall, and accepts the unbounded gap. An application that
+wants more than confirmation depth and less than a stop has no view that is both available and
+guaranteed to contain local finality except the best chain itself.</p>
+<h2 id="what-wallets-and-light-clients-are-told"><a class="header" href="#what-wallets-and-light-clients-are-told">What wallets and light clients are told</a></h2>
+<p>A node offers wallets these views:</p>
+<div class="table-wrapper"><table><thead><tr><th>View</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Best tip</td><td>The tip of the best chain.</td><td>The result of fork choice.</td></tr>
+<tr><td>Confirmed</td><td>A block of the best chain at a stated depth.</td><td>Proof-of-work confirmation only.</td></tr>
+<tr><td>Final</td><td>Local finality.</td><td>No value before activation.</td></tr>
+<tr><td>Block status</td><td>Local finality and the best chain together.</td><td>Final if at or below local finality; in the best chain, with its confirmations, if above it; otherwise not in the best chain, which includes unknown blocks.</td></tr>
+<tr><td>Transaction status</td><td>The status of its block.</td><td>A mempool transaction has no block status.</td></tr>
+<tr><td>Notification</td><td>A change of local finality.</td><td>Sent after local finality is stored.</td></tr>
+</tbody></table>
+</div>
+<p>Block and transaction status read local finality and the best chain at one moment, so an answer
+never mixes two. A confirmed block is never presented as final, and a wallet shows confirmation
+depth apart from finality.</p>
+<p>A final block is not removed from its node's best chain, and any two honest nodes' final blocks are
+prefix-compatible: one is an ancestor of the other, or they are equal. That holds under proof of
+work's agreement at depth <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> alone. A node that is behind reports an ancestor of what a node
+that is ahead reports, and only the reporting node has checked its statement. A confirmed block
+promises what proof of work promises: as safe as the depth and the honest hash rate make it. It
+conflicts with local finality only if proof of work's agreement at depth <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> has failed.</p>
+<p>A node that has just started or been offline holds an old local finality. Every block at or below
+it is still final, so what it reports is true, but a client that takes the node's word for the
+present state would learn nothing recent. A node therefore reports finality only once it is
+synced: its best chain contains a checkpoint block that its release names, its local finality is at
+or above that block, and the time in the header of its local finality is recent. Until then it
+reports confirmation only. The recency limit is undecided; the ZIP leaves it as a <code>TODO</code> under
+<a href="../../zips/draft-shieldedlabs-crosslink-finality.html#finality-for-wallets">Finality for wallets</a>.</p>
+<p>A light client holds a header chain. It can check, without trusting its server, the proof of work
+and total work of the headers, that a header's commitments bind a given fat pointer, that a TFC
+matches its fat pointer and links its headers to a snapshot on the client's chain, and, given the
+roster and the hot keys in force, that the signers hold more than two thirds of the stake. It
+cannot check local finality, which is a node's private memory, so "final" from a server is that
+server's claim. What it can check is that a block is at or below the snapshot of a TFC whose fat
+pointer is valid and bound by a header of its own best header chain. A client downloads about
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> headers for each TFC it checks, and takes the roster and hot keys from the server. What
+commitment would let it check those is open; see <a href="../../zips/draft-shieldedlabs-crosslink-finality.html#light-client-protocol">Light client
+protocol</a>.</p>
+<h2 id="ledger-state"><a class="header" href="#ledger-state">Ledger state</a></h2>
+<p>Every change to ledger state is computed from proof-of-work blocks and the data they refer to. That
+includes balances, bonds and rosters. A block at any height has one unambiguous ledger state, which a
+node computes from the block's own ancestry. A hard fork by <a href="../slash-forks.html">slash fork</a> changes
+how the roster is computed, but within any one set of consensus rules the roster stays a function
+of proof-of-work state.</p>
+<p>Finality is the one fact about a block that is known only from a later block: one whose fat pointer
+names a decided TFC with a snapshot at or above it. That later block shows that finalizers holding
+more than two thirds of the stake signed for the snapshot. Whether the node treats the block as
+final also depends on the node's own best chain, as described above.</p>
+<h3 id="consensus-never-reads-local-finality"><a class="header" href="#consensus-never-reads-local-finality">Consensus never reads local finality</a></h3>
+<p>Honest nodes reach the same chain through different histories, so their local finalities are
+prefix-compatible and not equal. A roster, a voting power or a slash fork membership read from
+local finality would differ between honest validators at the same BFT height, and prefix
+compatibility is not enough for a consensus input: it needs a proof that every validator derives
+the same value. So every quantity that all nodes must compute identically comes from objective chain
+data. In particular:</p>
+<ul>
+<li><strong>Rosters.</strong> The roster, voting power and slash fork membership for BFT height <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> are read from
+the bonds at the snapshot of the TFC at height <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. BFT agreement fixes that TFC, its snapshot
+is a function of the headers it carries, and the bonds at a block are a function of its
+ancestry, so every validator that holds those blocks derives the same roster. The snapshot
+generally lies above local finality and may be off the best chain, so a node reads it from the
+synced chain that leads to the BFT-final snapshot. A stall of the BFT chain freezes the roster:
+the roster of the height awaiting a decision does not change, however the bonds change meanwhile.
+See <a href="../staking/finalizers-and-rosters.html">Finalizers and Rosters</a>.</li>
+<li><strong>Rewards.</strong> Every proof-of-work block pays its rewards, whatever the state of finality (see
+<a href="../staking/rewards.html">Rewards</a>).</li>
+<li><strong>Staking actions.</strong> The actions in a block are validated against the chain of that block.</li>
+<li><strong>Withdrawals.</strong> A withdrawal is valid only if the chain it extends has finalized enough, which a
+node reads from the TFCs the chain names and never from local finality (see
+<a href="../staking/bonds.html">Bonds</a>).</li>
+</ul>
+<p>The ZIP states the rules in <a href="../../zips/draft-shieldedlabs-crosslink-finality.html#ledger-state">Ledger
+state</a>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../design/trailing-finality/fork-choice.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../design/trailing-finality/activation.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../design/trailing-finality/fork-choice.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../design/trailing-finality/activation.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../mermaid.min.js"></script>
+        <script src="../../mermaid-init.js"></script>
+        <script src="../../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>

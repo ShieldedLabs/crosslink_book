@@ -1,0 +1,288 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Slash Forks - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../introduction/goals-and-scope.html"><strong aria-hidden="true">1.1.</strong> Goals and Scope</a></li><li class="chapter-item expanded "><a href="../introduction/security-properties.html"><strong aria-hidden="true">1.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../introduction/crosslink-in-brief.html"><strong aria-hidden="true">1.3.</strong> Crosslink in Brief</a></li></ol></li><li class="chapter-item expanded "><a href="../design.html"><strong aria-hidden="true">2.</strong> Design</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality.html"><strong aria-hidden="true">2.1.</strong> Trailing Finality</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality/two-chains.html"><strong aria-hidden="true">2.1.1.</strong> The Two Chains</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/chain-rules.html"><strong aria-hidden="true">2.1.2.</strong> Chain Rules</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/fork-choice.html"><strong aria-hidden="true">2.1.3.</strong> Fork Choice and Local Finality</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/finality-and-ledger-state.html"><strong aria-hidden="true">2.1.4.</strong> Finality and Ledger State</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/activation.html"><strong aria-hidden="true">2.1.5.</strong> Activation</a></li></ol></li><li class="chapter-item expanded "><a href="../design/bounded-tendermint.html"><strong aria-hidden="true">2.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../design/staking.html"><strong aria-hidden="true">2.3.</strong> Staking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/staking/finalizers-and-rosters.html"><strong aria-hidden="true">2.3.1.</strong> Finalizers and Rosters</a></li><li class="chapter-item expanded "><a href="../design/staking/bonds.html"><strong aria-hidden="true">2.3.2.</strong> Bonds</a></li><li class="chapter-item expanded "><a href="../design/staking/rewards.html"><strong aria-hidden="true">2.3.3.</strong> Rewards</a></li></ol></li><li class="chapter-item expanded "><a href="../design/slash-forks.html" class="active"><strong aria-hidden="true">2.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../design/network-protocol.html"><strong aria-hidden="true">2.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../zips.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">3.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">3.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">3.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html"><strong aria-hidden="true">3.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">3.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/security.html"><strong aria-hidden="true">4.1.</strong> Security</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/consensus-verifiability.html"><strong aria-hidden="true">4.1.1.</strong> Consensus Verifiability</a></li><li class="chapter-item expanded "><a href="../analysis/five-component-model.html"><strong aria-hidden="true">4.1.2.</strong> The Five Component Model</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/incentives.html"><strong aria-hidden="true">4.2.</strong> Incentives</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/incentives/participant-behaviors.html"><strong aria-hidden="true">4.2.1.</strong> Participant Behaviors</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/incentive-estimates.html"><strong aria-hidden="true">4.2.2.</strong> Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/penalty-for-failure-to-defend.html"><strong aria-hidden="true">4.2.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/finality-and-incentives.html"><strong aria-hidden="true">4.2.4.</strong> Finality and Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.3.</strong> Review History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.3.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.3.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/crosslink-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><a href="../glossary.html"><strong aria-hidden="true">6.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Appendix: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">7.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/zips.html"><strong aria-hidden="true">7.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">7.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="slash-forks"><a class="header" href="#slash-forks">Slash Forks</a></h1>
+<p>Crosslink has no automatic slashing. When users judge that finalizers have failed, they punish them with a slash fork: a hard fork that each user adopts by naming the failed finalizers in the configuration of their node. The fork removes those finalizers from voting and burns the bonds delegated to them. The rules are specified in the <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html">Slash Forks ZIP</a>.</p>
+<h2 id="why-users-decide"><a class="header" href="#why-users-decide">Why users decide</a></h2>
+<p>Finality is worth having only if failing at it has a price, and in a Tendermint-style protocol that price is usually automatic slashing. Crosslink cannot make it automatic. Finalizers decide by votes that the proof-of-work chain does not see in full, two valid proof-of-work chains can disagree about which votes happened, and "well behaved" is not a precise property. A stall cannot be proven permanent from inside the protocol, since a finalizer that comes back a minute later has not, in hindsight, stalled for ever. An automatic rule could cover provable double signing, but not the stalls and censorship that matter most for liveness, and it could punish an honest finalizer for a network partition or a software bug. The judgement is left to the people who bear the loss, helped by tools that inform them but cannot decide for them. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#why-users-decide">Why users decide</a>.</p>
+<p>This is the last step of the accountability chain described in <a href="../analysis/five-component-model.html">The Five Component Model</a>. Finalizers prevent rollbacks, and stakers hold finalizers accountable by moving their bonds. Users, collectively, hold stakers accountable: if stakers fail in that duty, users can disempower and punish them with an emergency user-led hard fork. A slash fork is that power used in a structured way, with a tested implementation and few inputs, and not as an ad hoc code change made under time pressure.</p>
+<p>The design is a stick held in reserve. If misbehaviour is visible early, delegators retarget their bonds away before the burn window opens, and the finalizer loses its stake to the threat and not to a fork. A delegator who stays on a failed finalizer accepts the risk. This works only if delegators expect users to adopt a fork, so the norm has to be known in advance and adopting a fork has to be cheap.</p>
+<h2 id="when-a-slash-fork-is-legitimate"><a class="header" href="#when-a-slash-fork-is-legitimate">When a slash fork is legitimate</a></h2>
+<p>Crosslink asks the Zcash community to agree in advance on a norm for emergency user-led hard forks, so that there is less confusion and debate when one is called for. The protocol does not enforce the norm; its force comes from the community upholding it.</p>
+<ul>
+<li>A fork answers failures of layer-1 security: a failure to prevent rollback or double spending, to keep the network live, or to preserve censorship resistance, including would-be miners, finalizers or stakers being systematically kept from taking part.</li>
+<li>A fork does not answer application-layer failures such as wallet bugs, bridge exploits, custodial failures or user mistakes, and it is never a way to reverse thefts or make users whole.</li>
+<li>Holding a large share of hash power, finalization power or stake is not a violation. A fork must not disadvantage anyone solely for being large, and it is not a means to settle governance disputes, monetary policy or ordinary protocol changes.</li>
+<li>A fork is narrow: it addresses only the failure, avoids collateral change, and preserves the state of honest users.</li>
+</ul>
+<p>Whether a case in which nothing has stalled but permanently absent finalizers keep the voting share near two thirds falls within the norm is open; the ZIP records it as a <code>TODO</code>.</p>
+<h2 id="what-a-slash-fork-changes"><a class="header" href="#what-a-slash-fork-changes">What a slash fork changes</a></h2>
+<p>A slash fork rule has three parts: an activation height on the proof-of-work chain, a BFT height, and the set of finalizers it terminates. It has no amount to tune, because a fraction is a parameter users would disagree about, and no free-form code change, because the space of possible edits is too large for users to agree on and exposes edge cases that corrupt state. With so few choices, users who see the same failure converge on the same rule without negotiating. The operator names each finalizer by its signed finalizer address, so a mistyped key cannot burn the bonds of an unrelated finalizer. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#why-a-small-rule">Why a small rule</a>.</p>
+<p>A node with no rules in its configuration is not on a slash fork, and every slash fork is a hard fork: nothing in consensus, no finalizer and no miner triggers one. The rules take effect in two places.</p>
+<ul>
+<li>On the BFT chain, from the rule's BFT height, the terminated finalizers leave the voting roster. The finalizers ranked just below the cut take their places, and the quorum is computed on the reduced roster, so the remaining finalizers can reach two thirds again. A terminated finalizer remains a finalizer: if stake delegated to it after the burn ranks high enough, it returns to the roster. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#excluding-terminated-finalizers">Excluding terminated finalizers</a>.</li>
+<li>On the proof-of-work chain, at the activation height, the bonds delegated to the terminated finalizers are burned, along with their lockboxes. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#burning-bonds">Burning bonds</a>.</li>
+</ul>
+<p>The voting roster after a slash is a function of the finalized snapshot of the previous certificate and the rules alone. It cannot depend on staking actions up to the proof-of-work tip, or on the highest certificate the proof-of-work chain points at, because Bounded Tendermint assumes every finalizer has the same roster and different chains may validly disagree about recent proof-of-work. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#rationale-for-the-voting-roster-and-the-vote-namespace">Rationale for the voting roster and the vote namespace</a>.</p>
+<h2 id="what-burns"><a class="header" href="#what-burns">What burns</a></h2>
+<p>Most staking actions already on the chain are unrelated to any terminated finalizer. Reclaiming them would be unjust, would need extra machinery, and in a long stall would look like a very large reorganization. A slash fork therefore respects them, and burns only the bonds delegated to a terminated finalizer in a window of about five days before the activation height on the Crosslink test network, together with the finalizer's own lockbox. Burned value moves to no one, so nobody gains by causing a burn.</p>
+<p>The window exists because of how bonds leave. If only the bonds delegated at the activation height burned, a delegator who saw misbehaviour coming could unbond, wait out the staking action delay, withdraw and be gone before the burn. The window is the shortest one in which no bond that was delegated can have withdrawn by the activation height, and every activation height is a multiple of the staking period so that one length serves every rule. A bond that retargets away from the terminated finalizer inside the window still burns, so stake cannot hop to a safe finalizer at the last moment, while a retarget before the window costs nothing and is a delegator's own act of accountability. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#the-slash-window">The slash window</a>.</p>
+<p>The finalizer's lockbox burns too. Otherwise a terminated finalizer could convert its accumulated commission into a fresh bond after the activation height, keep its stake and its way back onto the roster, and only its delegators would be punished. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#rationale-for-the-burn">Rationale for the burn</a>.</p>
+<p>For example, let finalizer T be terminated at activation height A.</p>
+<ul>
+<li>A bond delegated to T throughout the window burns.</li>
+<li>A bond unbonded from T inside the window burns, because its earliest withdrawal falls after A.</li>
+<li>A bond retargeted from T to another finalizer inside the window burns, and so does one retargeted onto T.</li>
+<li>A bond that left T before the window opened does not burn, and neither does one created on T at or after A.</li>
+</ul>
+<p>The <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#worked-example">worked example</a> in the ZIP follows eight such bonds with block heights.</p>
+<h2 id="bridging-the-fork"><a class="header" href="#bridging-the-fork">Bridging the fork</a></h2>
+<p>A slash fork has to move BFT and proof-of-work at different moments without disturbing either. After a stall, proof-of-work blocks keep naming the last certificate decided before the stall. Once enough finalizers adopt the fork, the reduced roster produces new certificates, and these must not reach proof-of-work before the activation height, or part of the network would follow a chain the rest does not yet accept.</p>
+<p>Each trailing finality certificate therefore carries the slash fork rules that take effect at its BFT height and a slash fork activation height, and a proof-of-work block may name a certificate only if the block is at or above that height. The activation height never decreases along the BFT chain and rises only in a certificate that carries rules, so a proposer cannot hold back every later certificate without a rule that every honest node has adopted. Between its BFT height and the activation height the BFT layer keeps deciding certificates under the new roster, while proof-of-work carries on as before; from the activation height proof-of-work blocks name the new certificates. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#slash-forks-in-trailing-finality-certificates">Slash forks in trailing finality certificates</a> and the <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#rationale-for-the-slash-fork-activation-height">Rationale for the slash fork activation height</a>.</p>
+<h2 id="keeping-the-two-sides-apart"><a class="header" href="#keeping-the-two-sides-apart">Keeping the two sides apart</a></h2>
+<p>Votes are signed together with a namespace, a hash of every slash fork rule in force at their BFT height. A node on a different set of rules sees only votes it cannot verify, so the two sides split cleanly at the BFT height and cannot be led across the fork by a mix of the two sets of votes. The namespace covers every rule in force and not only the newest, so a node that has missed an earlier rule cannot take part in a later one. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#vote-namespace">Vote namespace</a>.</p>
+<h2 id="adopting-a-fork"><a class="header" href="#adopting-a-fork">Adopting a fork</a></h2>
+<p>Operators adopt a rule by adding it to their configuration, and a node must carry every rule in force on the chain it follows, including past ones, because the votes it checks are signed under a namespace that covers them all. Three choices keep adoption safe. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#adopting-a-slash-fork">Adopting a slash fork</a>.</p>
+<ul>
+<li>The BFT height lies above every height already decided, since a certificate decided below it was signed under a namespace that does not include the rule.</li>
+<li>The activation height lies beyond the newest block the chain has finalized, and far enough ahead that users, miners and finalizers can adopt the rule first.</li>
+<li>The rule does not terminate every finalizer on the roster at its BFT height, because no certificate can be decided with an empty roster.</li>
+</ul>
+<p>If adoption is incomplete the chain splits. Below the BFT height both sides agree. At it, the nodes that adopted the rule decide a certificate the others reject, and two BFT chains form. From the activation height the bond states differ, and the proof-of-work chain splits when a miner builds on a block that the other side rejects. A node that later adopts the rule reconverges with the fork, losing nothing if it decided no certificate at the BFT height or above, which is the case in the stall a slash fork answers. The protocol does not decide which chain is canonical: a fork that most users, miners and finalizers adopt behaves like a network upgrade, and one that few adopt leaves two chains with no clear successor. That is the intended pressure. A fork needs the agreement of essentially every node, so its design pushes users toward few choices and an early, visible case. See <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#divergence-and-reconvergence">Divergence and reconvergence</a>.</p>
+<h2 id="scenarios"><a class="header" href="#scenarios">Scenarios</a></h2>
+<ul>
+<li><strong>Outright stall.</strong> BFT stops, and the offline participants are identifiable. The information every node has stays consistent, so this is the easy case, though an operator may be in the next case without knowing it.</li>
+<li><strong>Flaky stall.</strong> BFT stalls, resumes and stalls again; this is a gradient, not a category. Certificates can be decided between the choice of a BFT height and the adoption of the rule. Those at or above the BFT height are invalid under the rule, so operators choose a rule with a higher BFT height and adopt that one.</li>
+<li><strong>Spring cleaning.</strong> Nothing stalls, but the stake-weighted share of finalizers that actually vote drifts toward two thirds because some are permanently gone. The fork then acts as a deadline by which stakers must move, more than as a punishment.</li>
+</ul>
+<h2 id="open-questions"><a class="header" href="#open-questions">Open questions</a></h2>
+<p>The ZIP's <a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html#open-issues">Open issues</a> record what is undecided: how the BFT chain recovers when a fork leaves the roster of its BFT height empty, how nodes announce an intended fork to their peers before it activates, and whether a spring clean falls within the norm above.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../design/staking/rewards.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../design/network-protocol.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../design/staking/rewards.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../design/network-protocol.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>

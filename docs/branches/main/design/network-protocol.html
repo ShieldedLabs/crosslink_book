@@ -1,0 +1,260 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Network Protocol - Shielded Labs Crosslink</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../draft-notice.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('light')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded "><a href="../introduction.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../introduction/goals-and-scope.html"><strong aria-hidden="true">1.1.</strong> Goals and Scope</a></li><li class="chapter-item expanded "><a href="../introduction/security-properties.html"><strong aria-hidden="true">1.2.</strong> Security Properties</a></li><li class="chapter-item expanded "><a href="../introduction/crosslink-in-brief.html"><strong aria-hidden="true">1.3.</strong> Crosslink in Brief</a></li></ol></li><li class="chapter-item expanded "><a href="../design.html"><strong aria-hidden="true">2.</strong> Design</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality.html"><strong aria-hidden="true">2.1.</strong> Trailing Finality</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/trailing-finality/two-chains.html"><strong aria-hidden="true">2.1.1.</strong> The Two Chains</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/chain-rules.html"><strong aria-hidden="true">2.1.2.</strong> Chain Rules</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/fork-choice.html"><strong aria-hidden="true">2.1.3.</strong> Fork Choice and Local Finality</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/finality-and-ledger-state.html"><strong aria-hidden="true">2.1.4.</strong> Finality and Ledger State</a></li><li class="chapter-item expanded "><a href="../design/trailing-finality/activation.html"><strong aria-hidden="true">2.1.5.</strong> Activation</a></li></ol></li><li class="chapter-item expanded "><a href="../design/bounded-tendermint.html"><strong aria-hidden="true">2.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../design/staking.html"><strong aria-hidden="true">2.3.</strong> Staking</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../design/staking/finalizers-and-rosters.html"><strong aria-hidden="true">2.3.1.</strong> Finalizers and Rosters</a></li><li class="chapter-item expanded "><a href="../design/staking/bonds.html"><strong aria-hidden="true">2.3.2.</strong> Bonds</a></li><li class="chapter-item expanded "><a href="../design/staking/rewards.html"><strong aria-hidden="true">2.3.3.</strong> Rewards</a></li></ol></li><li class="chapter-item expanded "><a href="../design/slash-forks.html"><strong aria-hidden="true">2.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../design/network-protocol.html" class="active"><strong aria-hidden="true">2.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../zips.html"><strong aria-hidden="true">3.</strong> Specification</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-finality.html"><strong aria-hidden="true">3.1.</strong> Trailing Finality</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html"><strong aria-hidden="true">3.2.</strong> Bounded Tendermint</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-staking.html"><strong aria-hidden="true">3.3.</strong> Staking</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-slash-forks.html"><strong aria-hidden="true">3.4.</strong> Slash Forks</a></li><li class="chapter-item expanded "><a href="../zips/draft-shieldedlabs-crosslink-networking.html"><strong aria-hidden="true">3.5.</strong> Network Protocol</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis.html"><strong aria-hidden="true">4.</strong> Analysis</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/security.html"><strong aria-hidden="true">4.1.</strong> Security</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/consensus-verifiability.html"><strong aria-hidden="true">4.1.1.</strong> Consensus Verifiability</a></li><li class="chapter-item expanded "><a href="../analysis/five-component-model.html"><strong aria-hidden="true">4.1.2.</strong> The Five Component Model</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/incentives.html"><strong aria-hidden="true">4.2.</strong> Incentives</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/incentives/participant-behaviors.html"><strong aria-hidden="true">4.2.1.</strong> Participant Behaviors</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/incentive-estimates.html"><strong aria-hidden="true">4.2.2.</strong> Incentive Estimates</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/penalty-for-failure-to-defend.html"><strong aria-hidden="true">4.2.3.</strong> Penalty for Failure to Defend</a></li><li class="chapter-item expanded "><a href="../analysis/incentives/finality-and-incentives.html"><strong aria-hidden="true">4.2.4.</strong> Finality and Incentives</a></li></ol></li><li class="chapter-item expanded "><a href="../analysis/history.html"><strong aria-hidden="true">4.3.</strong> Review History</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design.html"><strong aria-hidden="true">4.3.1.</strong> 2025-12-11: Mechanism Design Audit</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="../analysis/history/2025-12-11-mech-design/proposal.html"><strong aria-hidden="true">4.3.1.1.</strong> Proposal</a></li></ol></li></ol></li></ol></li><li class="chapter-item expanded "><div><strong aria-hidden="true">5.</strong> Guides</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../guides/tour.html"><strong aria-hidden="true">5.1.</strong> A Visual Tour of Zcash Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/crosslink-lexicon.html"><strong aria-hidden="true">5.2.</strong> A Visual Lexicon of Crosslink</a></li><li class="chapter-item expanded "><a href="../guides/finality-and-fork-choice.html"><strong aria-hidden="true">5.3.</strong> A Visual Guide to Finality and Fork Choice</a></li></ol></li><li class="chapter-item expanded "><a href="../glossary.html"><strong aria-hidden="true">6.</strong> Glossary</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded "><div><strong aria-hidden="true">7.</strong> Appendix: Editing This Book</div></li><li><ol class="section"><li class="chapter-item expanded "><a href="../editing/writing-style.html"><strong aria-hidden="true">7.1.</strong> Writing Style</a></li><li class="chapter-item expanded "><a href="../editing/zips.html"><strong aria-hidden="true">7.2.</strong> Writing the ZIPs</a></li><li class="chapter-item expanded "><a href="../editing/mermaid-styles.html"><strong aria-hidden="true">7.3.</strong> Mermaid Common Styles</a></li></ol></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Shielded Labs Crosslink</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="network-protocol"><a class="header" href="#network-protocol">Network Protocol</a></h1>
+<p>Crosslink nodes talk to each other over STP, an encrypted transport over UDP in which each node is identified by a public key, and run NewNet on top of it. This page explains what NewNet carries and why it is built as it is. The message formats and what a node owes a peer that sends one are in the <a href="../zips/draft-shieldedlabs-crosslink-networking.html">Network Protocol ZIP</a>.</p>
+<h2 id="why-crosslink-needs-its-own-protocol"><a class="header" href="#why-crosslink-needs-its-own-protocol">Why Crosslink needs its own protocol</a></h2>
+<p>Crosslink adds a second chain, the chain of TFCs, to Zcash's block chain, and a second kind of node, the finalizer, whose votes must reach each other within seconds. The Zcash peer-to-peer protocol was built for one chain in which every block has one parent, so a suffix that connects to a known ancestor is enough to validate everything in it. It has no message for a vote, a decided TFC or a node's proof that it holds a finalizer key, and it runs over TCP, which suits long transfers and suits neither short, frequent messages nor nodes that must find each other across firewalls.</p>
+<p>With two chains, each needs the other to make progress. A decided TFC names proof-of-work blocks, and blocks carry certificates that change the state a TFC is checked against. A node that is far behind needs to catch up on both chains, and to know which of its peers' claims about their chains are worth following. Syncing quickly is part of security, because a node that stays behind cannot judge confirmation depth.</p>
+<p>NewNet gives Crosslink nodes a transport and a message set designed for both chains. The Network Protocol ZIP is what a second implementation needs to interoperate: the bytes of each message and what the receiver checks. How often a node sends a message, how many peers it keeps and how much it caches are the node's own policy.</p>
+<h2 id="the-transport"><a class="header" href="#the-transport">The transport</a></h2>
+<p>Nodes use STP: connections open with a Noise handshake, after which each side knows the other's key and both hold the same handshake hash. STP carries unordered, best-effort messages, with forward error correction and congestion control, and a node uses one endpoint, one key and one port for all its protocols. It gives each connection three channels: live BFT messages, small control messages, and bulk data such as blocks. A connection's bandwidth is shared between its busy channels, so a vote never waits behind a block, which matters because a vote that arrives late is of no use. Encryption and authentication belong to the transport, so the key a finalizer proves is bound to the connection.</p>
+<p>Every message starts with a byte that selects its family: the base protocol, which does not depend on BFT, Crosslink's extensions to it, or the BFT family. A node ignores a message whose type it does not know, so a node that runs only the base protocol ignores what it does not need, and a node can tell a message of a later version from a malformed one.</p>
+<h2 id="finding-peers"><a class="header" href="#finding-peers">Finding peers</a></h2>
+<p>A node starts from configured initial peers and learns more from the address lists that nodes exchange. An address is only a hint: it may be false, and a connection counts as one to a key only if the handshake shows that key. A node behind a firewall asks a peer that is connected to its target to arrange a hole punch, so that both sides send to each other and the connection opens.</p>
+<p>A finalizer is found like any other peer. A peer is known to be a given finalizer only after it proves, on the connection, that it holds that finalizer's voting key.</p>
+<h2 id="relaying-blocks-and-transactions"><a class="header" href="#relaying-blocks-and-transactions">Relaying blocks and transactions</a></h2>
+<p>Relay is by pull. A node tells its peers what it holds, and a peer asks for what it lacks. A peer never receives a block or transaction it already has, and a node never accepts more than it asked for. The status a node sends for blocks lists the blocks near its tip including competing branches, because Crosslink's fork choice depends on which branches exist. A node that is far behind a peer is sent a window of the peer's best chain, just past the last block they share, and the next window as it advances. Everything a status lists is a claim: a node validates a block fully before it relays it and drops a peer that sends an invalid one.</p>
+<h2 id="syncing-the-chain-of-tfcs"><a class="header" href="#syncing-the-chain-of-tfcs">Syncing the chain of TFCs</a></h2>
+<p>A decided TFC travels as data, together with its fat pointer. A node that is catching up asks for ranges of decided heights and checks each one itself against the voting roster of that height, so it trusts no peer and need not join the BFT protocol to follow the chain. Fetching ranges lets it catch up as fast as the blocks that cite the TFCs, rather than one height per round trip of the BFT protocol. A decided height is data, not a vote, and a node that receives one does not vote on it.</p>
+<h2 id="choosing-whom-to-follow"><a class="header" href="#choosing-whom-to-follow">Choosing whom to follow</a></h2>
+<p>A node that believes the peer with the highest claimed tip downloads forever from one that lies. A node therefore asks a peer to prove the total work of the chain it claims. Every block header commits to the root of a history tree of the blocks before it, and every node of the tree carries the total work beneath it, so the peer can show a sample of blocks at random offsets into the work, each with the path that joins it to the root. A chain padded with invented work fails the sampling in proportion to the padding, and the node never downloads the chain to find out.</p>
+<p>The proof only chooses where block downloads start. It never makes a block valid, because every block is validated fully when it arrives, and a peer whose proof or blocks do not verify is dropped. It does not check difficulty adjustment: a sound check needs the blocks before each sample proven against the same root, which roughly triples a proof and buys little, since a forged proof only delays a node's downloads from honest peers until the honest chain outgrows the claim. A node does not download from a peer that proves a chain conflicting with its own finalized chain, even a heavier one.</p>
+<h2 id="bft-messages-and-finalizer-identity"><a class="header" href="#bft-messages-and-finalizer-identity">BFT messages and finalizer identity</a></h2>
+<p>A finalizer's votes, proposals and statuses travel as BFT-family messages, specified in the <a href="../zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#wire-encoding">Bounded Tendermint ZIP</a> and explained in <a href="./bounded-tendermint.html">Bounded Tendermint</a>. A proposal is at most about a megabyte, a few hundred times the size of a vote. It travels whole inside one frame on the bulk channel, so the receiver checks its hash once, and the proposer signs only its header, so a receiver can tell who proposed before reading the body.</p>
+<p>To show that it holds a voting key, a finalizer signs the connection's handshake hash and sends the signature in a hello. A signature over a fresh handshake hash cannot be replayed on another connection and ties the voting key to the transport key of the connection. A receiver keeps at most one connection for each seat of the voting roster, and ignores every BFT message from a connection that has not proved a seat. The cost is a privacy one: the proof links the address of a connection to the voting key, for every peer of the connection, so a finalizer that wants its address hidden connects through a relay it controls.</p>
+<p>A status that tells a peer where a finalizer is in the protocol is only a hint. A peer that sees one sends the single frame the finalizer lacks, and a false status costs the sender bandwidth and the receiver nothing, since every vote and certificate in a frame is checked on its own.</p>
+<p>BFT messages start once a node's best chain reaches the height whose stake selects the first roster (see <a href="./trailing-finality/activation.html">Activation</a>). Before that, a node sends base-family messages only.</p>
+<h2 id="coexistence-with-zcashs-protocol"><a class="header" href="#coexistence-with-zcashs-protocol">Coexistence with Zcash's protocol</a></h2>
+<p>NewNet carries only what Crosslink nodes understand. The blocks and transactions it carries are Zcash's, and what a node receives is validated by Zcash's rules unchanged. Whether NewNet replaces the Zcash peer-to-peer protocol on Mainnet or the two run side by side is open (see the ZIP's <a href="../zips/draft-shieldedlabs-crosslink-networking.html#coexistence-with-the-zcash-peer-to-peer-protocol">coexistence section</a>).</p>
+<h2 id="what-is-open"><a class="header" href="#what-is-open">What is open</a></h2>
+<p>The wire specification of STP is to be cited, and whether it becomes a ZIP of its own is open. How nodes limit what they reveal about their mempool to peers they do not know is open. The encodings of voting keys and signatures under post-quantum keys, and the Mainnet limits, are not yet specified. The ZIP's TODO lines list them.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../design/slash-forks.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../zips.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../design/slash-forks.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../zips.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../mermaid.min.js"></script>
+        <script src="../mermaid-init.js"></script>
+        <script src="../mermaid-common-styles.js"></script>
+
+
+    </div>
+    </body>
+</html>
