@@ -495,9 +495,7 @@
     classDef fin stroke:#8e24aa,stroke-width:7px
     class P5 fin
 </pre>
-<p>The node's current chain ends at <code>P8</code>, and <code>fin = P5</code>. It switches from its current chain to a new one if and only if the following holds. A chain of equal work does not displace the current one.</p>
-<pre><code class="language-text">fin ⪯ new  and  work(new) &gt; work(current)
-</code></pre>
+<p>The node's current chain ends at <code>P8</code>, and <code>fin = P5</code>. The node applies Zcash fork choice only to eligible chains that contain <code>P5</code>.</p>
 <ul>
 <li><strong><code>Q9</code>: more work, contains <code>fin = P5</code>.</strong> Switch. Raw work-based fork choice does the same.</li>
 <li><strong><code>C9</code>: more work, forks at <code>P3</code>, below <code>fin</code>.</strong> No switch, whatever C's work. Raw fork choice switches and leaves <code>fin</code> off <code>best</code>.</li>
