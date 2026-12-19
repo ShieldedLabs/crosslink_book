@@ -1295,11 +1295,10 @@ Finality and Fork Choice</a> draws the reorganization cases.</p>
 <p>A node keeps track of its best chain and the block it treats as final, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span>. It applies
 Zcash fork choice only to eligible chains that contain <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span>. Two nodes that see the same
 chains in a different order can finalize different blocks and choose different best chains.</p>
-<p>A BFT decision never changes the best chain directly. It can change which block a fat pointer
-names, and so the candidate of a chain, below.</p>
-<p>Proof of work keeps choosing the chain. The BFT chain only raises a floor, and only to blocks the
-node's own work-selected chain has buried <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep, so a decision never causes a switch. The
-node refuses any chain that would make it abandon a block it has reported as final, even if that
+<p>Under F2, a BFT decision cannot directly change the best chain. A node waiting for a missing TFC
+can finish checking a block when the TFC arrives. If the chain becomes eligible, the node applies
+the same Zcash fork-choice rules to it.</p>
+<p>The node refuses any chain that would make it abandon a block it has reported as final, even if that
 chain dominates and the node gives up its own liveness. While the BFT chain stalls, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span>
 stays where it is and Zcash fork choice continues above it.</p>
 <h2 id="how-local-finality-moves"><a class="header" href="#how-local-finality-moves">How local finality moves</a></h2>
@@ -2772,13 +2771,11 @@ Validity of proof-of-work blocks).</li>
 <h3 id="best-chain"><a class="header" href="#best-chain">Best chain</a></h3>
 <p>Rule F1. A node MUST hold <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathit">best</span></span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span> with
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathsf">fin</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⪯</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathit">best</span></span></span></span></span> at all times.</p>
-<p>Rule F2. A node MUST apply the Zcash fork-choice rules (§ 3.3 ‘The Block Chain’
-<sup class="footnote-reference"><a href="#protocol-blockchain">5</a></sup>) to the set of eligible chains <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span> satisfying</p>
+<p>Rule F2. A node MUST determine <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathit">best</span></span></span></span></span> exclusively by applying the Zcash fork-choice
+rules (§ 3.3 ‘The Block Chain’ <sup class="footnote-reference"><a href="#protocol-blockchain">5</a></sup>) to the set of eligible chains <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span> satisfying</p>
 <p><span class="katex-display fleqn"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord"><span class="mord mathsf">fin</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⪯</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mord">.</span></span></span></span></span></p>
 <p>Before activation, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span> has no value and this condition holds for every chain.
 The reorganization limit that Zcash nodes enforce still applies (see BFT finality).</p>
-<p>Rule F3. A BFT decision does not change <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathit">best</span></span></span></span></span> directly. It can change the block that a fat
-pointer names, and so the candidate of a chain (Local finality).</p>
 <p>Each node applies F2 using its own <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span>. Two nodes that see the same chains in a
 different order can reach different local finalities and choose different best chains.</p>
 <h3 id="local-finality"><a class="header" href="#local-finality">Local finality</a></h3>
@@ -3140,10 +3137,11 @@ chain, and with proof of work's agreement at depth <span class="katex"><span cla
 prefix-compatible without any assumption about the BFT protocol. Without it a subverted BFT protocol
 alone could give honest nodes conflicting local finalities.</p>
 <h2 id="rationale-for-fork-choice-and-local-finality"><a class="header" href="#rationale-for-fork-choice-and-local-finality">Rationale for fork choice and local finality</a></h2>
-<p>The BFT chain only raises a floor, and only to blocks the node's own work-selected chain has
-<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep, so a BFT decision never causes a switch, and proof of work keeps choosing the chain
-above the floor. A node whose finality excludes a heavier chain does not follow it, and gives up its
-own liveness for as long as that chain dominates; in exchange a subverted BFT protocol can choose
+<p>Under F2, a BFT decision cannot directly change <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathit">best</span></span></span></span></span>. Receiving a missing TFC can
+make a chain eligible (see Determinability). The node then applies the same fork-choice rules.</p>
+<p>Local finality advances only to blocks the node's best chain has buried <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep.
+A node whose finality excludes a heavier chain gives up its own liveness for as long as that
+chain dominates. In exchange, a subverted BFT protocol can choose
 when to finalize a block that the node's chain has buried <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep, and nothing else. A block
 producer therefore uses nothing from the BFT chain beyond the rules of this ZIP to decide which
 proof-of-work chain to extend. Any further constraint would let an adversary that has subverted the
