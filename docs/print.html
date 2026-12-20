@@ -5085,7 +5085,6 @@ Finality <sup class="footnote-reference"><a href="#crosslink-finality">5</a></su
 <p>TODO: A transaction with a staking action may use pools other than the Ironwood pool; the rule under Staking from wallets is not enforced (GitHub issue #136).</p>
 <p>TODO: The wallet adds a staking action to ZIP 317's logical actions outside the grace allowance, and the node's mempool counts any staking transaction as one logical action, whatever else it holds (GitHub issue #481).</p>
 <p>TODO: A staking action accepts a bare 64-character finalizer key in place of a signed <code>zfinv1</code> address in some node inputs; the rule that only signed addresses are valid is not enforced everywhere (GitHub issue #440).</p>
-<p>TODO: A slash fork burns bonds only, not the lockbox of a terminated finalizer, and a conversion of that lockbox is valid (GitHub issue #297).</p>
 <h1 id="open-issues-2"><a class="header" href="#open-issues-2">Open issues</a></h1>
 <p>TODO: How does a wallet that is not running withdraw a bond, or send a staking action meant for a staking day, without a person present and without relying on the operating system to wake it?</p>
 <p>TODO: Should a retarget be limited by the staking day or the action delay, given that a holder can move a bond between finalizers in every block?</p>
@@ -5773,7 +5772,6 @@ rule with finalizer addresses.</p>
 <h1 id="reference-implementation-3"><a class="header" href="#reference-implementation-3">Reference implementation</a></h1>
 <p>TODO: Link the reference implementation.</p>
 <p>TODO: Zebra Crosslink writes finalizer keys in rules and TFCs, 32 bytes each, and accepts bare keys in configuration beside signed addresses (GitHub issue #440).</p>
-<p>TODO: A slash fork burns bonds only: a terminated finalizer keeps its lockbox and may convert it, where BB4 and BB5 say otherwise (GitHub issue #297).</p>
 <p>TODO: The namespace hashes a marker of an upgrade of the quorum rule at heights after that upgrade, which is specific to the Crosslink test network.</p>
 <p>TODO: Post-quantum finalizer identities in a rule are not implemented.</p>
 <h1 id="open-issues-3"><a class="header" href="#open-issues-3">Open issues</a></h1>
