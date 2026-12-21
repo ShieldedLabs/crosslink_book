@@ -1003,7 +1003,7 @@ Nate to review <a href="concepts/../analysis/history/2025-12-11-mech-design.html
 <h2 id="the-two-chains"><a class="header" href="#the-two-chains">The two chains</a></h2>
 <p>Crosslink has two chains, and each refers to the other.</p>
 <ul>
-<li>The proof-of-work chain is Zcash's, with one new field in each block header, the fat pointer. It names a trailing finality certificate (TFC) by hash and carries the finalizer signatures that decided it.</li>
+<li>The proof-of-work chain is Zcash's, with one new part in each block, the fat pointer, outside the header. It names a trailing finality certificate (TFC) by hash and carries the finalizer signatures that decided it.</li>
 <li>The BFT chain is a sequence of TFCs, one for each BFT height. A TFC names its parent TFC, carries a fixed number of proof-of-work headers, and finalizes the block just below them, its snapshot. Those headers are evidence that the snapshot already lies under that many blocks of work.</li>
 </ul>
 <p>All ledger state, bonds and rosters included, lives on the proof-of-work chain, and every economic effect is computed from what that chain can see through the fat pointer. See <a href="design/../design/trailing-finality.html">Trailing Finality</a>.</p>
@@ -1025,7 +1025,7 @@ block lies under a fixed number <span class="katex"><span class="katex-html" ari
 the proof-of-work chain, hence the name.</p>
 <p>The two chains refer to each other. A TFC carries the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work headers above its
 snapshot, so it commits to work that has already happened. A proof-of-work block names the newest
-TFC it knows through a fat pointer in its header, so the work that follows a decision commits to
+TFC it knows through a fat pointer its header commits to, so the work that follows a decision commits to
 it. From the two chains each node derives a best chain and a local finality: the block it treats as
 final, which it never rolls back and never abandons for a chain that excludes it.</p>
 <p>Proof of work keeps ordering transactions and issuing the coin. The BFT chain only raises a floor
@@ -1064,7 +1064,7 @@ and <a href="design/trailing-finality/../../zips/draft-shieldedlabs-crosslink-fi
 <p>All ledger state lives on the proof-of-work chain: balances, bonds and the rosters derived from
 them. The BFT chain finalizes and holds no state of its own. Every payout, burn and slash is
 computed from what the proof-of-work chain can observe about the BFT chain, and the only window it
-has is the fat pointer in each block header.</p>
+has is the fat pointer in each block.</p>
 <p>A TFC finalizes one proof-of-work block, its snapshot. It carries exactly <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work
 headers, the confirmations that lie above the snapshot, and names the parent of the first of them
 as its snapshot. The snapshot is therefore buried under <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> blocks in the proposer's view by
@@ -1093,14 +1093,13 @@ commits the work that follows to that decision.</p>
 block that contained its TFC would contain headers of blocks that contain it in turn. A TFC also
 cannot hold the signatures that decided it, since they are signatures over the TFC. The fat pointer
 therefore sits in the block, beside the hash of the TFC it proves.</p>
-<p>The fat pointer lives in the block header, in a header of version 5 or above. Three details keep
-the change small for the rest of the network:</p>
+<p>The fat pointer travels with the block, outside its header, which stays a Zcash header. Three
+details keep the change small for the rest of the network:</p>
 <ul>
-<li>The block hash is the hash of the header without the fat pointer. One proof of work has one block
-hash, whatever fat pointer accompanies it, and the block a child names as its parent, and the
-block a TFC names as its snapshot, is identified the same way.</li>
-<li>The proof-of-work input excludes the fat pointer, so mining hardware sees the same input as for
-a Zcash header.</li>
+<li>The block hash is the hash of the header, as in Zcash. One proof of work has one block hash,
+whatever fat pointer accompanies it, and the block a child names as its parent, and the block a
+TFC names as its snapshot, is identified the same way.</li>
+<li>Mining hardware sees the same input as for Zcash.</li>
 <li>The block commitments field binds the fat pointer, so a header cannot be paired with a different
 one. A light client that checks header commitments can therefore trust the fat pointer a server
 shows it.</li>
@@ -1624,8 +1623,8 @@ of height 1, so the chain continues as proof of work, with local finality at the
 the genesis TFC the only one a block can name.</p>
 <h2 id="upgrading"><a class="header" href="#upgrading">Upgrading</a></h2>
 <p>Crosslink is activated by a network upgrade, which also activates the transaction version that
-carries staking actions and the block header that carries a fat pointer. A node that has not
-upgraded does not parse a header with a fat pointer and rejects every block above <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> that has
+carries staking actions and the block that carries a fat pointer. A node that has not
+upgraded does not parse a block with a fat pointer and rejects every block above <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> that has
 one, so it stays on the chain that ends at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> and does not follow the upgraded network. The
 network upgrade's name and height are open; see <a href="design/trailing-finality/../../zips/draft-shieldedlabs-crosslink-finality.html#deployment">Deployment</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
@@ -2247,7 +2246,7 @@ ZIP does not change.</li>
 <h2 id="overview-1"><a class="header" href="#overview-1">Overview</a></h2>
 <p>Two chains refer to each other.</p>
 <ul>
-<li>The proof-of-work chain is Zcash's, with a fat pointer added to each block header. All ledger
+<li>The proof-of-work chain is Zcash's, with a fat pointer added to each block. All ledger
 state, including bonds and rosters, lives on it.</li>
 <li>The BFT chain is a sequence of TFCs, one per BFT height. Each TFC names its parent TFC, carries
 exactly <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work headers, and finalizes the parent of the first of them.</li>
@@ -2262,7 +2261,7 @@ forward along it. A decision of the BFT chain does not move local finality by it
 when a block on the node's best chain cites the decision and the snapshot is buried at least
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> deep on that chain.</p>
 <p>The sections below give, in order: the TFC and its validity; the keys finalizers vote with; honest
-voting; the fat pointer and the changes to the block header; the validity of proof-of-work blocks;
+voting; the fat pointer and how a block carries it; the validity of proof-of-work blocks;
 fork choice and local finality; what the ledger reads from finality; what wallets are told; and how
 the BFT chain begins.</p>
 <h2 id="model-and-assumptions"><a class="header" href="#model-and-assumptions">Model and assumptions</a></h2>
@@ -2366,7 +2365,7 @@ argument</a> says what is shown from them and what is not yet written.</p>
 <li>A version.</li>
 <li>A BFT height.</li>
 <li>The fat pointer to its parent TFC. The genesis TFC has none.</li>
-<li>Exactly <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work headers, deepest first, without their fat pointers.</li>
+<li>Exactly <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work headers, deepest first.</li>
 <li>The slash forks the TFC activates, in order of activation height (slash forks in trailing finality
 certificates <sup class="footnote-reference"><a href="#crosslink-slash-forks-slash-forks-in-trailing-finality-certificates">10</a></sup>).</li>
 <li>The slash fork activation height: the activation height of the newest slash fork in force.</li>
@@ -2391,7 +2390,7 @@ beyond those of the bootstrap configuration (see BFT genesis).</p>
 <tr><td>Parent fat pointer</td><td>variable</td><td>fat pointer</td><td>The fat pointer to the parent TFC, as under Fat pointer. In the genesis TFC, the null fat pointer.</td></tr>
 <tr><td>Reserved</td><td>4</td><td>unsigned integer</td><td>Zero.</td></tr>
 <tr><td>Header count</td><td>4</td><td>unsigned integer</td><td>The number of carried headers; equal to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>.</td></tr>
-<tr><td>Headers</td><td>variable</td><td>headers</td><td>The carried headers, deepest first. Each is a proof-of-work block header from its version through its Equihash solution, without the fat pointer.</td></tr>
+<tr><td>Headers</td><td>variable</td><td>headers</td><td>The carried headers, deepest first. Each is a proof-of-work block header, as under Block header encoding.</td></tr>
 <tr><td>Slash fork count</td><td>1</td><td>unsigned integer</td><td>The number of slash forks the TFC carries.</td></tr>
 <tr><td>Slash forks</td><td>variable</td><td>slash forks</td><td>Each slash fork in order of activation height. See below.</td></tr>
 <tr><td>Slash fork activation height</td><td>8</td><td>unsigned integer</td><td>The height below which no proof-of-work block names this TFC.</td></tr>
@@ -2667,29 +2666,14 @@ decoder refuses a number above the seats of the largest roster the network allow
 the signatures, and the roster rule (5 above) is then checked against the roster of the BFT height.</p>
 <p>TODO: Byte encoding of the signer positions and the signatures under the post-quantum scheme, and the size of the signature entry (2,484 bytes of hot signature each).</p>
 <h3 id="block-header-encoding"><a class="header" href="#block-header-encoding">Block header encoding</a></h3>
-<p>The header has the fields of a Zcash block header (§ 7.6 ‘Block Header Encoding and Consensus’
-<sup class="footnote-reference"><a href="#protocol-blockheader">19</a></sup>), followed by the fat pointer.</p>
-<div class="table-wrapper"><table><thead><tr><th>Field</th><th>Size</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
-<tr><td>Version</td><td>4</td><td>signed integer</td><td>As in a Zcash header (4), or 5 and above.</td></tr>
-<tr><td>Previous block hash</td><td>32</td><td>bytes</td><td>As in a Zcash header.</td></tr>
-<tr><td>Merkle root</td><td>32</td><td>bytes</td><td>As in a Zcash header.</td></tr>
-<tr><td>Block commitments</td><td>32</td><td>bytes</td><td>See Block commitments.</td></tr>
-<tr><td>Time</td><td>4</td><td>unsigned integer</td><td>As in a Zcash header.</td></tr>
-<tr><td>Difficulty bits</td><td>4</td><td>unsigned integer</td><td>As in a Zcash header.</td></tr>
-<tr><td>Nonce</td><td>32</td><td>bytes</td><td>As in a Zcash header.</td></tr>
-<tr><td>Equihash solution</td><td>variable</td><td>compact size, bytes</td><td>As in a Zcash header.</td></tr>
-<tr><td>Fat pointer</td><td>variable</td><td>fat pointer</td><td>As under Fat pointer. Present only if the version is at least 5.</td></tr>
-</tbody></table>
-</div>
-<p>A header whose version is below 5 has no fat pointer in its serialization, and is treated as holding
-the null fat pointer. The version field's high bit MUST be clear, as in Zcash.</p>
-<p>The fat pointer is part of the block and counts against the block size limit as Zcash defines it, as
-any other serialized byte of the block.</p>
-<p>A block that names a TFC has header version 5 or above. A header of version 4 holds the null fat
-pointer, so by Extension it can follow only a parent whose pointer is null.</p>
-<h3 id="proof-of-work-input"><a class="header" href="#proof-of-work-input">Proof-of-work input</a></h3>
-<p>The Equihash input is the header up to and including the Equihash solution. It does not include the
-fat pointer. A miner's hardware therefore sees the same input as for a Zcash header.</p>
+<p>The block header is a Zcash block header (§ 7.6 ‘Block Header Encoding and Consensus’
+<sup class="footnote-reference"><a href="#protocol-blockheader">19</a></sup>): its Equihash input followed by its Equihash solution. It holds no fat
+pointer, and a miner's hardware sees the same input as for Zcash. The block carries its fat pointer
+outside the header, and the block commitments field binds the two. The fat pointer counts against
+the block size limit as Zcash defines it, as any other serialized byte of the block.</p>
+<p>A block that carries no fat pointer holds the null fat pointer, so by Extension it can follow only a
+parent whose pointer is null.</p>
+<p>TODO: Where in the block the fat pointer is carried, and how a block marks that it carries one (GitHub issue #550).</p>
 <h3 id="block-commitments"><a class="header" href="#block-commitments">Block commitments</a></h3>
 <p>The block commitments field commits to the fat pointer as well as to what ZIP 244 specifies
 <sup class="footnote-reference"><a href="#zip-0244">20</a></sup>. For a block with the null fat pointer the field is ZIP 244's block commitments. For a
@@ -2708,7 +2692,7 @@ commitment beside what it reads from those ZIPs. The fat pointer commitment open
 part, so a light client that wants the TFC hash, height and round needs the signature digest and not
 the signatures.</p>
 <h3 id="block-hashes"><a class="header" href="#block-hashes">Block hashes</a></h3>
-<p>The hash of a block is the double SHA-256 hash of the header without the fat pointer. One proof of
+<p>The hash of a block is the double SHA-256 hash of its header, as in Zcash. One proof of
 work therefore has one block hash, whatever fat pointer accompanies it, and the block commitments
 bind the fat pointer. This hash is the one a block's child names as its previous block, the one a
 TFC's first header names as its snapshot, and the one a TFC's carried headers name between
@@ -3067,7 +3051,7 @@ the stake at <span class="katex"><span class="katex-html" aria-hidden="true"><sp
 <h2 id="changes-to-zip-244-20"><a class="header" href="#changes-to-zip-244-20">Changes to ZIP 244 <sup class="footnote-reference"><a href="#zip-0244">20</a></sup></a></h2>
 <p>TODO: Write the change to the block commitments of ZIP 244 as replacement text.</p>
 <h2 id="changes-to-the-zcash-protocol-specification"><a class="header" href="#changes-to-the-zcash-protocol-specification">Changes to the Zcash Protocol Specification</a></h2>
-<p>TODO: Write the changes to § 7.6 ‘Block Header Encoding and Consensus’ <sup class="footnote-reference"><a href="#protocol-blockheader">19</a></sup> as replacement text: the fat pointer in the header, the block hash that excludes it, and the added block validity rules.</p>
+<p>TODO: Write the changes to § 7.6 ‘Block Header Encoding and Consensus’ <sup class="footnote-reference"><a href="#protocol-blockheader">19</a></sup> as replacement text: the block commitments field that binds the fat pointer, and the added block validity rules.</p>
 <h2 id="applicability"><a class="header" href="#applicability">Applicability</a></h2>
 <p>The rules of this ZIP apply to Mainnet and to the Crosslink test network. The parameter values that
 differ between them are given under <a href="zips/draft-shieldedlabs-crosslink-finality.html#parameters">Parameters</a>.</p>
@@ -3127,9 +3111,9 @@ name a TFC that the node has not yet received, which the node then holds without
 orphan them afterwards. They show every validator that the snapshot had <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> confirmations when
 the proposal was made, and tell the validator which blocks to fetch. A validator can check the work and the
 difficulty of the tail before it fetches anything. Showing the headers lets a proposer propose its
-own best chain at once, without guessing which blocks the validators hold; that improves the trade between finalization latency and security. They are written
-without their fat pointers so a TFC does not grow with the signatures of older TFCs, which would
-put a certificate inside each of its successors.</p>
+own best chain at once, without guessing which blocks the validators hold; that improves the trade between finalization latency and security. A header holds
+no fat pointer, so a TFC does not grow with the signatures of older TFCs, which would put a
+certificate inside each of its successors.</p>
 <p>The order of validation matters because a validator that fetched and validated blocks before it
 checked the work behind them could be made to spend unbounded effort. A TFC's rules that read only
 its own bytes are checked first, then the proof of work of its headers, then their link to a chain the
@@ -3309,7 +3293,7 @@ a fat pointer. This ZIP requires Crosslink: Staking, Crosslink: Bounded Tendermi
 it. Before activation, a node follows the consensus rules of Zcash unchanged. At and after
 activation, a node applies this ZIP from the heights given under <a href="zips/draft-shieldedlabs-crosslink-finality.html#activation-stages">Activation
 stages</a>.</p>
-<p>A node that has not upgraded does not parse a header that carries a fat pointer, and so rejects
+<p>A node that has not upgraded does not parse a block that carries a fat pointer, and so rejects
 every block above <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> that has one. It stays on the chain that ends at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, and does not follow
 the upgraded network.</p>
 <p>TODO: Network upgrade name and activation height per network.</p>
@@ -3320,7 +3304,7 @@ the upgraded network.</p>
 <p>TODO: The code sets <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathsf">fin</span></span></span></span></span> on the first block that names a TFC and not at activation (L3), so it has no value until then.</p>
 <p>TODO: The check of a fat pointer accepts a fat pointer with no signatures and round 0 against a roster of zero stake, at any BFT height and not only for the genesis TFC, where the Fat pointer rules accept only the genesis TFC's (GitHub issue #547). The node's admission of a decision from a peer refuses such a height past genesis.</p>
 <p>TODO: A TFC writes each terminated finalizer of a slash fork as a 32-byte key, not a 96-byte finalizer address (GitHub issue #440).</p>
-<p>TODO: A block is identified by a hash that includes its fat pointer, and a TFC carries its headers with their fat pointers (GitHub issues #417 and #540).</p>
+<p>TODO: The block header holds the fat pointer, a block is identified by a hash that includes it, and a TFC carries its headers with their fat pointers (GitHub issues #417, #540 and #550).</p>
 <p>TODO: The node reports finality over placeholder RPC methods, with three statuses and no confirmation count, and without the condition of WL4. The light-wallet server does not yet tell clients about finality.</p>
 <p>TODO: A node that cannot follow the BFT chain, as in B4, drops BFT altogether, and its operator resynchronizes.</p>
 <p>TODO: The code enforces non-strict Linearity, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">snapshot</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathrm">parent</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⪯</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">snapshot</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span></span></span></span>, in <code>BftRunner::validate</code>: a TFC whose snapshot equals its parent's is accepted.</p>
@@ -3722,9 +3706,12 @@ not it was asked for.</p>
 <h2 id="validity-and-the-voting-rule-1"><a class="header" href="#validity-and-the-voting-rule-1">Validity and the voting rule</a></h2>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">valid</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mclose">)</span></span></span></span> is validity as defined by the validity of trailing finality certificates</p>
 <div class="footnote-definition" id="crosslink-finality-validity-of-trailing-finality-certificates"><sup class="footnote-definition-label">12</sup></div>
-<p>the same question for every validator. For a finalizer a value is valid, invalid, or not yet determinable because it lacks a block the question needs; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">valid</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mclose">)</span></span></span></span> holds only in the first case. A finding of valid or of invalid
-is final. Not yet determinable is not: the finalizer judges the value again, at its own pace, until it is determined. So a value can pass from not yet determinable to valid or to invalid, and never from valid to anything else.
-A finalizer that cannot accept a proposal now, because it is invalid or not yet determinable, prevotes nil at once, without waiting for the propose timer, and may still lock on, adopt or decide the value if it is later found valid.</p>
+<p>the same question for every validator. A finalizer's finding is valid or invalid; a value that
+needs a block the finalizer lacks is invalid for now. Only a finding of valid is final. A finding of
+invalid is not: the finalizer asks again, at its own pace, until the round ends. So a value can pass
+from invalid to valid, and never from valid to anything else.
+A finalizer that finds a proposal invalid prevotes nil at once, without waiting for the propose
+timer, and may still lock on, adopt or decide the value if it is later found valid.</p>
 <p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">votes</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mclose">)</span></span></span></span> is the voting rule for trailing finality certificates
 <sup class="footnote-reference"><a href="#crosslink-finality-voting-on-trailing-finality-certificates">13</a></sup>. It depends on the finalizer's own
 best chain, is not part of validity, and is not final. A finalizer asks it before every prevote,
@@ -3799,15 +3786,14 @@ resend is the identical bytes, never a new signature.</p>
 <h2 id="decisions"><a class="header" href="#decisions">Decisions</a></h2>
 <p>A finalizer decides <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> at height <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> when it holds a proposal of some round <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> with value <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span>,
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathsf">valid</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mclose">)</span></span></span></span>, and a precommit certificate for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> in round <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span>: from precommits it counts
-in round <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span>, or from a decision message. It does not ask <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5714em;"></span><span class="mord"><span class="mord mathsf">votes</span></span></span></span></span>. If <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is not yet
-determinable when the certificate completes, the finalizer judges it again until it is determined
-and decides on the first finding of valid; an earlier answer that was not valid never stops a
-decision. The TFC for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span>. The finalizer then signs nothing at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>, clears its lock and valid
+in round <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span>, or from a decision message. It does not ask <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5714em;"></span><span class="mord"><span class="mord mathsf">votes</span></span></span></span></span>. If <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is invalid
+when the certificate completes, the finalizer asks again and decides on the first finding of
+valid; an earlier finding of invalid never stops a decision. The TFC for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span>. The finalizer then signs nothing at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>, clears its lock and valid
 value, and starts <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
 <p>A node that took no part decides from a decision message: the proposal is accepted as in
 <a href="zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#proposals">Proposals</a> (of any round), the precommits are signed under the namespace of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span> by
-distinct roster members whose power is a quorum, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is valid; if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is not yet determinable
-the node waits and takes no position.</p>
+distinct roster members whose power is a quorum, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is valid; while <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> is invalid the node
+asks again and takes no position.</p>
 <p>The fat pointer of the TFC is built from the precommit certificate: the TFC hash, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span> and
 the certificate's signatures in roster order, each naming its signer; see the fat pointer
 <sup class="footnote-reference"><a href="#crosslink-finality-fat-pointer">14</a></sup> for the encoding. It MUST NOT have more signatures than the roster
@@ -7096,7 +7082,7 @@ reference implementation uses where it differs; it appears nowhere else in the b
 <p><strong>Decided TFC.</strong> A TFC with a valid fat pointer whose parent is decided; the genesis TFC is decided by construction. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#terminology">Trailing Finality § Terminology</a>.</p>
 <p><strong>Equivocation.</strong> Signing two conflicting messages. Defined in <a href="zips/draft-shieldedlabs-crosslink-bounded-tendermint.html#equivocation">Bounded Tendermint § Equivocation</a>.</p>
 <p><strong>Extension rule.</strong> The TFC a proof-of-work block's fat pointer names is at least as late in the BFT chain as the one its parent names. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#validity-of-proof-of-work-blocks">Trailing Finality § Validity of proof-of-work blocks</a>.</p>
-<p><strong>Fat pointer.</strong> The field of a proof-of-work block header that names a trailing finality certificate and carries the finalizer signatures that decided it. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#fat-pointer">Trailing Finality § Fat pointer</a>. Code: <code>FatPointerToTFC</code>.</p>
+<p><strong>Fat pointer.</strong> The part of a proof-of-work block, outside its header, that names a trailing finality certificate and carries the finalizer signatures that decided it. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#fat-pointer">Trailing Finality § Fat pointer</a>. Code: <code>FatPointerToTFC</code>.</p>
 <p><strong>Final Agreement.</strong> An assumption about the BFT protocol: any two decided TFCs that honest nodes have held lie on one chain. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#the-bft-subprotocol">Trailing Finality § Model and assumptions</a>.</p>
 <p><strong>Finalization safety hazard.</strong> The record a node makes when the candidate of its new best chain conflicts with its local finality, which can happen only if the assumptions of Assured Finality have failed. Defined in <a href="zips/draft-shieldedlabs-crosslink-finality.html#security-properties">Trailing Finality § Security properties</a>.</p>
 <p><strong>Finalizer.</strong> A participant that votes in bounded Tendermint, with voting power equal to the stake delegated to it. Defined in <a href="zips/draft-shieldedlabs-crosslink-staking.html#finalizers">Staking § Finalizers</a>. Code: validator, in <code>tenderlink</code>.</p>

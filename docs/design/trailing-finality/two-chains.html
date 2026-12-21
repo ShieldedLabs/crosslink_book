@@ -187,7 +187,7 @@ and <a href="../../zips/draft-shieldedlabs-crosslink-finality.html#fat-pointer">
 <p>All ledger state lives on the proof-of-work chain: balances, bonds and the rosters derived from
 them. The BFT chain finalizes and holds no state of its own. Every payout, burn and slash is
 computed from what the proof-of-work chain can observe about the BFT chain, and the only window it
-has is the fat pointer in each block header.</p>
+has is the fat pointer in each block.</p>
 <p>A TFC finalizes one proof-of-work block, its snapshot. It carries exactly <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> proof-of-work
 headers, the confirmations that lie above the snapshot, and names the parent of the first of them
 as its snapshot. The snapshot is therefore buried under <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> blocks in the proposer's view by
@@ -216,14 +216,13 @@ commits the work that follows to that decision.</p>
 block that contained its TFC would contain headers of blocks that contain it in turn. A TFC also
 cannot hold the signatures that decided it, since they are signatures over the TFC. The fat pointer
 therefore sits in the block, beside the hash of the TFC it proves.</p>
-<p>The fat pointer lives in the block header, in a header of version 5 or above. Three details keep
-the change small for the rest of the network:</p>
+<p>The fat pointer travels with the block, outside its header, which stays a Zcash header. Three
+details keep the change small for the rest of the network:</p>
 <ul>
-<li>The block hash is the hash of the header without the fat pointer. One proof of work has one block
-hash, whatever fat pointer accompanies it, and the block a child names as its parent, and the
-block a TFC names as its snapshot, is identified the same way.</li>
-<li>The proof-of-work input excludes the fat pointer, so mining hardware sees the same input as for
-a Zcash header.</li>
+<li>The block hash is the hash of the header, as in Zcash. One proof of work has one block hash,
+whatever fat pointer accompanies it, and the block a child names as its parent, and the block a
+TFC names as its snapshot, is identified the same way.</li>
+<li>Mining hardware sees the same input as for Zcash.</li>
 <li>The block commitments field binds the fat pointer, so a header cannot be paired with a different
 one. A light client that checks header commitments can therefore trust the fat pointer a server
 shows it.</li>
