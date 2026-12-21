@@ -113,13 +113,13 @@ and then on the BFT chain.
 Crosslink adds a second chain to Zcash, the BFT chain, whose blocks are decided by finalizers
 running bounded Tendermint. Each block of the BFT chain, a trailing finality certificate (TFC),
 finalizes one block of the proof-of-work chain, its snapshot, once that block lies under a fixed
-number of proof-of-work blocks. Proof-of-work blocks point at TFCs through a fat pointer in their
-header, and TFCs carry proof-of-work headers, so each chain refers to the other. From the two chains
+number of proof-of-work blocks. Proof-of-work blocks point at TFCs through a fat pointer outside
+their header, and TFCs carry proof-of-work headers, so each chain refers to the other. From the two chains
 a node derives a fork choice and a local finality: the block it treats as final, which it never
 rolls back. A stall of the BFT chain does not stop proof-of-work blocks, rewards or transactions.
 
 This ZIP specifies the TFC and when it is valid, the keys finalizers vote with, the fat pointer and
-the change it makes to the block header, when a proof-of-work block is valid, how a node chooses its
+the block commitment to it, when a proof-of-work block is valid, how a node chooses its
 best chain and derives local finality, what wallets and light clients are told about finality, and
 how the BFT chain begins. It lets an exchange, a merchant or a bridge treat a transaction as
 irreversible on the word of a supermajority of stake, and not on a confirmation depth chosen by
@@ -165,9 +165,9 @@ is final tells that node it is interested in that transaction. A wallet that ask
 status at a time that correlates with a transaction it made leaks that correlation to the node it
 asks, in the same way that asking for the transaction itself does.
 
-The block commitments field binds the fat pointer. Every full node and every light client that
-checks a block header sees the fat pointer and so the set of signers of the TFC it names; this set
-is already public on the BFT chain.
+The block commitments field binds the fat pointer. A full node sees it in the block; a light client
+sees it when a server supplies it with the header. Both can then see the signers of the TFC it
+names, whose identities are already public on the BFT chain.
 
 A light client's request for a TFC, or for the roster of a BFT height, names a public object of the
 chain and no wallet data; it reveals no more than a request for a block header does, namely that a
@@ -713,6 +713,44 @@ the block size limit as Zcash defines it, as any other serialized byte of the bl
 A block that carries no fat pointer holds the null fat pointer, so by Extension it can follow only a
 parent whose pointer is null.
 
+#### Fat-pointer history commitment under the proposed next upgrade
+
+Under a proposed future upgrade with no activation height yet, a proof-of-work
+block commits to an append-only, branch-local history of the fat-pointer
+certificates actually cited by blocks on that branch. The tree has depth 32.
+Each non-null certificate contributes one leaf the first time it is cited on
+that branch. Repeating the parent's exact certificate adds no leaf. A branch
+may skip TFC heights; skipped certificates contribute no leaves. A null
+citation is allowed only while the history is empty.
+
+For an active block, the Crosslink input to ZIP 244 is
+H(pow_fat_pointer_history_root || ZERO_32). The block commitment is
+H(history_root || auth_root || crosslink), using ZIP 244's existing
+ZcashBlockCommit personalization for the outer hash. The history root
+occupies the Crosslink input, and the zero terminator is inside that input.
+The fat pointer remains outside the Zcash header.
+
+Each leaf is H(tfc_digest || height || round || bitmap || signature_digest).
+The vote's 44-byte fixed part supplies the TFC digest, height and precommit
+round word in little-endian encoding. The 32-byte bitmap marks each signer
+in the voting roster's order, with seat zero in bit zero of the first byte.
+signature_digest is BLAKE2b-256 over the ordered Ed25519 signatures using
+ZcashCLFatPtrSig. Leaf hashes use ZcashCLFPLeafV01. Internal PoW nodes use
+ZcashCLPoWFPNode, and the unoccupied leaf is 32 zero bytes. These domains
+produce the padded root of a depth-32 binary tree.
+
+Separately, a version-3 TFC carries the root of the BFT certificate history
+through its immediate predecessor. That predecessor is the exact fat pointer
+in the TFC body, including its signer set. Its tree uses the same leaf
+encoding and ZcashCLBFTFPNode for internal nodes. The TFC root is
+authenticated by the signatures over the TFC. PoW and BFT trees can have
+different roots when valid certificates for the same TFC use different signer
+sets. The first version-3 TFC starts a new BFT history at the upgrade
+boundary. No prior certificate is silently backfilled.
+
+TODO: Set the activation height, finalize the post-quantum signature encoding,
+and specify consensus proof openings before activating this commitment.
+
 TODO: Where in the block the fat pointer is carried, and how a block marks that it carries one (GitHub issue #550).
 
 ### Block commitments
@@ -724,16 +762,18 @@ of the following 64 bytes.
 
 - ZIP 244's block commitments for the block, computed as for a block with a null fat pointer.
 - The fat pointer commitment: the BLAKE2b-256 hash, personalized with a 16-byte string, of the 44
-  bytes of the fixed part of the fat pointer followed by the signature digest.
-- The signature digest is the BLAKE2b-256 hash, personalized with a 16-byte string, of the encoding
-  of the signature count and the signatures.
+  bytes of the fixed part of the fat pointer, the signer digest and the signature digest.
+- The signer digest is the BLAKE2b-256 hash, personalized with a 16-byte string, of the 2-byte
+  signer count followed by each signer identifier in pointer order.
+- The signature digest is the BLAKE2b-256 hash, personalized with a 16-byte string, of the
+  signatures alone in pointer order.
 
 TODO: The three 16-byte personalization strings of the block commitments field.
 
 A verifier of ZIP 221 [^zip-0221] or ZIP 244 [^zip-0244] data therefore needs only the fat pointer
 commitment beside what it reads from those ZIPs. The fat pointer commitment opens with the fixed
-part, so a light client that wants the TFC hash, height and round needs the signature digest and not
-the signatures.
+part, so a light client that wants the TFC hash, height and round needs the signer and signature
+digests, without the signers or signatures.
 
 ### Block hashes
 
@@ -1463,8 +1503,8 @@ TODO: A security argument for Crosslink, in this book: safety and liveness under
 ## Network upgrade
 
 Crosslink is activated by a network upgrade, which also activates the transaction version that
-carries staking actions (Crosslink: Staking [^crosslink-staking]) and the block header that carries
-a fat pointer. This ZIP requires Crosslink: Staking, Crosslink: Bounded Tendermint
+carries staking actions (Crosslink: Staking [^crosslink-staking]) and the block that carries a fat
+pointer. This ZIP requires Crosslink: Staking, Crosslink: Bounded Tendermint
 [^crosslink-bounded-tendermint] and Crosslink: Slash Forks [^crosslink-slash-forks], deployed with
 it. Before activation, a node follows the consensus rules of Zcash unchanged. At and after
 activation, a node applies this ZIP from the heights given under [Activation
@@ -1484,8 +1524,6 @@ TODO: Name the network upgrade and its ZIP.
 TODO: Link the reference implementation.
 
 TODO: Post-quantum finalizer keys and rotations are not implemented. Votes and fat pointers use Ed25519 signatures alone, and a signature entry of a fat pointer carries its signer's 32-byte key and not the signer's position in the roster.
-
-TODO: The code sets $\mathsf{fin}$ on the first block that names a TFC and not at activation (L3), so it has no value until then.
 
 TODO: The check of a fat pointer accepts a fat pointer with no signatures and round 0 against a roster of zero stake, at any BFT height and not only for the genesis TFC, where the Fat pointer rules accept only the genesis TFC's (GitHub issue #547). The node's admission of a decision from a peer refuses such a height past genesis.
 

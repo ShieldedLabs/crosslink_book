@@ -383,8 +383,9 @@ the same question for every validator. A finalizer's finding is valid or invalid
 needs a block the finalizer lacks is invalid for now. Only a finding of valid is final. A finding of
 invalid is not: the finalizer asks again, at its own pace, until the round ends. So a value can pass
 from invalid to valid, and never from valid to anything else.
-A finalizer that finds a proposal invalid prevotes nil at once, without waiting for the propose
-timer, and may still lock on, adopt or decide the value if it is later found valid.
+While in the propose step, a finalizer awaiting its first finding for a proposal follows rule 6
+if either timer expires. An invalid finding in that step causes an immediate nil prevote.
+A later valid finding can still enable the finalizer to lock on, adopt or decide the value.
 
 $\mathsf{votes}(v)$ is the voting rule for trailing finality certificates
 [^crosslink-finality-voting-on-trailing-finality-certificates]. It depends on the finalizer's own
@@ -393,9 +394,10 @@ precommit and adoption of a valid value for a value, never for nil, and never of
 keeps no answer. While it answers no, the finalizer acts as if the messages that call for the vote
 had not yet arrived: it casts no vote for the value, and the step's timeout casts nil.
 
-A finalizer votes for at most one value in a round, the value of the proposal it holds for that
-round; every other vote of the round is nil. It sends at most one prevote and one precommit per
-round and never takes one back.
+A finalizer sends at most one prevote and one precommit per round and never takes either back.
+Each non-nil vote names the value of the proposal the finalizer holds at the time it casts that
+vote. If the proposal is replaced between the prevote and the precommit, the two votes may name
+different values.
 
 ## Rounds and steps
 
@@ -550,10 +552,12 @@ $K_i$:
 
 A receiver ignores a hello whose signature does not verify, whose key is its own, or whose key is
 not a member of the voting roster, and ignores every BFT message from a connection that has not sent
-an acceptable hello. It accepts one connection per roster key and ignores a second. A finalizer
+an acceptable hello. When several connections prove the same roster key, it uses the one with the
+lexicographically smallest handshake hash and ignores BFT messages on the others. A finalizer
 sends its hello on each new connection and again from time to time. It sends BFT messages to proved
 roster peers, SHOULD hold connections to as many roster members as it can, and counts a vote
-whenever its signature verifies, whichever peer sent it. A finalizer that wants its address hidden
+whenever its signature verifies, whichever proved roster peer sent it on its selected connection.
+A finalizer that wants its address hidden
 from the public network SHOULD connect to the network through a relay it controls.
 
 TODO: The context string of the hello signature.
